@@ -1,0 +1,33 @@
+---
+title: 광고 비용 ETL 파이프라인 병목 해소
+company: 에이비일팔공
+period: "2025.05"
+order: 3
+group: project
+tags: [Airflow, ECS, SQS, Snowflake]
+summary:
+  - 환율 적용 쿼리의 Self-Join과 큰 파일 하나가 전체를 늦추던 Transform 구조를 고쳤습니다
+  - 전체 ETL 4시간 34분 → 1시간 50분, Snowflake 비용 76% 절감
+---
+
+![ETL 파이프라인 AS-IS / TO-BE](/images/portfolio/etl-mapreduce.svg)
+
+주황 선은 배치 흐름, 빨간 점선은 실패 경로입니다. 빨간 박스는 병목, 파란 테두리는 바꾸거나 추가한 부분입니다.
+
+## 문제
+
+- Airflow Gantt Chart를 보니 **환율 적용과 Transform이 대부분의 시간을 차지**했습니다.
+- 환율 테이블은 매시간 쌓여 계속 커지고 있었고, 최신 환율을 고르는 Self-Join이 이 테이블을 반복 스캔했습니다.
+- Transform은 파일 하나를 워커 하나가 처리했습니다. 다음 단계는 SQS가 다 비어야 시작되므로, 큰 파일 하나가 늦으면 전체가 늦어졌습니다.
+
+## 해결
+
+- Self-Join을 `ROW_NUMBER()`로 바꿔 반복 스캔을 없앴습니다.
+- 오래 걸리던 매체부터 **점진적으로 Map-Reduce를 적용**했습니다. Extract에서 비동기 스트리밍으로 받으며 바로 Chunk로 저장하고, Transform 워커들이 Chunk를 병렬 처리한 뒤 Reduce에서 병합합니다. 원래 빠르던 매체는 파일 단위 그대로 두었습니다.
+- Chunk로 나누면 Chunk 사이의 중복을 잡지 못하므로, 해당 매체는 dedup을 Reduce 단계로 옮겼습니다.
+- 병렬 처리는 팀이 이미 운영하던 Airflow, ECS, SQS 위에 얹어, 운영 방식이 바뀌지 않게 했습니다. 기존 DLQ도 Chunk 단위로 재처리되어 실패한 Chunk만 다시 처리합니다.
+
+## 결과
+
+- 환율 적용 시간이 **87분 → 12분**, Transform이 37분 → 4분으로 줄었습니다.
+- 전체 ETL 실행 시간이 **4시간 34분 → 1시간 50분**으로 줄었고, Snowflake 비용을 76% 절감했습니다.
