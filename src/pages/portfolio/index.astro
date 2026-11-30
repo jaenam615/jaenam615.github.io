@@ -1,0 +1,52 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+const items = (await getCollection('portfolio')).sort((a, b) => a.data.order - b.data.order);
+const companies = [...new Set(items.map((i) => i.data.company))];
+const groups = companies.map((company) => {
+  const own = items.filter((i) => i.data.company === company);
+  return {
+    company,
+    projects: own.filter((i) => i.data.group === 'project'),
+    troubleshooting: own.filter((i) => i.data.group === 'troubleshooting'),
+  };
+});
+---
+<Base title="Portfolio">
+  <h1 class="page-title">Portfolio</h1>
+
+  {groups.map((g) => (
+    <section class="section">
+      <div class="section-head"><h2>{g.company}</h2></div>
+      {[...g.projects, ...g.troubleshooting].map((p, idx) => (
+        <>
+          {p.data.group === 'troubleshooting' && idx === g.projects.length && (
+            <div class="group-label meta">TROUBLESHOOTING</div>
+          )}
+          <a class="card" href={`/portfolio/${p.id}/`}>
+            <div class="card-head">
+              <span class="card-title">{p.data.title}</span>
+              <span class="meta">{p.data.period}</span>
+            </div>
+            {p.data.tags.length > 0 && <div class="tags">{p.data.tags.join(' / ')}</div>}
+            <ul class="plain muted">
+              {p.data.summary.map((s) => <li>{s}</li>)}
+            </ul>
+          </a>
+        </>
+      ))}
+    </section>
+  ))}
+</Base>
+
+<style>
+  .card { display: block; text-decoration: none; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .card:last-child { border-bottom: 0; }
+  .card:hover .card-title { color: var(--accent); }
+  .card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 12px; flex-wrap: wrap; }
+  .card-title { font-weight: 600; font-size: 16.5px; }
+  .card .tags { margin: 2px 0 6px; }
+  .card ul { font-size: 14.5px; }
+  .group-label { margin: 24px 0 0; letter-spacing: 2px; }
+</style>
