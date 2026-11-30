@@ -2,7 +2,7 @@
 title: 비동기 문서 파싱 작업 유실 장애 대응
 company: 사이오닉에이아이
 period: "2026.08"
-order: 1
+order: 4
 group: troubleshooting
 tags: [Kotlin, Coroutine, Virtual Thread, Redis]
 summary:
@@ -22,12 +22,16 @@ summary:
 - PDF는 코루틴 없이 페이지 추론을 별도 Virtual Thread 실행기에 맡기고 있어 IO 스레드 풀을 쓰지 않았습니다.
 - 타임아웃은 vLLM 호출에만 걸려 있어, 시작도 못 한 작업을 감지할 장치가 없었습니다.
 
+![CPU는 0, 메모리는 고정된 채 멈춘 상태](/images/portfolio/shots/cpu-zero-mem-pinned.png)
+
+![접수는 계속되는데 처리 시작과 완료만 먼저 0으로 떨어진 모습](/images/portfolio/shots/funnel-timeline.png)
+
 ## 해결
 
 - 먼저 안쪽 작업을 Virtual Thread 디스패처로 옮겨 장애를 막았습니다. `Dispatchers.Default`와 `limitedParallelism`은 IO와 스레드 풀을 공유하므로 해결책이 될 수 없었습니다.
 - 다만 코루틴과 블로킹 코드가 섞여 있는 한 유사한 실수가 반복될 수 있었습니다. 그래서 Excel 경로에서 코루틴을 걷어내고 **PDF와 동일한 Virtual Thread 실행기 방식으로 통일**했습니다.
 - 멈춘 작업을 정리하는 Reaper를 추가했습니다. 5분마다 120분 넘게 끝나지 않은 작업을 실패 처리하고, 여러 Pod가 겹치지 않도록 Redis ZSET으로 한 곳에서만 처리합니다.
-- 수정 후 다시 부하를 걸자 **Redis 메모리가 가득 찼습니다**. 결과 본문은 Object Storage로 옮기고, Redis에는 상태와 위치만 남겼습니다.
+- 수정 후 다시 부하를 걸자 **Redis 메모리가 가득 찼습니다**. 결과 본문은 Object Storage로 옮기고, Redis에는 상태와 위치만 남겼습니다. 자세한 과정은 [부하 테스트로 찾은 Redis 포화와 작업 유실](/portfolio/loadtest-redis/)에 정리했습니다.
 - 진행 중 작업 수 지표를 추가해, 값이 줄지 않고 쌓이면 바로 멈춤을 알 수 있게 했습니다.
 
 ## 결과

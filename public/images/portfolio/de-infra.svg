@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -8 724 316" width="1086">
+<style>
+text{font-family:Pretendard,"Apple SD Gothic Neo",sans-serif;font-size:11px;fill:#111}
+.small{font-size:9.5px;fill:#555}.tag{font-size:10px;font-weight:700;fill:#777;letter-spacing:.5px}.b{font-weight:700}
+.box{fill:#fff;stroke:#444;stroke-width:1}.box-bad{fill:#fdecea;stroke:#d33;stroke-width:1}.box-new{fill:#eef4ff;stroke:#1a5fd0;stroke-width:1}
+.zone{fill:none;stroke:#999;stroke-width:1;stroke-dasharray:4 3}.zone-bad{fill:#fffafa;stroke:#d33;stroke-width:1;stroke-dasharray:4 3}.zone-new{fill:#f7faff;stroke:#1a5fd0;stroke-width:1;stroke-dasharray:4 3}
+.blue{stroke:#1a5fd0;stroke-width:1.6;fill:none}.orange{stroke:#e07b00;stroke-width:1.6;fill:none}.red{stroke:#d33;stroke-width:1.4;fill:none;stroke-dasharray:4 3}.dark{stroke:#555;stroke-width:1.4;fill:none}.divider{stroke:#ddd;stroke-width:1}
+</style>
+<defs>
+<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a5fd0"/></marker>
+<marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e07b00"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d33"/></marker>
+<marker id="ad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker>
+</defs>
+<rect x="-12" y="-8" width="724" height="316" fill="#fff"/>
+<text x="0" y="12" class="tag">AS-IS</text>
+<rect x="0" y="22" width="150" height="92" rx="4" class="zone-bad"/>
+<text x="10" y="37" class="b">서비스 계정 A</text>
+<rect x="10" y="42" width="130" height="26" rx="3" class="box"/>
+<text x="75" y="59" text-anchor="middle">Glue Job, Connection</text>
+<rect x="10" y="76" width="130" height="26" rx="3" class="box"/>
+<text x="75" y="93" text-anchor="middle">IAM Role</text>
+<rect x="160" y="22" width="150" height="92" rx="4" class="zone-bad"/>
+<text x="170" y="37" class="b">서비스 계정 B</text>
+<rect x="170" y="42" width="130" height="26" rx="3" class="box"/>
+<text x="235" y="59" text-anchor="middle">Glue Job, Connection</text>
+<rect x="170" y="76" width="130" height="26" rx="3" class="box"/>
+<text x="235" y="93" text-anchor="middle">IAM Role</text>
+<rect x="320" y="22" width="150" height="92" rx="4" class="zone-bad"/>
+<text x="330" y="37" class="b">서비스 계정 …</text>
+<rect x="330" y="42" width="130" height="26" rx="3" class="box"/>
+<text x="395" y="59" text-anchor="middle">Glue Job, Connection</text>
+<rect x="330" y="76" width="130" height="26" rx="3" class="box"/>
+<text x="395" y="93" text-anchor="middle">IAM Role</text>
+<rect x="490" y="34" width="210" height="68" rx="3" class="box-bad"/>
+<text x="595" y="51" text-anchor="middle" class="b">계정마다 반복</text>
+<text x="595" y="65" text-anchor="middle" class="small">권한 조율, 콘솔에서 수동 생성</text>
+<text x="595" y="79" text-anchor="middle" class="small">변경 이력 없음</text>
+<text x="595" y="93" text-anchor="middle" class="small">서비스 15개 이상</text>
+<line x1="0" y1="128" x2="700" y2="128" class="divider"/>
+<text x="0" y="146" class="tag">TO-BE</text>
+<rect x="0" y="156" width="230" height="126" rx="4" class="zone-new"/>
+<text x="10" y="171" class="b">허브 계정</text>
+<rect x="10" y="176" width="210" height="26" rx="3" class="box-new"/>
+<text x="115" y="193" text-anchor="middle">Glue Job, Connection, IAM</text>
+<rect x="10" y="208" width="210" height="26" rx="3" class="box-new"/>
+<text x="115" y="225" text-anchor="middle">스크립트 단일 저장소, 로그 집중</text>
+<rect x="10" y="240" width="210" height="30" rx="3" class="box-new"/>
+<text x="115" y="252" text-anchor="middle" class="b">Terraform</text>
+<text x="115" y="266" text-anchor="middle" class="small">PR에 plan 코멘트, 머지 후 apply</text>
+<line x1="230" y1="205" x2="318" y2="205" class="orange" marker-end="url(#ao)"/>
+<text x="274" y="200" text-anchor="middle" class="small">VPC Peering</text>
+<text x="274" y="222" text-anchor="middle" class="small">리전 간 지원</text>
+<rect x="320" y="156" width="380" height="126" rx="4" class="zone"/>
+<text x="330" y="171" class="b">서비스 계정들</text>
+<rect x="332" y="180" width="110" height="40" rx="3" class="box"/>
+<text x="387" y="197" text-anchor="middle" class="b">RDS</text>
+<text x="387" y="211" text-anchor="middle" class="small">Seoul</text>
+<rect x="456" y="180" width="110" height="40" rx="3" class="box"/>
+<text x="511" y="197" text-anchor="middle" class="b">RDS</text>
+<text x="511" y="211" text-anchor="middle" class="small">Tokyo</text>
+<rect x="580" y="180" width="110" height="40" rx="3" class="box"/>
+<text x="635" y="197" text-anchor="middle" class="b">RDS</text>
+<text x="635" y="211" text-anchor="middle" class="small">Oregon</text>
+<rect x="332" y="232" width="358" height="34" rx="3" class="box"/>
+<text x="511" y="253" text-anchor="middle">네트워크 설정 한 번만, IAM Role 불필요</text>
+</svg>
