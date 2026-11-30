@@ -14,83 +14,96 @@ import Base from '../layouts/Base.astro';
 
   <section class="section">
     <div class="section-head">
-      <h2>Experience</h2>
-      <span class="aside no-print">자세한 내용은 <a class="link" href="/portfolio/">포트폴리오</a>에 있습니다.</span>
+      <h2>Work Experience</h2>
+      <span class="aside no-print">자세한 내용은 <a class="link" href="/portfolio/">포트폴리오</a>를 참고해 주세요.</span>
     </div>
 
-    <div class="exp">
-      <div class="exp-head">
+    <article class="exp">
+      <header class="exp-head">
         <span><b>사이오닉에이아이</b> <span class="muted">백엔드 엔지니어</span></span>
-        <span class="meta">2026.05 — 재직 중</span>
-      </div>
-      <div class="exp-intro">
-        <p>문서 파서 <b>[Storm Parse]</b>와 데이터 플랫폼 <b>[Knowledge Base]</b>의 주 담당자로, SaaS 개발과 운영, 고객사 온프레미스 반입, 기능 고도화를 맡고 있습니다.</p>
+        <span class="meta">2026.05 — now</span>
+      </header>
+      <blockquote class="exp-quote">
+        <p>문서 파서 [Storm Parse]와 데이터 플랫폼 [Knowledge Base]의 주 담당자로, SaaS 개발과 운영, 고객사 온프레미스 반입, 기능 고도화를 맡고 있습니다.</p>
         <p>LLM 추론 Fallback, 비동기 작업 큐, 포맷별 문서 렌더링, Excel 표 구조화, 인덱싱 파이프라인, 민감정보 마스킹, 고객사별 인증 연동 등 문서 처리 서비스의 기반을 만들고 운영하고 있습니다.</p>
-      </div>
-      <ul class="plain">
+      </blockquote>
+      <ul class="exp-list">
         <li>
-          대량 요청 시 Excel 파싱 작업이 멈추던 장애의 원인을 찾아 실행 구조를 바꾸고, 미완료 작업 감시를 추가했습니다.
-          <a class="link subtle" href="/portfolio/parse-deadlock/">미완료 1,115건 → 0건</a>
+          <a class="link" href="/portfolio/parse-deadlock/">Excel 파싱 데드락 해결</a>
+          <span class="exp-meta">미완료 작업 1,115건 → 0건</span>
         </li>
         <li>
-          AI 에이전트로 늘어난 PR을 리뷰만으로 감당하지 않도록, 사용자 흐름을 실제로 실행해 확인하는 Journey 검증 체계를 만들었습니다.
-          <a class="link subtle" href="/portfolio/journey/">여정 5종, PR마다 관련 여정만 실행</a>
+          <a class="link" href="/portfolio/journey/">Journey 검증 체계 구축</a>
+          <span class="exp-meta">PR마다 관련 사용자 흐름만 실행</span>
         </li>
         <li>
-          고객사 온프레미스 배포를 위해 Spring 프로파일로 LLM, 저장소, 인증을 설정만으로 교체할 수 있게 하고, 설정이 틀리면 설치 현장에서 부팅이 실패하도록 바꿨습니다.
-          <a class="link subtle" href="/portfolio/onprem-failfast/">설정 오류를 부팅 시점에 발견</a>
+          <a class="link" href="/portfolio/onprem-failfast/">온프레미스 배포 구성 설계</a>
+          <span class="exp-meta">설정 오류를 부팅 시점에 발견</span>
         </li>
         <li>
-          별도 Python 서비스로 분리돼 있던 레이아웃 처리를 Kotlin 애플리케이션 모듈로 옮겨 HTTP 왕복과 폴링을 없앴습니다.
-          <a class="link subtle" href="/portfolio/doclayout-kotlin/">골든 대조 불일치 0건</a>
+          <a class="link" href="/portfolio/doclayout-kotlin/">Python 레이아웃 서비스 Kotlin 이관</a>
+          <span class="exp-meta">골든 대조 불일치 0건</span>
         </li>
       </ul>
-    </div>
+    </article>
 
-    <div class="exp">
-      <div class="exp-head">
+    <article class="exp">
+      <header class="exp-head">
         <span><b>넛지헬스케어</b> <span class="muted">백엔드 엔지니어 인턴</span></span>
         <span class="meta">2026.03 — 2026.05</span>
-      </div>
-      <ul class="plain">
+      </header>
+      <blockquote class="exp-quote">
+        <p>데이터 팀에서 멀티 계정 AWS 인프라를 정리하고, trace 분석 파이프라인을 설계해 만들었습니다.</p>
+      </blockquote>
+      <ul class="exp-list">
         <li>
-          서비스 계정마다 흩어져 있던 데이터 팀 AWS 리소스를 허브 계정으로 모으고, 콘솔 수동 작업을 Terraform과 PR 리뷰 기반 배포로 바꿨습니다.
-          <a class="link subtle" href="/portfolio/de-infra/">계정 15개 이상을 허브 하나로</a>
+          <a class="link" href="/portfolio/de-infra/">멀티 계정 AWS 인프라 중앙화와 Terraform 전환</a>
+          <span class="exp-meta">서비스 계정 15개 이상, PR 리뷰 기반 배포</span>
         </li>
         <li>
-          보존 기간이 짧은 Tempo trace를 BigQuery로 옮기는 파이프라인을 세 가지 안으로 비교해 Airflow와 Glue Spark로 만들었습니다.
-          <a class="link subtle" href="/portfolio/trace-pipeline/">관리 포인트를 줄인 구조</a>
+          <a class="link" href="/portfolio/trace-pipeline/">Trace 데이터 분석 파이프라인</a>
+          <span class="exp-meta">Airflow, Glue Spark, BigQuery</span>
         </li>
       </ul>
-    </div>
+    </article>
 
-    <div class="exp">
-      <div class="exp-head">
+    <article class="exp">
+      <header class="exp-head">
         <span><b>에이비일팔공</b> <span class="muted">백엔드 엔지니어 인턴</span></span>
         <span class="meta">2025.01 — 2025.09</span>
-      </div>
-      <ul class="plain">
+      </header>
+      <blockquote class="exp-quote">
+        <p>광고 데이터 ETL과 외부 API 문서 변경 감지 시스템을 개선했습니다.</p>
+      </blockquote>
+      <ul class="exp-list">
         <li>
-          광고 비용 ETL의 SQL 병목과 대용량 파일 처리 구조를 개선했습니다.
-          <a class="link subtle" href="/portfolio/etl-mapreduce/">전체 4시간 34분 → 1시간 50분</a>
+          <a class="link" href="/portfolio/etl-mapreduce/">광고 비용 ETL 개선</a>
+          <span class="exp-meta">전체 4시간 34분 → 1시간 50분</span>
         </li>
         <li>
-          외부 API 문서 변경 감지 시스템이 의미 없는 변경까지 알리던 문제를 고쳐, 아무도 보지 않던 알림 채널을 다시 쓰이게 했습니다.
-          <a class="link subtle" href="/portfolio/doc-change-tracker/">분기 알림 220건 → 48건</a>
+          <a class="link" href="/portfolio/doc-change-tracker/">문서 변경 감지 알림 개선</a>
+          <span class="exp-meta">분기 알림 220건 → 48건</span>
         </li>
       </ul>
-    </div>
+    </article>
   </section>
 </Base>
 
 <style>
-  .exp { margin-bottom: 28px; }
-  .exp-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-  .exp-summary { margin: 2px 0 6px; font-size: 14px; }
-  .exp-intro { margin: 6px 0 10px; }
-  .exp-intro p { margin: 0 0 4px; }
-  .exp li a.subtle { font-size: 13px; margin-left: 6px; white-space: nowrap; }
+  .exp { margin-bottom: 30px; }
+  .exp-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+  .exp-quote {
+    margin: 0 0 14px; padding: 0 0 0 16px;
+    border-left: 3px solid color-mix(in srgb, var(--accent) 55%, transparent);
+    color: var(--ink-muted); font-size: 14.5px; line-height: 1.7;
+  }
+  .exp-quote p { margin: 0 0 6px; }
+  .exp-quote p:last-child { margin-bottom: 0; }
+  .exp-list { margin: 0; padding-left: 20px; font-size: 14.5px; line-height: 1.75; }
+  .exp-list li { margin-bottom: 4px; }
+  .exp-meta { margin-left: 8px; font-size: 13px; color: var(--ink-subtle); }
   @media print {
-    .exp li a.subtle { white-space: normal; }
+    .exp { margin-bottom: 14px; }
+    .exp-quote, .exp-list { line-height: 1.45; }
   }
 </style>
