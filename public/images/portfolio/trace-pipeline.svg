@@ -1,51 +1,64 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -8 724 266" width="1086">
 <style>
-text{font-family:Pretendard,"Apple SD Gothic Neo",sans-serif;font-size:11px;fill:#111}
-.small{font-size:9.5px;fill:#555}.tag{font-size:10px;font-weight:700;fill:#777;letter-spacing:.5px}.b{font-weight:700}
-.box{fill:#fff;stroke:#444;stroke-width:1}.box-bad{fill:#fdecea;stroke:#d33;stroke-width:1}.box-new{fill:#eef4ff;stroke:#1a5fd0;stroke-width:1}
-.zone{fill:none;stroke:#999;stroke-width:1;stroke-dasharray:4 3}.zone-bad{fill:#fffafa;stroke:#d33;stroke-width:1;stroke-dasharray:4 3}.zone-new{fill:#f7faff;stroke:#1a5fd0;stroke-width:1;stroke-dasharray:4 3}
-.blue{stroke:#1a5fd0;stroke-width:1.6;fill:none}.orange{stroke:#e07b00;stroke-width:1.6;fill:none}.red{stroke:#d33;stroke-width:1.4;fill:none;stroke-dasharray:4 3}.dark{stroke:#555;stroke-width:1.4;fill:none}.divider{stroke:#ddd;stroke-width:1}
+text{font-family:Pretendard,"Apple SD Gothic Neo",sans-serif;font-size:11px;fill:#1f2328}
+.small{font-size:9.5px;fill:#59616c}.tag{font-size:10px;font-weight:700;fill:#8a919c;letter-spacing:.6px}.b{font-weight:700}
+.r-client{fill:#eaf1fd;stroke:#6b8ed8}.r-api{fill:#f3edfd;stroke:#9373d6}.r-proc{fill:#e7f5f5;stroke:#44a0a5}
+.r-queue{fill:#fdf5d9;stroke:#c9a233}.r-store{fill:#e8f5ea;stroke:#55a165}.r-ext{fill:#f2f4f7;stroke:#8a94a3}
+.shape{stroke-width:1.2}
+.shape.st-new{stroke-width:2.4}
+.shape.st-bad{fill:#fdeceb;stroke:#d64545;stroke-width:1.4;stroke-dasharray:4 3}
+.t-client{fill:#2d4f9e}.t-api{fill:#5a3aa3}.t-proc{fill:#1d6c71}.t-queue{fill:#856512}.t-store{fill:#2c6b39}.t-ext{fill:#4a5462}.t-bad{fill:#a52a2a}
+.zone{fill:#f7f8fa;stroke:#d3d8df;stroke-width:1}
+.zone-new{fill:#f3f7ff;stroke:#a9c1ef;stroke-width:1}
+.zone-bad{fill:#fff6f5;stroke:#eaa9a3;stroke-width:1;stroke-dasharray:4 3}
+.badge-new{fill:#2f63d6}.badge-bad{fill:#d64545}.badge-t{font-size:7.5px;font-weight:700;fill:#fff;letter-spacing:.4px}
+.blue{stroke:#2f63d6;stroke-width:1.6;fill:none}.orange{stroke:#e07b00;stroke-width:1.6;fill:none}
+.red{stroke:#d64545;stroke-width:1.4;fill:none;stroke-dasharray:4 3}.dark{stroke:#6b7380;stroke-width:1.4;fill:none}.divider{stroke:#e3e6ea;stroke-width:1}
 </style>
 <defs>
-<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a5fd0"/></marker>
+<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f63d6"/></marker>
 <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e07b00"/></marker>
-<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d33"/></marker>
-<marker id="ad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+<marker id="ad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7380"/></marker>
 </defs>
 <rect x="-12" y="-8" width="724" height="266" fill="#fff"/>
 <text x="0" y="12" class="tag">검토 후 제외</text>
-<rect x="0" y="22" width="340" height="62" rx="3" class="box-bad"/>
-<text x="170" y="36" text-anchor="middle" class="b">A. Athena 기반 ETL</text>
+<rect x="0.0" y="22.0" width="340.0" height="62.0" rx="6" class="shape r-proc st-bad"/>
+<text x="170" y="36" text-anchor="middle" class="b t-bad">A. Athena 기반 ETL</text>
 <text x="170" y="50" text-anchor="middle" class="small">parquet 분리 전처리, Glue Catalog 2개,</text>
 <text x="170" y="64" text-anchor="middle" class="small">STS Transfer, 계정 간 IAM 체인</text>
 <text x="170" y="78" text-anchor="middle" class="small">→ 실패 지점이 너무 많음</text>
-<rect x="360" y="22" width="340" height="62" rx="3" class="box-bad"/>
-<text x="530" y="43" text-anchor="middle" class="b">B. Alloy에서 BigQuery로 직접 export</text>
+<rect x="360.0" y="22.0" width="340.0" height="62.0" rx="6" class="shape r-proc st-bad"/>
+<text x="530" y="43" text-anchor="middle" class="b t-bad">B. Alloy에서 BigQuery로 직접 export</text>
 <text x="530" y="57" text-anchor="middle" class="small">필터를 바꾸려면 테넌트 재배포, 백엔드 서버 CPU 경합,</text>
 <text x="530" y="71" text-anchor="middle" class="small">테넌트에 GCP 인증정보 배포</text>
 <line x1="0" y1="100" x2="700" y2="100" class="divider"/>
 <text x="0" y="118" class="tag">채택</text>
-<rect x="0" y="130" width="110" height="48" rx="3" class="box"/>
-<text x="55" y="144" text-anchor="middle" class="b">Monitoring S3</text>
+<rect x="0.0" y="130.0" width="110.0" height="48.0" rx="6" class="shape r-store"/>
+<text x="55" y="144" text-anchor="middle" class="b t-store">Monitoring S3</text>
 <text x="55" y="158" text-anchor="middle" class="small">Tempo vParquet4</text>
 <text x="55" y="172" text-anchor="middle" class="small">보존 2일</text>
 <line x1="110" y1="154" x2="138" y2="154" class="orange" marker-end="url(#ao)"/>
-<rect x="140" y="130" width="100" height="48" rx="3" class="box-new"/>
-<text x="190" y="151" text-anchor="middle" class="b">Airflow DAG</text>
+<rect x="140.0" y="130.0" width="100.0" height="48.0" rx="6" class="shape r-proc st-new"/>
+<text x="190" y="151" text-anchor="middle" class="b t-proc">Airflow DAG</text>
 <text x="190" y="165" text-anchor="middle" class="small">Glue job 실행</text>
 <line x1="240" y1="154" x2="268" y2="154" class="orange" marker-end="url(#ao)"/>
-<rect x="270" y="130" width="140" height="48" rx="3" class="box-new"/>
-<text x="340" y="144" text-anchor="middle" class="b">Glue Spark</text>
+<rect x="270.0" y="130.0" width="140.0" height="48.0" rx="6" class="shape r-proc st-new"/>
+<text x="340" y="144" text-anchor="middle" class="b t-proc">Glue Spark</text>
 <text x="340" y="158" text-anchor="middle" class="small">data.parquet만 필터</text>
 <text x="340" y="172" text-anchor="middle" class="small">UNNEST</text>
 <line x1="410" y1="154" x2="438" y2="154" class="orange" marker-end="url(#ao)"/>
-<rect x="440" y="130" width="90" height="48" rx="3" class="box"/>
-<text x="485" y="151" text-anchor="middle" class="b">GCS</text>
-<text x="485" y="165" text-anchor="middle" class="small">필터된 parquet</text>
+<path d="M440.0,133.84 L440.0,174.16 A45.0,3.84 0 0 0 530.0,174.16 L530.0,133.84 A45.0,3.84 0 0 0 440.0,133.84 A45.0,3.84 0 0 0 530.0,133.84" class="shape r-store"/>
+<text x="485" y="153.3" text-anchor="middle" class="b t-store">GCS</text>
+<text x="485" y="167.3" text-anchor="middle" class="small">필터된 parquet</text>
 <line x1="530" y1="154" x2="558" y2="154" class="orange" marker-end="url(#ao)"/>
-<rect x="560" y="130" width="140" height="48" rx="3" class="box"/>
-<text x="630" y="151" text-anchor="middle" class="b">BQ External Table</text>
-<text x="630" y="165" text-anchor="middle" class="small">장기 분석</text>
+<path d="M560.0,133.84 L560.0,174.16 A70.0,3.84 0 0 0 700.0,174.16 L700.0,133.84 A70.0,3.84 0 0 0 560.0,133.84 A70.0,3.84 0 0 0 700.0,133.84" class="shape r-store"/>
+<text x="630" y="153.3" text-anchor="middle" class="b t-store">BQ External Table</text>
+<text x="630" y="167.3" text-anchor="middle" class="small">장기 분석</text>
 <text x="0" y="204" class="small">실행 모드는 Python Shell과 Spark를 실측했습니다. 작은 테넌트는 Python Shell이 쌌지만</text>
 <text x="0" y="218" class="small">하루 1.5TB 테넌트는 Spark가 훨씬 빠르고 쌌고, 경로를 하나로 두기 위해 전부 Spark로 통일했습니다</text>
+<rect x="312" y="16" width="24" height="12" rx="6" class="badge-bad"/><text x="324" y="25" text-anchor="middle" class="badge-t">문제</text>
+<rect x="672" y="16" width="24" height="12" rx="6" class="badge-bad"/><text x="684" y="25" text-anchor="middle" class="badge-t">문제</text>
+<rect x="210" y="124" width="26" height="12" rx="6" class="badge-new"/><text x="223" y="133" text-anchor="middle" class="badge-t">NEW</text>
+<rect x="380" y="124" width="26" height="12" rx="6" class="badge-new"/><text x="393" y="133" text-anchor="middle" class="badge-t">NEW</text>
 </svg>
