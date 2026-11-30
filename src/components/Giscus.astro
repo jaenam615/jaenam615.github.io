@@ -1,0 +1,36 @@
+---
+// 기존 Chirpy 사이트는 문서 제목("글 제목 | 재로그")으로 Discussion 을 찾았다. 페이지 제목이 바뀌어도 기존 댓글이 이어지도록 같은 문자열을 직접 넘긴다
+interface Props {
+  title: string;
+}
+const term = `${Astro.props.title} | 재로그`;
+---
+<div class="giscus" data-term={term}></div>
+<script is:inline>
+  (() => {
+    const theme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+    const s = document.createElement('script');
+    s.src = 'https://giscus.app/client.js';
+    s.async = true;
+    s.crossOrigin = 'anonymous';
+    const attrs = {
+      'data-repo': 'jaenam615/jaenam615.github.io',
+      'data-repo-id': 'R_kgDOLMBWpw',
+      'data-category': 'Announcements',
+      'data-category-id': 'DIC_kwDOLMBWp84CdInI',
+      'data-mapping': 'specific',
+      'data-term': document.querySelector('.giscus').dataset.term,
+      'data-input-position': 'top',
+      'data-reactions-enabled': '1',
+      'data-lang': 'ko',
+      'data-theme': theme,
+    };
+    Object.entries(attrs).forEach(([k, v]) => s.setAttribute(k, v));
+    document.querySelector('.giscus').after(s);
+
+    window.addEventListener('themechange', (e) => {
+      const frame = document.querySelector('iframe.giscus-frame');
+      frame?.contentWindow?.postMessage({ giscus: { setConfig: { theme: e.detail } } }, 'https://giscus.app');
+    });
+  })();
+</script>

@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base>
+  <header>
+    <h1 class="page-title">남재희 <span class="muted" style="font-size: 17px; font-weight: 500; letter-spacing: 0;">Backend Engineer</span></h1>
+    <p class="muted" style="margin: 4px 0 0;">문제를 정의하고, 구조적으로 해결하는 백엔드 엔지니어</p>
+    <p class="meta" style="margin-top: 10px;">
+      <a class="link" href="mailto:jaenam2060@gmail.com">jaenam2060@gmail.com</a>
+      &nbsp;/&nbsp;
+      <a class="link" href="https://github.com/jaenam615" target="_blank" rel="noopener">github.com/jaenam615</a>
+    </p>
+  </header>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>Experience</h2>
+      <span class="aside no-print">자세한 내용은 <a class="link" href="/portfolio/">포트폴리오</a>에 있습니다.</span>
+    </div>
+
+    <div class="exp">
+      <div class="exp-head">
+        <span><b>사이오닉에이아이</b> <span class="muted">백엔드 엔지니어</span></span>
+        <span class="meta">2026.05 — 재직 중</span>
+      </div>
+      <p class="muted exp-summary">문서 파싱 API (Kotlin, Spring Boot, Redis, PostgreSQL)</p>
+      <ul class="plain">
+        <li>
+          대량 요청 시 Excel 파싱 작업이 멈추던 장애의 원인을 찾아 실행 구조를 바꾸고, 미완료 작업 감시를 추가했습니다.
+          <a class="link subtle" href="/portfolio/parse-deadlock/">미완료 1,115건 → 0건</a>
+        </li>
+        <li>
+          AI 에이전트로 늘어난 PR을 리뷰만으로 감당하지 않도록, 사용자 흐름을 실제로 실행해 확인하는 Journey 검증 체계를 만들었습니다.
+          <a class="link subtle" href="/portfolio/journey/">여정 5종, PR마다 관련 여정만 실행</a>
+        </li>
+        <li>고객사 온프레미스 배포를 위해 Spring 프로파일로 LLM, 저장소, 인증을 설정만으로 교체할 수 있게 했습니다. 사내 OAuth2 게이트웨이 연동, AES-GCM 자격증명 암호화, HMAC 요청 서명 인증을 맡았습니다.</li>
+        <li>FastAPI로 분리돼 있던 문서 처리 단계를 Kotlin 애플리케이션 모듈로 옮겨 서비스 간 네트워크 호출을 없앴습니다.</li>
+      </ul>
+    </div>
+
+    <div class="exp">
+      <div class="exp-head">
+        <span><b>에이비일팔공</b> <span class="muted">백엔드 엔지니어 인턴</span></span>
+        <span class="meta">2025.01 — 2025.09</span>
+      </div>
+      <ul class="plain">
+        <li>
+          광고 비용 ETL의 SQL 병목과 대용량 파일 처리 구조를 개선했습니다.
+          <a class="link subtle" href="/portfolio/etl-mapreduce/">전체 4시간 34분 → 1시간 50분</a>
+        </li>
+        <li>외부 API 문서 변경 감지 시스템이 의미 없는 변경까지 알리던 문제를 고쳐 불필요한 알림을 76% 줄였습니다.</li>
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .exp { margin-bottom: 28px; }
+  .exp-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .exp-summary { margin: 2px 0 6px; font-size: 14px; }
+  .exp li a.subtle { font-size: 13px; margin-left: 6px; white-space: nowrap; }
+  @media print {
+    .exp li a.subtle { white-space: normal; }
+  }
+</style>

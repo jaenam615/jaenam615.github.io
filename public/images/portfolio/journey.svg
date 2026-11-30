@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -8 724 232" width="1086">
+<style>
+text{font-family:Pretendard,"Apple SD Gothic Neo",sans-serif;font-size:11px;fill:#111}
+.small{font-size:9.5px;fill:#555}.tag{font-size:10px;font-weight:700;fill:#777;letter-spacing:.5px}.b{font-weight:700}
+.box{fill:#fff;stroke:#444;stroke-width:1}.box-bad{fill:#fdecea;stroke:#d33;stroke-width:1}.box-new{fill:#eef4ff;stroke:#1a5fd0;stroke-width:1}
+.zone{fill:none;stroke:#999;stroke-width:1;stroke-dasharray:4 3}.zone-bad{fill:#fffafa;stroke:#d33;stroke-width:1;stroke-dasharray:4 3}
+.blue{stroke:#1a5fd0;stroke-width:1.6;fill:none}.orange{stroke:#e07b00;stroke-width:1.6;fill:none}.red{stroke:#d33;stroke-width:1.4;fill:none;stroke-dasharray:4 3}.divider{stroke:#ddd;stroke-width:1}
+</style>
+<defs>
+<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a5fd0"/></marker>
+<marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e07b00"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d33"/></marker>
+</defs>
+<rect x="-12" y="-8" width="724" height="232" fill="#fff"/>
+      <rect x="0" y="8" width="130" height="30" rx="3" class="box"/>
+      <text x="65" y="27" text-anchor="middle">Claude Code 훅</text>
+      <rect x="0" y="46" width="130" height="30" rx="3" class="box"/>
+      <text x="65" y="65" text-anchor="middle">git pre-push</text>
+      <rect x="0" y="84" width="130" height="30" rx="3" class="box"/>
+      <text x="65" y="103" text-anchor="middle">PR CI</text>
+      <rect x="0" y="128" width="130" height="30" rx="3" class="box"/>
+      <text x="65" y="147" text-anchor="middle">매일 03:00 전체 실행</text>
+
+      <line x1="130" y1="23" x2="168" y2="58" class="blue" marker-end="url(#ab)"/>
+      <line x1="130" y1="61" x2="168" y2="66" class="blue" marker-end="url(#ab)"/>
+      <line x1="130" y1="99" x2="168" y2="76" class="blue" marker-end="url(#ab)"/>
+      <rect x="170" y="34" width="135" height="66" rx="3" class="box-new"/>
+      <text x="237" y="56" text-anchor="middle" class="b">변경 파일 ↔ covers</text>
+      <text x="237" y="72" text-anchor="middle" class="small">Journey 정의와 매칭해</text>
+      <text x="237" y="86" text-anchor="middle" class="small">관련 여정만 선택</text>
+
+      <line x1="305" y1="67" x2="338" y2="67" class="blue" marker-end="url(#ab)"/>
+      <path d="M130,143 L320,143 L320,130 L338,130" class="orange" marker-end="url(#ao)"/>
+      <text x="230" y="137" text-anchor="middle" class="small">전체 여정</text>
+      <rect x="340" y="34" width="120" height="116" rx="3" class="box-new"/>
+      <text x="400" y="62" text-anchor="middle" class="b">Journey 실행</text>
+      <text x="400" y="82" text-anchor="middle" class="small">업로드 → 파싱</text>
+      <text x="400" y="96" text-anchor="middle" class="small">→ 인덱싱 → 검색</text>
+      <text x="400" y="116" text-anchor="middle" class="small">API 호출 순서</text>
+      <text x="400" y="130" text-anchor="middle" class="small">+ 기대 결과</text>
+
+      <line x1="460" y1="92" x2="493" y2="92" class="blue" marker-end="url(#ab)"/>
+      <rect x="495" y="4" width="205" height="166" rx="4" class="zone"/>
+      <text x="507" y="20" class="b">격리 스택</text>
+      <rect x="505" y="30" width="90" height="23" rx="3" class="box"/>
+      <text x="550" y="46" text-anchor="middle">controlplane</text>
+      <rect x="505" y="57" width="90" height="23" rx="3" class="box"/>
+      <text x="550" y="73" text-anchor="middle">worker</text>
+      <rect x="505" y="84" width="90" height="23" rx="3" class="box"/>
+      <text x="550" y="100" text-anchor="middle">PostgreSQL</text>
+      <rect x="505" y="111" width="90" height="23" rx="3" class="box"/>
+      <text x="550" y="127" text-anchor="middle">Qdrant</text>
+      <rect x="602" y="30" width="90" height="23" rx="3" class="box"/>
+      <text x="647" y="46" text-anchor="middle">S3 (rustfs)</text>
+      <rect x="602" y="57" width="90" height="23" rx="3" class="box-new"/>
+      <text x="647" y="73" text-anchor="middle">fake 파싱</text>
+      <rect x="602" y="84" width="90" height="23" rx="3" class="box-new"/>
+      <text x="647" y="100" text-anchor="middle">fake 임베딩</text>
+      <text x="597" y="150" text-anchor="middle" class="small">응답 / DB / Qdrant / 저장소 / 외부 호출 확인</text>
+      <text x="597" y="162" text-anchor="middle" class="small">fake ↔ 실제 클라이언트 동일 계약으로 테스트</text>
+
+      <line x1="380" y1="150" x2="335" y2="180" class="blue" marker-end="url(#ab)"/>
+      <rect x="215" y="182" width="190" height="30" rx="3" class="box"/>
+      <text x="310" y="201" text-anchor="middle">CI Summary / Feature Map</text>
+      <line x1="420" y1="150" x2="485" y2="180" class="orange" marker-end="url(#ao)"/>
+      <rect x="425" y="182" width="190" height="30" rx="3" class="box"/>
+      <text x="520" y="201" text-anchor="middle">실패 시 이슈 생성, 복구 시 종료</text>
+    </svg>
