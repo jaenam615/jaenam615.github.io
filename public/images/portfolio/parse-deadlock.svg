@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -8 724 320" width="1086">
+<style>
+text{font-family:Pretendard,"Apple SD Gothic Neo",sans-serif;font-size:11px;fill:#111}
+.small{font-size:9.5px;fill:#555}.tag{font-size:10px;font-weight:700;fill:#777;letter-spacing:.5px}.b{font-weight:700}
+.box{fill:#fff;stroke:#444;stroke-width:1}.box-bad{fill:#fdecea;stroke:#d33;stroke-width:1}.box-new{fill:#eef4ff;stroke:#1a5fd0;stroke-width:1}
+.zone{fill:none;stroke:#999;stroke-width:1;stroke-dasharray:4 3}.zone-bad{fill:#fffafa;stroke:#d33;stroke-width:1;stroke-dasharray:4 3}
+.blue{stroke:#1a5fd0;stroke-width:1.6;fill:none}.orange{stroke:#e07b00;stroke-width:1.6;fill:none}.red{stroke:#d33;stroke-width:1.4;fill:none;stroke-dasharray:4 3}.divider{stroke:#ddd;stroke-width:1}
+</style>
+<defs>
+<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a5fd0"/></marker>
+<marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e07b00"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d33"/></marker>
+</defs>
+<rect x="-12" y="-8" width="724" height="320" fill="#fff"/>
+      <text x="0" y="12" class="tag">AS-IS</text>
+      <rect x="0" y="30" width="70" height="40" rx="3" class="box"/>
+      <text x="35" y="54" text-anchor="middle">클라이언트</text>
+      <line x1="70" y1="50" x2="158" y2="50" class="blue" marker-end="url(#ab)"/>
+      <text x="114" y="44" text-anchor="middle" class="small">요청 → 200 + jobId</text>
+      <rect x="160" y="30" width="120" height="40" rx="3" class="box"/>
+      <text x="220" y="48" text-anchor="middle" class="b">parse-router API</text>
+      <text x="220" y="62" text-anchor="middle" class="small">접수 후 바로 응답</text>
+      <line x1="220" y1="70" x2="220" y2="90" class="blue" marker-end="url(#ab)"/>
+      <rect x="160" y="92" width="120" height="36" rx="3" class="box"/>
+      <text x="220" y="107" text-anchor="middle" class="b">Redis</text>
+      <text x="220" y="121" text-anchor="middle" class="small">작업 상태 + 결과 본문</text>
+
+      <line x1="280" y1="50" x2="328" y2="50" class="orange" marker-end="url(#ao)"/>
+      <text x="304" y="44" text-anchor="middle" class="small">launch</text>
+      <rect x="330" y="22" width="370" height="112" rx="4" class="zone-bad"/>
+      <text x="342" y="38" class="b">Dispatchers.IO 스레드 풀 (최대 64)</text>
+      <rect x="342" y="48" width="165" height="34" rx="3" class="box-bad"/>
+      <text x="424" y="62" text-anchor="middle">Excel 작업 / runBlocking</text>
+      <text x="424" y="75" text-anchor="middle" class="small">스레드를 잡은 채 대기</text>
+      <rect x="342" y="90" width="165" height="34" rx="3" class="box-bad"/>
+      <text x="424" y="104" text-anchor="middle">Excel 작업 / runBlocking</text>
+      <text x="424" y="117" text-anchor="middle" class="small">… 64개 전부</text>
+      <rect x="535" y="62" width="155" height="40" rx="3" class="box"/>
+      <text x="612" y="79" text-anchor="middle">안쪽 withContext(IO)</text>
+      <text x="612" y="93" text-anchor="middle" class="small">같은 풀의 빈 스레드를 대기</text>
+      <line x1="507" y1="65" x2="533" y2="76" class="red" marker-end="url(#ar)"/>
+      <line x1="507" y1="107" x2="533" y2="90" class="red" marker-end="url(#ar)"/>
+      <text x="612" y="122" text-anchor="middle" class="small" style="fill:#d33">서로 기다리며 전체 정지</text>
+      <text x="0" y="150" class="small">작업 감시가 없어, 시작도 못 한 작업은 ACCEPTED 상태로 남고 vLLM 호출 타임아웃도 시작되지 않습니다</text>
+
+      <line x1="0" y1="164" x2="700" y2="164" class="divider"/>
+
+      <text x="0" y="182" class="tag">TO-BE</text>
+      <rect x="0" y="196" width="70" height="40" rx="3" class="box"/>
+      <text x="35" y="220" text-anchor="middle">클라이언트</text>
+      <line x1="70" y1="216" x2="158" y2="216" class="blue" marker-end="url(#ab)"/>
+      <text x="114" y="210" text-anchor="middle" class="small">요청 → 200 + jobId</text>
+      <rect x="160" y="196" width="120" height="40" rx="3" class="box"/>
+      <text x="220" y="214" text-anchor="middle" class="b">parse-router API</text>
+      <text x="220" y="228" text-anchor="middle" class="small">접수 후 바로 응답</text>
+      <line x1="220" y1="236" x2="220" y2="256" class="blue" marker-end="url(#ab)"/>
+      <rect x="160" y="258" width="120" height="36" rx="3" class="box-new"/>
+      <text x="220" y="273" text-anchor="middle" class="b">Redis</text>
+      <text x="220" y="287" text-anchor="middle" class="small">작업 상태 + 결과 위치</text>
+
+      <line x1="280" y1="216" x2="328" y2="216" class="orange" marker-end="url(#ao)"/>
+      <text x="304" y="210" text-anchor="middle" class="small">launch</text>
+      <rect x="330" y="190" width="185" height="52" rx="3" class="box-new"/>
+      <text x="422" y="210" text-anchor="middle" class="b">Virtual Thread 실행기</text>
+      <text x="422" y="226" text-anchor="middle" class="small">PDF, Excel 동일 실행 모델</text>
+      <rect x="330" y="256" width="185" height="40" rx="3" class="box-new"/>
+      <text x="422" y="273" text-anchor="middle" class="b">Reaper / 미완료 작업 감시</text>
+      <text x="422" y="287" text-anchor="middle" class="small">5분마다, 120분 넘으면 ERRORED</text>
+      <line x1="330" y1="276" x2="282" y2="276" class="orange" marker-end="url(#ao)"/>
+
+      <line x1="515" y1="206" x2="558" y2="206" class="orange" marker-end="url(#ao)"/>
+      <rect x="560" y="190" width="140" height="36" rx="3" class="box-new"/>
+      <text x="630" y="205" text-anchor="middle" class="b">Object Storage</text>
+      <text x="630" y="219" text-anchor="middle" class="small">결과 본문</text>
+      <line x1="515" y1="232" x2="558" y2="248" class="orange" marker-end="url(#ao)"/>
+      <rect x="560" y="236" width="140" height="36" rx="3" class="box-new"/>
+      <text x="630" y="251" text-anchor="middle" class="b">in-flight 지표</text>
+      <text x="630" y="265" text-anchor="middle" class="small">진행 중 작업 수 → Grafana</text>
+    </svg>

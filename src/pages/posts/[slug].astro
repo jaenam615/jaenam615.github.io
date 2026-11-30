@@ -1,0 +1,27 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Giscus from '../../components/Giscus.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data.date;
+const date = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+---
+<Base title={entry.data.title}>
+  <p class="meta" style="margin: 0 0 6px;">{date} / {entry.data.categories.join(' / ')}</p>
+  <h1 class="page-title">{entry.data.title}</h1>
+  {entry.data.tags.length > 0 && <div class="tags">{entry.data.tags.map((t) => `#${t}`).join(' ')}</div>}
+  <article class="prose">
+    <Content />
+  </article>
+  <p class="no-print" style="margin-top: 56px;"><a class="link" href="/blog/">← 글 목록</a></p>
+  <div class="no-print" style="margin-top: 32px;">
+    <Giscus title={entry.data.title} />
+  </div>
+</Base>
