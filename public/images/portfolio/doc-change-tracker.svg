@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -8 724 256" width="1086">
+<style>
+text{font-family:Pretendard,"Apple SD Gothic Neo",sans-serif;font-size:11px;fill:#111}
+.small{font-size:9.5px;fill:#555}.tag{font-size:10px;font-weight:700;fill:#777;letter-spacing:.5px}.b{font-weight:700}
+.box{fill:#fff;stroke:#444;stroke-width:1}.box-bad{fill:#fdecea;stroke:#d33;stroke-width:1}.box-new{fill:#eef4ff;stroke:#1a5fd0;stroke-width:1}
+.zone{fill:none;stroke:#999;stroke-width:1;stroke-dasharray:4 3}.zone-bad{fill:#fffafa;stroke:#d33;stroke-width:1;stroke-dasharray:4 3}.zone-new{fill:#f7faff;stroke:#1a5fd0;stroke-width:1;stroke-dasharray:4 3}
+.blue{stroke:#1a5fd0;stroke-width:1.6;fill:none}.orange{stroke:#e07b00;stroke-width:1.6;fill:none}.red{stroke:#d33;stroke-width:1.4;fill:none;stroke-dasharray:4 3}.dark{stroke:#555;stroke-width:1.4;fill:none}.divider{stroke:#ddd;stroke-width:1}
+</style>
+<defs>
+<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a5fd0"/></marker>
+<marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e07b00"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d33"/></marker>
+<marker id="ad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker>
+</defs>
+<rect x="-12" y="-8" width="724" height="256" fill="#fff"/>
+<text x="0" y="12" class="tag">AS-IS</text>
+<rect x="0" y="24" width="120" height="40" rx="3" class="box"/>
+<text x="60" y="41" text-anchor="middle" class="b">크롤러</text>
+<text x="60" y="55" text-anchor="middle" class="small">하루 6회</text>
+<line x1="120" y1="44" x2="168" y2="44" class="orange" marker-end="url(#ao)"/>
+<rect x="170" y="24" width="130" height="40" rx="3" class="box"/>
+<text x="235" y="41" text-anchor="middle" class="b">해시 비교</text>
+<text x="235" y="55" text-anchor="middle" class="small">전후가 다르면 변경</text>
+<line x1="300" y1="44" x2="348" y2="44" class="orange" marker-end="url(#ao)"/>
+<rect x="350" y="18" width="180" height="52" rx="3" class="box-bad"/>
+<text x="440" y="34" text-anchor="middle" class="b">알림 채널</text>
+<text x="440" y="48" text-anchor="middle" class="small">줄바꿈 하나에도 알림</text>
+<text x="440" y="62" text-anchor="middle" class="small">크롤링 오류도 매번</text>
+<text x="545" y="40" class="small">아무도 보지 않는 채널</text>
+<text x="545" y="54" class="small">사람이 직접 문서 확인</text>
+<line x1="0" y1="88" x2="700" y2="88" class="divider"/>
+<text x="0" y="106" class="tag">TO-BE</text>
+<rect x="0" y="118" width="120" height="44" rx="3" class="box-new"/>
+<text x="60" y="130" text-anchor="middle" class="b">크롤러</text>
+<text x="60" y="144" text-anchor="middle" class="small">하루 1회</text>
+<text x="60" y="158" text-anchor="middle" class="small">문서별 임계값</text>
+<line x1="120" y1="140" x2="148" y2="140" class="orange" marker-end="url(#ao)"/>
+<rect x="150" y="120" width="110" height="40" rx="3" class="box"/>
+<text x="205" y="144" text-anchor="middle" class="b">해시 비교</text>
+<line x1="260" y1="140" x2="288" y2="140" class="orange" marker-end="url(#ao)"/>
+<rect x="290" y="116" width="150" height="48" rx="3" class="box-new"/>
+<text x="365" y="137" text-anchor="middle" class="b">OpenAI 판단</text>
+<text x="365" y="151" text-anchor="middle" class="small">의미 있는 변경인가</text>
+<line x1="440" y1="130" x2="498" y2="124" class="orange" marker-end="url(#ao)"/>
+<text x="470" y="116" text-anchor="middle" class="small">의미 있음</text>
+<line x1="440" y1="150" x2="498" y2="172" class="orange" marker-end="url(#ao)"/>
+<text x="470" y="176" text-anchor="middle" class="small">걸러짐</text>
+<rect x="500" y="106" width="200" height="34" rx="3" class="box"/>
+<text x="600" y="127" text-anchor="middle" class="b">알림 채널</text>
+<rect x="500" y="156" width="200" height="34" rx="3" class="box-new"/>
+<text x="600" y="170" text-anchor="middle" class="b">fallback 채널</text>
+<text x="600" y="184" text-anchor="middle" class="small">걸러진 변경도 확인 가능</text>
+<text x="0" y="220" class="small">크롤링 오류는 같은 문서에서 반복될 때만 알립니다</text>
+</svg>

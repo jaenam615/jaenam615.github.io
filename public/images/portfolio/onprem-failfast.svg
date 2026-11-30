@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -8 724 346" width="1086">
+<style>
+text{font-family:Pretendard,"Apple SD Gothic Neo",sans-serif;font-size:11px;fill:#111}
+.small{font-size:9.5px;fill:#555}.tag{font-size:10px;font-weight:700;fill:#777;letter-spacing:.5px}.b{font-weight:700}
+.box{fill:#fff;stroke:#444;stroke-width:1}.box-bad{fill:#fdecea;stroke:#d33;stroke-width:1}.box-new{fill:#eef4ff;stroke:#1a5fd0;stroke-width:1}
+.zone{fill:none;stroke:#999;stroke-width:1;stroke-dasharray:4 3}.zone-bad{fill:#fffafa;stroke:#d33;stroke-width:1;stroke-dasharray:4 3}.zone-new{fill:#f7faff;stroke:#1a5fd0;stroke-width:1;stroke-dasharray:4 3}
+.blue{stroke:#1a5fd0;stroke-width:1.6;fill:none}.orange{stroke:#e07b00;stroke-width:1.6;fill:none}.red{stroke:#d33;stroke-width:1.4;fill:none;stroke-dasharray:4 3}.dark{stroke:#555;stroke-width:1.4;fill:none}.divider{stroke:#ddd;stroke-width:1}
+</style>
+<defs>
+<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a5fd0"/></marker>
+<marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e07b00"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d33"/></marker>
+<marker id="ad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker>
+</defs>
+<rect x="-12" y="-8" width="724" height="346" fill="#fff"/>
+<text x="0" y="12" class="tag">AS-IS</text>
+<rect x="0" y="26" width="100" height="40" rx="3" class="box"/>
+<text x="50" y="43" text-anchor="middle" class="b">설정 env</text>
+<text x="50" y="57" text-anchor="middle" class="small">고객사 이름, 인증 값</text>
+<line x1="100" y1="46" x2="138" y2="46" class="dark" marker-end="url(#ad)"/>
+<rect x="140" y="26" width="170" height="40" rx="3" class="box"/>
+<text x="225" y="43" text-anchor="middle" class="b">@ConditionalOnProperty</text>
+<text x="225" y="57" text-anchor="middle" class="small">값이 있을 때만 인증 등록</text>
+<line x1="310" y1="46" x2="408" y2="46" class="dark" marker-end="url(#ad)"/>
+<text x="359" y="41" text-anchor="middle" class="small">env 누락, 오타</text>
+<rect x="410" y="26" width="150" height="40" rx="3" class="box-bad"/>
+<text x="485" y="43" text-anchor="middle" class="b">정상 부팅</text>
+<text x="485" y="57" text-anchor="middle" class="small">인증만 빠진 채</text>
+<rect x="0" y="92" width="100" height="36" rx="3" class="box"/>
+<text x="50" y="114" text-anchor="middle" class="b">parse-router</text>
+<line x1="100" y1="110" x2="408" y2="110" class="blue" marker-end="url(#ab)"/>
+<text x="254" y="105" text-anchor="middle" class="small">LLM 호출, 토큰 없음</text>
+<rect x="410" y="92" width="150" height="36" rx="3" class="box"/>
+<text x="485" y="114" text-anchor="middle" class="b">사내 인증 게이트웨이</text>
+<line x1="560" y1="110" x2="588" y2="110" class="red" marker-end="url(#ar)"/>
+<rect x="590" y="86" width="110" height="48" rx="3" class="box-bad"/>
+<text x="645" y="100" text-anchor="middle" class="b">401</text>
+<text x="645" y="114" text-anchor="middle" class="small">고객사 운영 중에</text>
+<text x="645" y="128" text-anchor="middle" class="small">처음 드러남</text>
+<text x="0" y="152" class="small">설치 후에는 로그를 볼 수 없고, 설치 엔지니어는 부팅 성공만 확인하고 철수합니다</text>
+<line x1="0" y1="166" x2="700" y2="166" class="divider"/>
+<text x="0" y="184" class="tag">TO-BE</text>
+<rect x="0" y="196" width="100" height="40" rx="3" class="box"/>
+<text x="50" y="213" text-anchor="middle" class="b">설정 env</text>
+<text x="50" y="227" text-anchor="middle" class="small">고객사 이름, 인증 값</text>
+<line x1="100" y1="216" x2="128" y2="216" class="dark" marker-end="url(#ad)"/>
+<rect x="130" y="196" width="120" height="40" rx="3" class="box-new"/>
+<text x="190" y="213" text-anchor="middle" class="b">OnpremSite enum</text>
+<text x="190" y="227" text-anchor="middle" class="small">목록에 없으면 실패</text>
+<line x1="250" y1="216" x2="278" y2="216" class="dark" marker-end="url(#ad)"/>
+<rect x="280" y="196" width="125" height="40" rx="3" class="box-new"/>
+<text x="342.5" y="213" text-anchor="middle" class="b">requireComplete()</text>
+<text x="342.5" y="227" text-anchor="middle" class="small">빈 env 이름을 알림</text>
+<line x1="405" y1="216" x2="433" y2="216" class="dark" marker-end="url(#ad)"/>
+<rect x="435" y="192" width="140" height="48" rx="3" class="box-new"/>
+<text x="505" y="206" text-anchor="middle" class="b">when(site), else 없음</text>
+<text x="505" y="220" text-anchor="middle" class="small">인증 선택을 한 곳에서</text>
+<text x="505" y="234" text-anchor="middle" class="small">누락하면 컴파일 에러</text>
+<line x1="575" y1="216" x2="598" y2="216" class="dark" marker-end="url(#ad)"/>
+<rect x="600" y="196" width="100" height="40" rx="3" class="box"/>
+<text x="650" y="213" text-anchor="middle" class="b">정상 부팅</text>
+<text x="650" y="227" text-anchor="middle" class="small">검증된 값만 사용</text>
+<path d="M190,236 L190,262" class="red" marker-end="url(#ar)"/>
+<path d="M342,236 L342,262" class="red" marker-end="url(#ar)"/>
+<rect x="130" y="264" width="275" height="30" rx="3" class="box-new"/>
+<text x="267.5" y="283" text-anchor="middle" class="b">부팅 실패, 설치 현장에서 바로 발견</text>
+<rect x="435" y="260" width="140" height="46" rx="3" class="box"/>
+<text x="505" y="273" text-anchor="middle" class="b">external:vllm</text>
+<text x="505" y="287" text-anchor="middle" class="small">VllmAuthInterceptor 추상</text>
+<text x="505" y="301" text-anchor="middle" class="small">고객사를 모름</text>
+<rect x="600" y="260" width="100" height="46" rx="3" class="box-new"/>
+<text x="650" y="280" text-anchor="middle" class="b">고객사 인증 모듈</text>
+<text x="650" y="294" text-anchor="middle" class="small">Interceptor 구현</text>
+<line x1="600" y1="283" x2="577" y2="283" class="dark" marker-end="url(#ad)"/>
+<text x="518" y="322" text-anchor="middle" class="small">vLLM 모듈은 Interceptor가 있으면 끼우고 없으면 그냥 호출합니다</text>
+</svg>
