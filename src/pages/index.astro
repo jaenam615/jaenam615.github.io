@@ -23,7 +23,10 @@ import Base from '../layouts/Base.astro';
         <span><b>사이오닉에이아이</b> <span class="muted">백엔드 엔지니어</span></span>
         <span class="meta">2026.05 — 재직 중</span>
       </div>
-      <p class="muted exp-summary">문서 파싱 API (Kotlin, Spring Boot, Redis, PostgreSQL)</p>
+      <div class="exp-intro">
+        <p>문서 파서 <b>[Storm Parse]</b>와 데이터 플랫폼 <b>[Knowledge Base]</b>의 주 담당자로, SaaS 개발과 운영, 고객사 온프레미스 반입, 기능 고도화를 맡고 있습니다.</p>
+        <p>LLM 추론 Fallback, 비동기 작업 큐, 포맷별 문서 렌더링, Excel 표 구조화, 인덱싱 파이프라인, 민감정보 마스킹, 고객사별 인증 연동 등 문서 처리 서비스의 기반을 만들고 운영하고 있습니다.</p>
+      </div>
       <ul class="plain">
         <li>
           대량 요청 시 Excel 파싱 작업이 멈추던 장애의 원인을 찾아 실행 구조를 바꾸고, 미완료 작업 감시를 추가했습니다.
@@ -33,8 +36,31 @@ import Base from '../layouts/Base.astro';
           AI 에이전트로 늘어난 PR을 리뷰만으로 감당하지 않도록, 사용자 흐름을 실제로 실행해 확인하는 Journey 검증 체계를 만들었습니다.
           <a class="link subtle" href="/portfolio/journey/">여정 5종, PR마다 관련 여정만 실행</a>
         </li>
-        <li>고객사 온프레미스 배포를 위해 Spring 프로파일로 LLM, 저장소, 인증을 설정만으로 교체할 수 있게 했습니다. 사내 OAuth2 게이트웨이 연동, AES-GCM 자격증명 암호화, HMAC 요청 서명 인증을 맡았습니다.</li>
-        <li>FastAPI로 분리돼 있던 문서 처리 단계를 Kotlin 애플리케이션 모듈로 옮겨 서비스 간 네트워크 호출을 없앴습니다.</li>
+        <li>
+          고객사 온프레미스 배포를 위해 Spring 프로파일로 LLM, 저장소, 인증을 설정만으로 교체할 수 있게 하고, 설정이 틀리면 설치 현장에서 부팅이 실패하도록 바꿨습니다.
+          <a class="link subtle" href="/portfolio/onprem-failfast/">설정 오류를 부팅 시점에 발견</a>
+        </li>
+        <li>
+          별도 Python 서비스로 분리돼 있던 레이아웃 처리를 Kotlin 애플리케이션 모듈로 옮겨 HTTP 왕복과 폴링을 없앴습니다.
+          <a class="link subtle" href="/portfolio/doclayout-kotlin/">골든 대조 불일치 0건</a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="exp">
+      <div class="exp-head">
+        <span><b>넛지헬스케어</b> <span class="muted">백엔드 엔지니어 인턴</span></span>
+        <span class="meta">2026.03 — 2026.05</span>
+      </div>
+      <ul class="plain">
+        <li>
+          서비스 계정마다 흩어져 있던 데이터 팀 AWS 리소스를 허브 계정으로 모으고, 콘솔 수동 작업을 Terraform과 PR 리뷰 기반 배포로 바꿨습니다.
+          <a class="link subtle" href="/portfolio/de-infra/">계정 15개 이상을 허브 하나로</a>
+        </li>
+        <li>
+          보존 기간이 짧은 Tempo trace를 BigQuery로 옮기는 파이프라인을 세 가지 안으로 비교해 Airflow와 Glue Spark로 만들었습니다.
+          <a class="link subtle" href="/portfolio/trace-pipeline/">관리 포인트를 줄인 구조</a>
+        </li>
       </ul>
     </div>
 
@@ -48,7 +74,10 @@ import Base from '../layouts/Base.astro';
           광고 비용 ETL의 SQL 병목과 대용량 파일 처리 구조를 개선했습니다.
           <a class="link subtle" href="/portfolio/etl-mapreduce/">전체 4시간 34분 → 1시간 50분</a>
         </li>
-        <li>외부 API 문서 변경 감지 시스템이 의미 없는 변경까지 알리던 문제를 고쳐 불필요한 알림을 76% 줄였습니다.</li>
+        <li>
+          외부 API 문서 변경 감지 시스템이 의미 없는 변경까지 알리던 문제를 고쳐, 아무도 보지 않던 알림 채널을 다시 쓰이게 했습니다.
+          <a class="link subtle" href="/portfolio/doc-change-tracker/">분기 알림 220건 → 48건</a>
+        </li>
       </ul>
     </div>
   </section>
@@ -58,6 +87,8 @@ import Base from '../layouts/Base.astro';
   .exp { margin-bottom: 28px; }
   .exp-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
   .exp-summary { margin: 2px 0 6px; font-size: 14px; }
+  .exp-intro { margin: 6px 0 10px; }
+  .exp-intro p { margin: 0 0 4px; }
   .exp li a.subtle { font-size: 13px; margin-left: 6px; white-space: nowrap; }
   @media print {
     .exp li a.subtle { white-space: normal; }

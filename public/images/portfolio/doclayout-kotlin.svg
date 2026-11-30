@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -8 724 286" width="1086">
+<style>
+text{font-family:Pretendard,"Apple SD Gothic Neo",sans-serif;font-size:11px;fill:#111}
+.small{font-size:9.5px;fill:#555}.tag{font-size:10px;font-weight:700;fill:#777;letter-spacing:.5px}.b{font-weight:700}
+.box{fill:#fff;stroke:#444;stroke-width:1}.box-bad{fill:#fdecea;stroke:#d33;stroke-width:1}.box-new{fill:#eef4ff;stroke:#1a5fd0;stroke-width:1}
+.zone{fill:none;stroke:#999;stroke-width:1;stroke-dasharray:4 3}.zone-bad{fill:#fffafa;stroke:#d33;stroke-width:1;stroke-dasharray:4 3}.zone-new{fill:#f7faff;stroke:#1a5fd0;stroke-width:1;stroke-dasharray:4 3}
+.blue{stroke:#1a5fd0;stroke-width:1.6;fill:none}.orange{stroke:#e07b00;stroke-width:1.6;fill:none}.red{stroke:#d33;stroke-width:1.4;fill:none;stroke-dasharray:4 3}.dark{stroke:#555;stroke-width:1.4;fill:none}.divider{stroke:#ddd;stroke-width:1}
+</style>
+<defs>
+<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a5fd0"/></marker>
+<marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e07b00"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d33"/></marker>
+<marker id="ad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker>
+</defs>
+<rect x="-12" y="-8" width="724" height="286" fill="#fff"/>
+<text x="0" y="12" class="tag">AS-IS</text>
+<rect x="0" y="22" width="200" height="104" rx="4" class="zone"/>
+<text x="10" y="37" class="b">parse-router (Kotlin)</text>
+<rect x="12" y="42" width="176" height="32" rx="3" class="box"/>
+<text x="100" y="62" text-anchor="middle">렌더링, LLM 파싱</text>
+<rect x="12" y="82" width="176" height="34" rx="3" class="box"/>
+<text x="100" y="96" text-anchor="middle">결과 파일 저장</text>
+<text x="100" y="110" text-anchor="middle" class="small">레이아웃 서비스가 다시 읽음</text>
+<line x1="200" y1="60" x2="268" y2="60" class="blue" marker-end="url(#ab)"/>
+<text x="234" y="54" text-anchor="middle" class="small">HTTP 제출</text>
+<path d="M200,92 L268,92" class="blue" marker-end="url(#ab)"/>
+<text x="234" y="108" text-anchor="middle" class="small">3초 폴링</text>
+<text x="234" y="120" text-anchor="middle" class="small">최대 600회</text>
+<rect x="270" y="22" width="230" height="104" rx="4" class="zone-bad"/>
+<text x="280" y="37" class="b">doc-layout (Python)</text>
+<rect x="282" y="42" width="206" height="32" rx="3" class="box-bad"/>
+<text x="385" y="62" text-anchor="middle">결과 파일, 페이지 이미지 다시 읽기</text>
+<rect x="282" y="82" width="206" height="34" rx="3" class="box"/>
+<text x="385" y="96" text-anchor="middle">박스 정리, 매칭, 조립</text>
+<text x="385" y="110" text-anchor="middle" class="small">CPU 규칙 2,309줄</text>
+<line x1="500" y1="72" x2="548" y2="72" class="blue" marker-end="url(#ab)"/>
+<rect x="550" y="46" width="150" height="52" rx="3" class="box"/>
+<text x="625" y="62" text-anchor="middle" class="b">GPU 모델 서버 2개</text>
+<text x="625" y="76" text-anchor="middle" class="small">박스 검출</text>
+<text x="625" y="90" text-anchor="middle" class="small">원래 원격</text>
+<line x1="0" y1="140" x2="700" y2="140" class="divider"/>
+<text x="0" y="158" class="tag">TO-BE</text>
+<rect x="0" y="168" width="500" height="70" rx="4" class="zone-new"/>
+<text x="10" y="183" class="b">parse-router (Kotlin)</text>
+<rect x="12" y="188" width="176" height="38" rx="3" class="box"/>
+<text x="100" y="204" text-anchor="middle">렌더링, LLM 파싱</text>
+<text x="100" y="218" text-anchor="middle" class="small">로컬 이미지 유지</text>
+<line x1="188" y1="207" x2="238" y2="207" class="blue" marker-end="url(#ab)"/>
+<text x="213" y="202" text-anchor="middle" class="small">함수 호출</text>
+<rect x="240" y="188" width="248" height="38" rx="3" class="box-new"/>
+<text x="364" y="204" text-anchor="middle" class="b">레이아웃 모듈</text>
+<text x="364" y="218" text-anchor="middle" class="small">박스 정리, 매칭, 조립</text>
+<line x1="500" y1="207" x2="548" y2="207" class="blue" marker-end="url(#ab)"/>
+<rect x="550" y="182" width="150" height="52" rx="3" class="box"/>
+<text x="625" y="205" text-anchor="middle" class="b">GPU 모델 서버 2개</text>
+<text x="625" y="219" text-anchor="middle" class="small">그대로</text>
+<text x="0" y="260" class="small">레이아웃이 실패해도 파싱 결과는 그대로 돌려주고 에러 필드만 채웁니다. 온프렘 설치 컨테이너 3개 → 2개</text>
+</svg>
