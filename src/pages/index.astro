@@ -24,25 +24,25 @@ import Base from '../layouts/Base.astro';
         <span class="meta">2026.05 — now</span>
       </header>
       <blockquote class="exp-quote">
-        <p>문서 파서 [Storm Parse]와 데이터 플랫폼 [Knowledge Base]의 주 담당자로, SaaS 개발과 운영, 고객사 온프레미스 반입, 기능 고도화를 맡고 있습니다.</p>
+        <p>30일 동안 최대 52만 페이지를 처리한 문서 파서 [Storm Parse]와 데이터 플랫폼 [Knowledge Base]의 주 담당자로, SaaS 개발과 운영, 고객사 온프레미스 반입, 기능 고도화를 맡고 있습니다.</p>
         <p>LLM 추론 Fallback, 비동기 작업 큐, 포맷별 문서 렌더링, Excel 표 구조화, 인덱싱 파이프라인, 민감정보 마스킹, 고객사별 인증 연동 등 문서 처리 서비스의 기반을 만들고 운영하고 있습니다.</p>
       </blockquote>
       <ul class="exp-list">
         <li>
           <a class="link" href="/portfolio/parse-deadlock/">Excel 파싱 데드락 해결</a>
-          <span class="exp-meta">미완료 작업 1,115건 → 0건</span>
+          <span class="exp-meta">요청 3,662건 중 2,552건이 멈춘 장애, 재현 부하에서 미완료 0건</span>
         </li>
         <li>
           <a class="link" href="/portfolio/journey/">Journey 검증 체계 구축</a>
-          <span class="exp-meta">PR마다 관련 사용자 흐름만 실행</span>
+          <span class="exp-meta">바뀐 코드에 걸리는 여정만 PR에서 실행, 매일 새벽 전체 실행</span>
         </li>
         <li>
-          <a class="link" href="/portfolio/onprem-failfast/">온프레미스 배포 구성 설계</a>
-          <span class="exp-meta">설정 오류를 부팅 시점에 발견</span>
+          <a class="link" href="/portfolio/onprem-failfast/">온프레미스 배포 구성 설계와 반입</a>
+          <span class="exp-meta">고객사 8곳 반입, 설정 오류를 부팅 시점에 차단</span>
         </li>
         <li>
           <a class="link" href="/portfolio/doclayout-kotlin/">Python 레이아웃 서비스 Kotlin 이관</a>
-          <span class="exp-meta">골든 대조 불일치 0건</span>
+          <span class="exp-meta">배포 단위 통합, 서비스 간 통신 제거로 반입 단순화</span>
         </li>
       </ul>
     </article>
@@ -58,11 +58,11 @@ import Base from '../layouts/Base.astro';
       <ul class="exp-list">
         <li>
           <a class="link" href="/portfolio/de-infra/">멀티 계정 AWS 인프라 중앙화와 Terraform 전환</a>
-          <span class="exp-meta">서비스 계정 15개 이상, PR 리뷰 기반 배포</span>
+          <span class="exp-meta">서비스 계정 15개 이상, 3개 리전, 새 서비스 연동을 PR 하나로</span>
         </li>
         <li>
           <a class="link" href="/portfolio/trace-pipeline/">Trace 데이터 분석 파이프라인</a>
-          <span class="exp-meta">Airflow, Glue Spark, BigQuery</span>
+          <span class="exp-meta">보존 2일의 Tempo trace를 BigQuery 장기 분석으로</span>
         </li>
       </ul>
     </article>
@@ -73,13 +73,13 @@ import Base from '../layouts/Base.astro';
         <span class="meta">2025.01 — 2025.09</span>
       </header>
       <blockquote class="exp-quote">
-        <p>모바일 마케팅 성과 측정 솔루션 [Airbridge]에서 광고 매체의 비용 데이터를 가져와 성과 지표와 잇는 [Cost Integration]을 맡아, 매체 연동 개발과 운영, 수집 파이프라인 고도화를 오너십을 가지고 진행했습니다.</p>
+        <p>모바일 마케팅 성과 측정 솔루션 [Airbridge]에서 광고 매체의 비용 데이터를 가져와 성과 지표와 잇는 [Cost Integration]을 맡아, 25개 매체 연동 개발과 운영, 수집 파이프라인 고도화를 오너십을 가지고 진행했습니다.</p>
         <p>매체 API 수집과 요청 제한 대응, 환율과 시간대 정규화, Airflow, ECS, SQS 기반 Map-Reduce 처리, Snowflake 적재와 쿼리 최적화, 매체 API 스펙 변경 감지 등 광고비 데이터 파이프라인의 기반을 개발하고 운영했습니다.</p>
       </blockquote>
       <ul class="exp-list">
         <li>
           <a class="link" href="/portfolio/etl-mapreduce/">광고 비용 ETL 개선</a>
-          <span class="exp-meta">전체 4시간 34분 → 1시간 50분</span>
+          <span class="exp-meta">배치당 1억 6천만 건, 실행 시간 4시간 34분 → 1시간 50분</span>
         </li>
         <li>
           <a class="link" href="/portfolio/doc-change-tracker/">문서 변경 감지 알림 개선</a>
