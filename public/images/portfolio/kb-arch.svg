@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -8 904 536" width="1356">
+<style>
+text{font-family:Pretendard,"Apple SD Gothic Neo",sans-serif;font-size:11px;fill:#1f2328}
+.small{font-size:9.5px;fill:#59616c}.tag{font-size:10px;font-weight:700;fill:#8a919c;letter-spacing:.6px}.b{font-weight:700}
+.r-client{fill:#eaf1fd;stroke:#6b8ed8}.r-api{fill:#f3edfd;stroke:#9373d6}.r-proc{fill:#e7f5f5;stroke:#44a0a5}
+.r-queue{fill:#fdf5d9;stroke:#c9a233}.r-store{fill:#e8f5ea;stroke:#55a165}.r-ext{fill:#f2f4f7;stroke:#8a94a3}
+.shape{stroke-width:1.2}
+.shape.st-new{stroke-width:2.4}
+.shape.st-bad{fill:#fdeceb;stroke:#d64545;stroke-width:1.4;stroke-dasharray:4 3}
+.t-client{fill:#2d4f9e}.t-api{fill:#5a3aa3}.t-proc{fill:#1d6c71}.t-queue{fill:#856512}.t-store{fill:#2c6b39}.t-ext{fill:#4a5462}.t-bad{fill:#a52a2a}
+.zone{fill:#f7f8fa;stroke:#d3d8df;stroke-width:1}
+.zone-new{fill:#f3f7ff;stroke:#a9c1ef;stroke-width:1}
+.zone-bad{fill:#fff6f5;stroke:#eaa9a3;stroke-width:1;stroke-dasharray:4 3}
+.badge-new{fill:#2f63d6}.badge-bad{fill:#d64545}.badge-t{font-size:7.5px;font-weight:700;fill:#fff;letter-spacing:.4px}
+.blue{stroke:#2f63d6;stroke-width:1.6;fill:none}.orange{stroke:#e07b00;stroke-width:1.6;fill:none}
+.red{stroke:#d64545;stroke-width:1.4;fill:none;stroke-dasharray:4 3}.dark{stroke:#6b7380;stroke-width:1.4;fill:none}.divider{stroke:#e3e6ea;stroke-width:1}
+</style>
+<defs>
+<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f63d6"/></marker>
+<marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e07b00"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+<marker id="ad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7380"/></marker>
+</defs>
+<rect x="-12" y="-8" width="904" height="536" fill="#fff"/>
+<rect x="0" y="330" width="880" height="190" rx="10" class="zone"/>
+<rect x="390" y="0" width="490" height="300" rx="10" class="zone"/>
+<rect x="0" y="0" width="170" height="300" rx="10" class="zone"/>
+<text x="10" y="15" class="b">유입</text>
+<rect x="12.0" y="28.0" width="146.0" height="62.0" rx="6" class="shape r-client"/>
+<text x="85" y="49" text-anchor="middle" class="b t-client">커넥터</text>
+<text x="85" y="63" text-anchor="middle" class="small">S3, Google Drive</text>
+<text x="85" y="77" text-anchor="middle" class="small">SharePoint, PostgreSQL</text>
+<rect x="12.0" y="100.0" width="146.0" height="46.0" rx="6" class="shape r-proc"/>
+<text x="85" y="120" text-anchor="middle" class="b t-proc">수동 업로드</text>
+<text x="85" y="134" text-anchor="middle" class="small">파일, URL</text>
+<rect x="12.0" y="156.0" width="146.0" height="46.0" rx="6" class="shape r-proc"/>
+<text x="85" y="176" text-anchor="middle" class="b t-proc">피드백 수집</text>
+<text x="85" y="190" text-anchor="middle" class="small">답변 피드백 문서</text>
+<rect x="12.0" y="228.0" width="146.0" height="56.0" rx="6" class="shape r-client"/>
+<text x="85" y="246" text-anchor="middle" class="b t-client">Client</text>
+<text x="85" y="260" text-anchor="middle" class="small">검색 API</text>
+<text x="85" y="274" text-anchor="middle" class="small">에이전트, Teams</text>
+<line x1="170" y1="110" x2="198" y2="110" class="blue" marker-end="url(#ab)"/>
+<rect x="200.0" y="80.0" width="150.0" height="62.0" rx="6" class="shape r-api"/>
+<text x="275" y="101" text-anchor="middle" class="b t-api">controlplane API</text>
+<text x="275" y="115" text-anchor="middle" class="small">RLS로 조직별 격리</text>
+<text x="275" y="129" text-anchor="middle" class="small">River 스케줄러</text>
+<line x1="275" y1="142" x2="275" y2="168" class="orange" marker-end="url(#ao)"/>
+<polygon points="208.0,170.0 350.0,170.0 342.0,226.0 200.0,226.0" class="shape r-queue"/>
+<text x="275" y="188" text-anchor="middle" class="b t-queue">River 큐</text>
+<text x="275" y="202" text-anchor="middle" class="small">fairdispatch</text>
+<text x="275" y="216" text-anchor="middle" class="small">요금제 가중 공정 분배</text>
+<line x1="350" y1="198" x2="388" y2="198" class="orange" marker-end="url(#ao)"/>
+<text x="400" y="15" class="b">worker  문서 파이프라인</text>
+<rect x="402.0" y="28.0" width="104.0" height="66.0" rx="6" class="shape r-proc"/>
+<text x="454" y="51" text-anchor="middle" class="b t-proc">parse</text>
+<text x="454" y="65" text-anchor="middle" class="small">Storm Parse 업로드</text>
+<text x="454" y="79" text-anchor="middle" class="small">상태 폴링</text>
+<line x1="506" y1="61" x2="520" y2="61" class="orange" marker-end="url(#ao)"/>
+<rect x="522.0" y="28.0" width="112.0" height="66.0" rx="6" class="shape r-proc st-new"/>
+<text x="578" y="51" text-anchor="middle" class="b t-proc">screening</text>
+<text x="578" y="65" text-anchor="middle" class="small">규칙 탐지</text>
+<text x="578" y="79" text-anchor="middle" class="small">저장 직전 마스킹</text>
+<line x1="634" y1="61" x2="648" y2="61" class="orange" marker-end="url(#ao)"/>
+<rect x="650.0" y="28.0" width="96.0" height="66.0" rx="6" class="shape r-proc"/>
+<text x="698" y="58" text-anchor="middle" class="b t-proc">layout</text>
+<text x="698" y="72" text-anchor="middle" class="small">선택 단계</text>
+<line x1="746" y1="61" x2="760" y2="61" class="orange" marker-end="url(#ao)"/>
+<rect x="762.0" y="28.0" width="106.0" height="66.0" rx="6" class="shape r-proc"/>
+<text x="815" y="51" text-anchor="middle" class="b t-proc">indexing</text>
+<text x="815" y="65" text-anchor="middle" class="small">레시피별 청킹</text>
+<text x="815" y="79" text-anchor="middle" class="small">임베딩, upsert</text>
+<rect x="402.0" y="110.0" width="232.0" height="54.0" rx="6" class="shape r-proc st-new"/>
+<text x="518" y="134" text-anchor="middle" class="b t-proc">SQL 테이블, row 인덱싱</text>
+<text x="518" y="148" text-anchor="middle" class="small">Excel parquet와 표 행을 받아 연결</text>
+<rect x="650.0" y="110.0" width="218.0" height="54.0" rx="6" class="shape r-proc st-new"/>
+<text x="759" y="134" text-anchor="middle" class="b t-proc">청크 본문 재구성</text>
+<text x="759" y="148" text-anchor="middle" class="small">DB 대신 parsed artifact에서</text>
+<rect x="402.0" y="180.0" width="466.0" height="44.0" rx="6" class="shape r-proc"/>
+<text x="635" y="199" text-anchor="middle" class="b t-proc">breaker</text>
+<text x="635" y="213" text-anchor="middle" class="small">Qdrant, 임베딩, 레이아웃 호출별 회로차단기. 열리면 실패 대신 snooze</text>
+<rect x="402.0" y="236.0" width="466.0" height="48.0" rx="6" class="shape r-proc"/>
+<text x="635" y="257" text-anchor="middle" class="b t-proc">lifecycle, parsedrevision</text>
+<text x="635" y="271" text-anchor="middle" class="small">삭제와 정리, 파싱 결과 수정본 관리와 되돌리기</text>
+<text x="10" y="345" class="b">저장소와 외부</text>
+<rect x="12.0" y="362.0" width="150.0" height="62.0" rx="6" class="shape r-ext"/>
+<text x="87" y="383" text-anchor="middle" class="b t-ext">Storm Parse</text>
+<text x="87" y="397" text-anchor="middle" class="small">문서 파싱</text>
+<text x="87" y="411" text-anchor="middle" class="small">Excel parquet</text>
+<rect x="178.0" y="362.0" width="150.0" height="62.0" rx="6" class="shape r-ext"/>
+<text x="253" y="383" text-anchor="middle" class="b t-ext">Embedding</text>
+<text x="253" y="397" text-anchor="middle" class="small">bge-m3, Cohere</text>
+<text x="253" y="411" text-anchor="middle" class="small">Gemini</text>
+<path d="M344.0,366.96 L344.0,419.04 A80.0,4.96 0 0 0 504.0,419.04 L504.0,366.96 A80.0,4.96 0 0 0 344.0,366.96 A80.0,4.96 0 0 0 504.0,366.96" class="shape r-store"/>
+<text x="424" y="386" text-anchor="middle" class="b t-store">PostgreSQL</text>
+<text x="424" y="400" text-anchor="middle" class="small">RLS 멀티테넌시</text>
+<text x="424" y="414" text-anchor="middle" class="small">문서, 청크 메타, 잡</text>
+<path d="M520.0,366.96 L520.0,419.04 A80.0,4.96 0 0 0 680.0,419.04 L680.0,366.96 A80.0,4.96 0 0 0 520.0,366.96 A80.0,4.96 0 0 0 680.0,366.96" class="shape r-store"/>
+<text x="600" y="386" text-anchor="middle" class="b t-store">Object Storage</text>
+<text x="600" y="400" text-anchor="middle" class="small">parsed artifact</text>
+<text x="600" y="414" text-anchor="middle" class="small">SQL 테이블 bundle</text>
+<path d="M696.0,366.96 L696.0,419.04 A86.0,4.96 0 0 0 868.0,419.04 L868.0,366.96 A86.0,4.96 0 0 0 696.0,366.96 A86.0,4.96 0 0 0 868.0,366.96" class="shape r-store"/>
+<text x="782" y="386" text-anchor="middle" class="b t-store">Qdrant</text>
+<text x="782" y="400" text-anchor="middle" class="small">벡터, 청크 본문</text>
+<text x="782" y="414" text-anchor="middle" class="small">문서 ACL payload</text>
+<path d="M454,94 L454,104 L388,104 L388,320 L87,320 L87,360" class="orange" marker-end="url(#ao)"/>
+<path d="M815,94 L815,104 L880,104 L880,316 L253,316 L253,360" class="orange" marker-end="url(#ao)"/>
+<path d="M782,316 L782,360" class="orange" marker-end="url(#ao)"/>
+<rect x="12.0" y="448.0" width="400.0" height="56.0" rx="6" class="shape r-proc st-new"/>
+<text x="212" y="466" text-anchor="middle" class="b t-proc">POST /search</text>
+<text x="212" y="480" text-anchor="middle" class="small">쿼리 임베딩, Qdrant 검색에 ACL 필터</text>
+<text x="212" y="494" text-anchor="middle" class="small">삭제된 문서는 사후 필터 후 보충</text>
+<line x1="158" y1="256" x2="186" y2="256" class="blue" marker-end="url(#ab)"/>
+<path d="M186,256 L186,300 L180,300 L180,446" class="blue" marker-end="url(#ab)"/>
+<rect x="428.0" y="448.0" width="440.0" height="56.0" rx="6" class="shape r-client st-new"/>
+<text x="648" y="466" text-anchor="middle" class="b t-client">문서 ACL</text>
+<text x="648" y="480" text-anchor="middle" class="small">Teams 질문과 공개 API 호출에 SharePoint 원본 권한 적용</text>
+<text x="648" y="494" text-anchor="middle" class="small">질문자 신원으로 권한 있는 문서만 검색</text>
+<rect x="604" y="22" width="26" height="12" rx="6" class="badge-new"/><text x="617" y="31" text-anchor="middle" class="badge-t">NEW</text>
+<rect x="604" y="104" width="26" height="12" rx="6" class="badge-new"/><text x="617" y="113" text-anchor="middle" class="badge-t">NEW</text>
+<rect x="838" y="104" width="26" height="12" rx="6" class="badge-new"/><text x="851" y="113" text-anchor="middle" class="badge-t">NEW</text>
+<rect x="382" y="442" width="26" height="12" rx="6" class="badge-new"/><text x="395" y="451" text-anchor="middle" class="badge-t">NEW</text>
+<rect x="838" y="442" width="26" height="12" rx="6" class="badge-new"/><text x="851" y="451" text-anchor="middle" class="badge-t">NEW</text>
+</svg>

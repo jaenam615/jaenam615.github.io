@@ -1,47 +1,60 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -8 884 266" width="1326">
 <style>
-text{font-family:Pretendard,"Apple SD Gothic Neo",sans-serif;font-size:11px;fill:#111}
-.small{font-size:9.5px;fill:#555}.tag{font-size:10px;font-weight:700;fill:#777;letter-spacing:.5px}.b{font-weight:700}
-.box{fill:#fff;stroke:#444;stroke-width:1}.box-bad{fill:#fdecea;stroke:#d33;stroke-width:1}.box-new{fill:#eef4ff;stroke:#1a5fd0;stroke-width:1}
-.zone{fill:none;stroke:#999;stroke-width:1;stroke-dasharray:4 3}.zone-bad{fill:#fffafa;stroke:#d33;stroke-width:1;stroke-dasharray:4 3}.zone-new{fill:#f7faff;stroke:#1a5fd0;stroke-width:1;stroke-dasharray:4 3}
-.blue{stroke:#1a5fd0;stroke-width:1.6;fill:none}.orange{stroke:#e07b00;stroke-width:1.6;fill:none}.red{stroke:#d33;stroke-width:1.4;fill:none;stroke-dasharray:4 3}.dark{stroke:#555;stroke-width:1.4;fill:none}.divider{stroke:#ddd;stroke-width:1}
+text{font-family:Pretendard,"Apple SD Gothic Neo",sans-serif;font-size:11px;fill:#1f2328}
+.small{font-size:9.5px;fill:#59616c}.tag{font-size:10px;font-weight:700;fill:#8a919c;letter-spacing:.6px}.b{font-weight:700}
+.r-client{fill:#eaf1fd;stroke:#6b8ed8}.r-api{fill:#f3edfd;stroke:#9373d6}.r-proc{fill:#e7f5f5;stroke:#44a0a5}
+.r-queue{fill:#fdf5d9;stroke:#c9a233}.r-store{fill:#e8f5ea;stroke:#55a165}.r-ext{fill:#f2f4f7;stroke:#8a94a3}
+.shape{stroke-width:1.2}
+.shape.st-new{stroke-width:2.4}
+.shape.st-bad{fill:#fdeceb;stroke:#d64545;stroke-width:1.4;stroke-dasharray:4 3}
+.t-client{fill:#2d4f9e}.t-api{fill:#5a3aa3}.t-proc{fill:#1d6c71}.t-queue{fill:#856512}.t-store{fill:#2c6b39}.t-ext{fill:#4a5462}.t-bad{fill:#a52a2a}
+.zone{fill:#f7f8fa;stroke:#d3d8df;stroke-width:1}
+.zone-new{fill:#f3f7ff;stroke:#a9c1ef;stroke-width:1}
+.zone-bad{fill:#fff6f5;stroke:#eaa9a3;stroke-width:1;stroke-dasharray:4 3}
+.badge-new{fill:#2f63d6}.badge-bad{fill:#d64545}.badge-t{font-size:7.5px;font-weight:700;fill:#fff;letter-spacing:.4px}
+.blue{stroke:#2f63d6;stroke-width:1.6;fill:none}.orange{stroke:#e07b00;stroke-width:1.6;fill:none}
+.red{stroke:#d64545;stroke-width:1.4;fill:none;stroke-dasharray:4 3}.dark{stroke:#6b7380;stroke-width:1.4;fill:none}.divider{stroke:#e3e6ea;stroke-width:1}
 </style>
 <defs>
-<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a5fd0"/></marker>
+<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f63d6"/></marker>
 <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e07b00"/></marker>
-<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d33"/></marker>
-<marker id="ad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+<marker id="ad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7380"/></marker>
 </defs>
 <rect x="-12" y="-8" width="884" height="266" fill="#fff"/>
-<rect x="0" y="70" width="110" height="50" rx="3" class="box"/>
-<text x="55" y="92" text-anchor="middle" class="b">xls, xlsx</text>
+<rect x="0.0" y="70.0" width="110.0" height="50.0" rx="6" class="shape r-client"/>
+<text x="55" y="92" text-anchor="middle" class="b t-client">xls, xlsx</text>
 <text x="55" y="106" text-anchor="middle" class="small">통합 문서</text>
 <line x1="110" y1="95" x2="148" y2="95" class="orange" marker-end="url(#ao)"/>
-<rect x="150" y="62" width="150" height="66" rx="3" class="box-new"/>
-<text x="225" y="85" text-anchor="middle" class="b">시트 분류</text>
+<rect x="150.0" y="62.0" width="150.0" height="66.0" rx="6" class="shape r-proc st-new"/>
+<text x="225" y="85" text-anchor="middle" class="b t-proc">시트 분류</text>
 <text x="225" y="99" text-anchor="middle" class="small">헤더, 병합, 본문 밀도로</text>
 <text x="225" y="113" text-anchor="middle" class="small">DB형 여부 판정</text>
 <line x1="300" y1="80" x2="348" y2="40" class="orange" marker-end="url(#ao)"/>
 <text x="318" y="52" text-anchor="middle" class="small">DB형</text>
 <line x1="300" y1="110" x2="348" y2="150" class="orange" marker-end="url(#ao)"/>
 <text x="318" y="145" text-anchor="middle" class="small">나머지</text>
-<rect x="350" y="10" width="200" height="60" rx="3" class="box-new"/>
-<text x="450" y="30" text-anchor="middle" class="b">결정론 변환</text>
+<rect x="350.0" y="10.0" width="200.0" height="60.0" rx="6" class="shape r-proc st-new"/>
+<text x="450" y="30" text-anchor="middle" class="b t-proc">결정론 변환</text>
 <text x="450" y="44" text-anchor="middle" class="small">LLM 없이 마크다운 표</text>
 <text x="450" y="58" text-anchor="middle" class="small">결과가 매번 같음</text>
-<rect x="350" y="120" width="200" height="60" rx="3" class="box"/>
-<text x="450" y="140" text-anchor="middle" class="b">LLM 변환</text>
+<rect x="350.0" y="120.0" width="200.0" height="60.0" rx="6" class="shape r-ext"/>
+<text x="450" y="140" text-anchor="middle" class="b t-ext">LLM 변환</text>
 <text x="450" y="154" text-anchor="middle" class="small">표를 나눠 병렬 추론</text>
 <text x="450" y="168" text-anchor="middle" class="small">이미지는 VLM 설명</text>
 <line x1="550" y1="40" x2="598" y2="40" class="orange" marker-end="url(#ao)"/>
-<rect x="600" y="10" width="260" height="60" rx="3" class="box-new"/>
-<text x="730" y="30" text-anchor="middle" class="b">parquet 저장</text>
-<text x="730" y="44" text-anchor="middle" class="small">시트를 그대로 SQL 테이블로</text>
-<text x="730" y="58" text-anchor="middle" class="small">Knowledge Base가 row 인덱싱</text>
+<path d="M600.0,14.8 L600.0,65.2 A130.0,4.8 0 0 0 860.0,65.2 L860.0,14.8 A130.0,4.8 0 0 0 600.0,14.8 A130.0,4.8 0 0 0 860.0,14.8" class="shape r-store st-new"/>
+<text x="730" y="32.9" text-anchor="middle" class="b t-store">parquet 저장</text>
+<text x="730" y="46.9" text-anchor="middle" class="small">시트를 그대로 SQL 테이블로</text>
+<text x="730" y="60.9" text-anchor="middle" class="small">Knowledge Base가 row 인덱싱</text>
 <line x1="550" y1="150" x2="598" y2="150" class="orange" marker-end="url(#ao)"/>
-<rect x="600" y="120" width="260" height="60" rx="3" class="box-new"/>
-<text x="730" y="140" text-anchor="middle" class="b">시트 안 DB형 표 추출</text>
+<rect x="600.0" y="120.0" width="260.0" height="60.0" rx="6" class="shape r-proc st-new"/>
+<text x="730" y="140" text-anchor="middle" class="b t-proc">시트 안 DB형 표 추출</text>
 <text x="730" y="154" text-anchor="middle" class="small">비DB 시트 속 표도 골라</text>
 <text x="730" y="168" text-anchor="middle" class="small">{시트명}[n] parquet로</text>
 <text x="0" y="215" class="small">정형 데이터는 결정론으로 빠르고 싸게 처리하고, 비정형 시트만 LLM을 씁니다. 결정론 변환이 실패하면 LLM으로 넘깁니다.</text>
+<rect x="270" y="56" width="26" height="12" rx="6" class="badge-new"/><text x="283" y="65" text-anchor="middle" class="badge-t">NEW</text>
+<rect x="520" y="4" width="26" height="12" rx="6" class="badge-new"/><text x="533" y="13" text-anchor="middle" class="badge-t">NEW</text>
+<rect x="830" y="4" width="26" height="12" rx="6" class="badge-new"/><text x="843" y="13" text-anchor="middle" class="badge-t">NEW</text>
+<rect x="830" y="114" width="26" height="12" rx="6" class="badge-new"/><text x="843" y="123" text-anchor="middle" class="badge-t">NEW</text>
 </svg>

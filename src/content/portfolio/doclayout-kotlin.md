@@ -12,7 +12,7 @@ summary:
 
 ![레이아웃 처리 AS-IS / TO-BE](/images/portfolio/doclayout-kotlin.svg)
 
-파란 선은 요청 경로입니다. 빨간 테두리는 없앤 부분, 파란 테두리는 새로 만든 부분입니다.
+파란 선은 요청 경로입니다. 문제 표시는 없앤 부분, NEW 표시는 새로 만든 부분입니다.
 
 ## 배경
 
