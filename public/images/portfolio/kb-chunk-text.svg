@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -8 884 266" width="1326">
+<style>
+text{font-family:Pretendard,"Apple SD Gothic Neo",sans-serif;font-size:11px;fill:#1f2328}
+.small{font-size:9.5px;fill:#59616c}.tag{font-size:10px;font-weight:700;fill:#8a919c;letter-spacing:.6px}.b{font-weight:700}
+.r-client{fill:#eaf1fd;stroke:#6b8ed8}.r-api{fill:#f3edfd;stroke:#9373d6}.r-proc{fill:#e7f5f5;stroke:#44a0a5}
+.r-queue{fill:#fdf5d9;stroke:#c9a233}.r-store{fill:#e8f5ea;stroke:#55a165}.r-ext{fill:#f2f4f7;stroke:#8a94a3}
+.shape{stroke-width:1.2}
+.shape.st-new{stroke-width:2.4}
+.shape.st-bad{fill:#fdeceb;stroke:#d64545;stroke-width:1.4;stroke-dasharray:4 3}
+.t-client{fill:#2d4f9e}.t-api{fill:#5a3aa3}.t-proc{fill:#1d6c71}.t-queue{fill:#856512}.t-store{fill:#2c6b39}.t-ext{fill:#4a5462}.t-bad{fill:#a52a2a}
+.zone{fill:#f7f8fa;stroke:#d3d8df;stroke-width:1}
+.zone-new{fill:#f3f7ff;stroke:#a9c1ef;stroke-width:1}
+.zone-bad{fill:#fff6f5;stroke:#eaa9a3;stroke-width:1;stroke-dasharray:4 3}
+.badge-new{fill:#2f63d6}.badge-bad{fill:#d64545}.badge-t{font-size:7.5px;font-weight:700;fill:#fff;letter-spacing:.4px}
+.blue{stroke:#2f63d6;stroke-width:1.6;fill:none}.orange{stroke:#e07b00;stroke-width:1.6;fill:none}
+.red{stroke:#d64545;stroke-width:1.4;fill:none;stroke-dasharray:4 3}.dark{stroke:#6b7380;stroke-width:1.4;fill:none}.divider{stroke:#e3e6ea;stroke-width:1}
+</style>
+<defs>
+<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f63d6"/></marker>
+<marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e07b00"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+<marker id="ad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7380"/></marker>
+</defs>
+<rect x="-12" y="-8" width="884" height="266" fill="#fff"/>
+<text x="0" y="12" class="tag">AS-IS</text>
+<rect x="0.0" y="24.0" width="150.0" height="46.0" rx="6" class="shape r-proc"/>
+<text x="75" y="44" text-anchor="middle" class="b t-proc">parsed artifact</text>
+<text x="75" y="58" text-anchor="middle" class="small">Object Storage</text>
+<line x1="150" y1="47" x2="188" y2="47" class="orange" marker-end="url(#ao)"/>
+<text x="169" y="42" text-anchor="middle" class="small">청킹</text>
+<path d="M190.0,27.68 L190.0,66.32 A85.0,3.68 0 0 0 360.0,66.32 L360.0,27.68 A85.0,3.68 0 0 0 190.0,27.68 A85.0,3.68 0 0 0 360.0,27.68" class="shape r-store st-bad"/>
+<text x="275" y="46.2" text-anchor="middle" class="b t-bad">PostgreSQL chunks.text</text>
+<text x="275" y="60.2" text-anchor="middle" class="small">같은 본문을 한 번 더</text>
+<line x1="360" y1="47" x2="398" y2="47" class="orange" marker-end="url(#ao)"/>
+<text x="379" y="42" text-anchor="middle" class="small">임베딩</text>
+<path d="M400.0,27.68 L400.0,66.32 A75.0,3.68 0 0 0 550.0,66.32 L550.0,27.68 A75.0,3.68 0 0 0 400.0,27.68 A75.0,3.68 0 0 0 550.0,27.68" class="shape r-store"/>
+<text x="475" y="46.2" text-anchor="middle" class="b t-store">Qdrant</text>
+<text x="475" y="60.2" text-anchor="middle" class="small">payload에도 본문</text>
+<text x="570" y="44" class="small">같은 본문이 세 곳에 저장되고,</text>
+<text x="570" y="58" class="small">DB 본문은 청크를 재사용할 때만 읽힘</text>
+<line x1="0" y1="88" x2="860" y2="88" class="divider"/>
+<text x="0" y="106" class="tag">TO-BE  세 번에 나눠 무중단 전환</text>
+<rect x="0.0" y="120.0" width="270.0" height="64.0" rx="6" class="shape r-proc st-new"/>
+<text x="135" y="142" text-anchor="middle" class="b t-proc">release A</text>
+<text x="135" y="156" text-anchor="middle" class="small">빈 본문은 parsed artifact에서 재구성</text>
+<text x="135" y="170" text-anchor="middle" class="small">저장 때와 같은 청킹 함수로 같은 결과</text>
+<line x1="270" y1="152" x2="293" y2="152" class="dark" marker-end="url(#ad)"/>
+<rect x="295.0" y="120.0" width="270.0" height="64.0" rx="6" class="shape r-proc st-new"/>
+<text x="430" y="142" text-anchor="middle" class="b t-proc">release B</text>
+<text x="430" y="156" text-anchor="middle" class="small">chunks.text 저장 중단</text>
+<text x="430" y="170" text-anchor="middle" class="small">실데이터로 재구성 결과 일치 확인 후</text>
+<line x1="565" y1="152" x2="588" y2="152" class="dark" marker-end="url(#ad)"/>
+<rect x="590.0" y="120.0" width="270.0" height="64.0" rx="6" class="shape r-proc"/>
+<text x="725" y="142" text-anchor="middle" class="b t-proc">release C  예정</text>
+<text x="725" y="156" text-anchor="middle" class="small">컬럼 제거</text>
+<text x="725" y="170" text-anchor="middle" class="small">디스크 회수는 pg_repack</text>
+<text x="0" y="210" class="small">재구성하지 못하면 빈 텍스트로 임베딩하지 않고 실패시킵니다. 원천에 없는 청크와 빈 본문인 청크를 구분해 재시도가 영구 실패하지 않게 했습니다.</text>
+<rect x="332" y="18" width="24" height="12" rx="6" class="badge-bad"/><text x="344" y="27" text-anchor="middle" class="badge-t">문제</text>
+<rect x="240" y="114" width="26" height="12" rx="6" class="badge-new"/><text x="253" y="123" text-anchor="middle" class="badge-t">NEW</text>
+<rect x="535" y="114" width="26" height="12" rx="6" class="badge-new"/><text x="548" y="123" text-anchor="middle" class="badge-t">NEW</text>
+</svg>
