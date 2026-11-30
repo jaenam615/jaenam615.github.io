@@ -2,7 +2,7 @@
 title: AI 개발 환경의 기능 검증 체계 구축
 company: 사이오닉에이아이
 period: "2026.11"
-order: 2
+order: 1
 group: project
 tags: [GitHub Actions, Docker Compose, Contract Test, Claude Code]
 summary:
