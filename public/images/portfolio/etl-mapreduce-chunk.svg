@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -8 744 262" width="1116">
+<style>
+text{font-family:Pretendard,"Apple SD Gothic Neo",sans-serif;font-size:11px;fill:#1f2328}
+.small{font-size:9.5px;fill:#59616c}.tag{font-size:10px;font-weight:700;fill:#8a919c;letter-spacing:.6px}.b{font-weight:700}
+.r-client{fill:#eaf1fd;stroke:#6b8ed8}.r-api{fill:#f3edfd;stroke:#9373d6}.r-proc{fill:#e7f5f5;stroke:#44a0a5}
+.r-queue{fill:#fdf5d9;stroke:#c9a233}.r-store{fill:#e8f5ea;stroke:#55a165}.r-ext{fill:#f2f4f7;stroke:#8a94a3}
+.shape{stroke-width:1.2}
+.shape.st-new{stroke-width:2.4}
+.shape.st-bad{fill:#fdeceb;stroke:#d64545;stroke-width:1.4;stroke-dasharray:4 3}
+.t-client{fill:#2d4f9e}.t-api{fill:#5a3aa3}.t-proc{fill:#1d6c71}.t-queue{fill:#856512}.t-store{fill:#2c6b39}.t-ext{fill:#4a5462}.t-bad{fill:#a52a2a}
+.zone{fill:#f7f8fa;stroke:#d3d8df;stroke-width:1}
+.zone-new{fill:#f3f7ff;stroke:#a9c1ef;stroke-width:1}
+.zone-bad{fill:#fff6f5;stroke:#eaa9a3;stroke-width:1;stroke-dasharray:4 3}
+.badge-new{fill:#2f63d6}.badge-bad{fill:#d64545}.badge-t{font-size:7.5px;font-weight:700;fill:#fff;letter-spacing:.4px}
+.blue{stroke:#2f63d6;stroke-width:1.6;fill:none}.orange{stroke:#e07b00;stroke-width:1.6;fill:none}
+.red{stroke:#d64545;stroke-width:1.4;fill:none;stroke-dasharray:4 3}.dark{stroke:#6b7380;stroke-width:1.4;fill:none}.divider{stroke:#e3e6ea;stroke-width:1}
+</style>
+<defs>
+<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f63d6"/></marker>
+<marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e07b00"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+<marker id="ad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7380"/></marker>
+</defs>
+<rect x="-12" y="-8" width="744" height="262" fill="#fff"/>
+<rect x="0" y="34" width="120" height="82" rx="6" class="shape r-proc"/>
+<text x="60" y="54" text-anchor="middle" class="b t-proc">Extract</text>
+<text x="60" y="69" text-anchor="middle" class="small">리포트를 스트리밍으로</text>
+<text x="60" y="83" text-anchor="middle" class="small">받아 파일로 저장한 뒤</text>
+<text x="60" y="97" text-anchor="middle" class="small">일정 행 수로 나눔</text>
+<rect x="146" y="14" width="84" height="30" rx="6" class="shape r-store"/>
+<text x="188" y="33" text-anchor="middle" class="b t-store">Chunk 0</text>
+<rect x="146" y="60" width="84" height="30" rx="6" class="shape r-store"/>
+<text x="188" y="79" text-anchor="middle" class="b t-store">Chunk 1</text>
+<text x="188" y="104" text-anchor="middle" class="small">…</text>
+<rect x="146" y="110" width="84" height="30" rx="6" class="shape r-store"/>
+<text x="188" y="129" text-anchor="middle" class="b t-store">Chunk N</text>
+<polygon points="261,50 322,50 316,104 255,104" class="shape r-queue"/>
+<text x="288" y="72" text-anchor="middle" class="b t-queue">SQS</text>
+<text x="288" y="86" text-anchor="middle" class="small">Chunk마다</text>
+<text x="288" y="98" text-anchor="middle" class="small">메시지 1개</text>
+<rect x="348" y="14" width="112" height="30" rx="6" class="shape r-proc"/>
+<text x="404" y="33" text-anchor="middle" class="b t-proc">Transform 워커</text>
+<rect x="348" y="60" width="112" height="30" rx="6" class="shape r-proc"/>
+<text x="404" y="79" text-anchor="middle" class="b t-proc">Transform 워커</text>
+<text x="404" y="104" text-anchor="middle" class="small">…</text>
+<rect x="348" y="110" width="112" height="30" rx="6" class="shape r-proc"/>
+<text x="404" y="129" text-anchor="middle" class="b t-proc">Transform 워커</text>
+<path d="M486,48.96 L486,101.04 A50.0,4.96 0 0 0 586,101.04 L586,48.96 A50.0,4.96 0 0 0 486,48.96 A50.0,4.96 0 0 0 586,48.96" class="shape r-store"/>
+<text x="536" y="68" text-anchor="middle" class="b t-store">S3</text>
+<text x="536" y="82" text-anchor="middle" class="small">Chunk별 변환 결과</text>
+<rect x="610" y="34" width="122" height="82" rx="6" class="shape r-proc"/>
+<text x="671" y="54" text-anchor="middle" class="b t-proc">Reduce</text>
+<text x="671" y="69" text-anchor="middle" class="small">Snowflake로 COPY</text>
+<text x="671" y="83" text-anchor="middle" class="small">GROUP BY, SUM으로</text>
+<text x="671" y="97" text-anchor="middle" class="small">Chunk 사이 행 병합</text>
+<polygon points="354,172 460,172 454,214 348,214" class="shape r-queue"/>
+<text x="404" y="190" text-anchor="middle" class="b t-queue">DLQ</text>
+<text x="404" y="204" text-anchor="middle" class="small">실패한 Chunk만</text>
+<text x="0" y="190" text-anchor="start" class="small">큰 리포트를 받는 매체에만 적용하고,</text>
+<text x="0" y="204" text-anchor="start" class="small">원래 빠르던 매체는 파일 단위 그대로 두었습니다.</text>
+<text x="0" y="246" text-anchor="start" class="small">주황 선은 데이터 흐름, 빨간 점선은 실패 경로입니다. Transform 37분 → 4분.</text>
+<line x1="120" y1="75" x2="144" y2="75" class="orange" marker-end="url(#ao)"/>
+<path d="M230,29 L243,29 L243,75 L256,75" class="orange"/>
+<line x1="230" y1="75" x2="256" y2="75" class="orange" marker-end="url(#ao)"/>
+<path d="M230,125 L243,125 L243,75" class="orange"/>
+<path d="M322,75 L334,75 L334,29 L346,29" class="orange" marker-end="url(#ao)"/>
+<line x1="320" y1="75" x2="346" y2="75" class="orange" marker-end="url(#ao)"/>
+<path d="M334,75 L334,125 L346,125" class="orange" marker-end="url(#ao)"/>
+<path d="M460,29 L472,29 L472,75 L484,75" class="orange" marker-end="url(#ao)"/>
+<line x1="460" y1="75" x2="484" y2="75" class="orange"/>
+<path d="M460,125 L472,125 L472,75" class="orange"/>
+<line x1="586" y1="75" x2="608" y2="75" class="orange" marker-end="url(#ao)"/>
+<line x1="404" y1="140" x2="404" y2="170" class="red" marker-end="url(#ar)"/>
+<path d="M350,193 L288,193 L288,106" class="orange" marker-end="url(#ao)"/>
+<text x="296" y="160" class="small">재처리</text>
+</svg>

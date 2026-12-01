@@ -39,15 +39,15 @@ text{font-family:Pretendard,"Apple SD Gothic Neo",sans-serif;font-size:11px;fill
 <text x="545" y="54" class="small">사람이 직접 문서 확인</text>
 <line x1="0" y1="88" x2="700" y2="88" class="divider"/>
 <text x="0" y="106" class="tag">TO-BE</text>
-<rect x="0.0" y="118.0" width="120.0" height="44.0" rx="6" class="shape r-proc st-new"/>
+<rect x="0.0" y="118.0" width="120.0" height="44.0" rx="6" class="shape r-proc"/>
 <text x="60" y="130" text-anchor="middle" class="b t-proc">크롤러</text>
 <text x="60" y="144" text-anchor="middle" class="small">하루 1회</text>
-<text x="60" y="158" text-anchor="middle" class="small">문서별 임계값</text>
+<text x="60" y="158" text-anchor="middle" class="small">연속 실패만 알림</text>
 <line x1="120" y1="140" x2="148" y2="140" class="orange" marker-end="url(#ao)"/>
 <rect x="150.0" y="120.0" width="110.0" height="40.0" rx="6" class="shape r-proc"/>
 <text x="205" y="144" text-anchor="middle" class="b t-proc">해시 비교</text>
 <line x1="260" y1="140" x2="288" y2="140" class="orange" marker-end="url(#ao)"/>
-<rect x="290.0" y="116.0" width="150.0" height="48.0" rx="6" class="shape r-ext st-new"/>
+<rect x="290.0" y="116.0" width="150.0" height="48.0" rx="6" class="shape r-ext"/>
 <text x="365" y="137" text-anchor="middle" class="b t-ext">OpenAI 판단</text>
 <text x="365" y="151" text-anchor="middle" class="small">의미 있는 변경인가</text>
 <line x1="440" y1="130" x2="498" y2="124" class="orange" marker-end="url(#ao)"/>
@@ -56,12 +56,9 @@ text{font-family:Pretendard,"Apple SD Gothic Neo",sans-serif;font-size:11px;fill
 <text x="470" y="176" text-anchor="middle" class="small">걸러짐</text>
 <rect x="500.0" y="106.0" width="200.0" height="34.0" rx="6" class="shape r-client"/>
 <text x="600" y="127" text-anchor="middle" class="b t-client">알림 채널</text>
-<rect x="500.0" y="156.0" width="200.0" height="34.0" rx="6" class="shape r-client st-new"/>
+<rect x="500.0" y="156.0" width="200.0" height="34.0" rx="6" class="shape r-client"/>
 <text x="600" y="170" text-anchor="middle" class="b t-client">fallback 채널</text>
 <text x="600" y="184" text-anchor="middle" class="small">걸러진 변경도 확인 가능</text>
 <text x="0" y="220" class="small">크롤링 오류는 같은 문서에서 반복될 때만 알립니다</text>
 <rect x="502" y="12" width="24" height="12" rx="6" class="badge-bad"/><text x="514" y="21" text-anchor="middle" class="badge-t">문제</text>
-<rect x="90" y="112" width="26" height="12" rx="6" class="badge-new"/><text x="103" y="121" text-anchor="middle" class="badge-t">NEW</text>
-<rect x="410" y="110" width="26" height="12" rx="6" class="badge-new"/><text x="423" y="119" text-anchor="middle" class="badge-t">NEW</text>
-<rect x="670" y="150" width="26" height="12" rx="6" class="badge-new"/><text x="683" y="159" text-anchor="middle" class="badge-t">NEW</text>
 </svg>

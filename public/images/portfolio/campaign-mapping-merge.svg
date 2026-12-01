@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -20 792 356" width="1188">
+<style>
+text{font-family:Pretendard,"Apple SD Gothic Neo",sans-serif;font-size:11px;fill:#1f2328}
+.small{font-size:9.5px;fill:#59616c}.tag{font-size:10px;font-weight:700;fill:#8a919c;letter-spacing:.6px}.b{font-weight:700}
+.r-api{fill:#f3edfd;stroke:#9373d6}.r-proc{fill:#e7f5f5;stroke:#44a0a5}
+.r-store{fill:#e8f5ea;stroke:#55a165}.r-ext{fill:#f2f4f7;stroke:#8a94a3}
+.shape{stroke-width:1.2}
+.t-api{fill:#5a3aa3}.t-proc{fill:#1d6c71}.t-store{fill:#2c6b39}.t-ext{fill:#4a5462}
+.key{font-size:9.5px;fill:#1d6c71;font-weight:700}
+.orange{stroke:#e07b00;stroke-width:1.6;fill:none}.dark{stroke:#6b7380;stroke-width:1.4;fill:none}.darkd{stroke:#6b7380;stroke-width:1.2;fill:none;stroke-dasharray:4 3}
+</style>
+<defs>
+<marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e07b00"/></marker>
+<marker id="ad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7380"/></marker>
+</defs>
+<rect x="-12" y="-20" width="792" height="356" fill="#fff"/>
+
+<text x="0" y="0" class="tag">요약</text>
+<text x="170" y="0" class="tag">키마다 최신 이름 1개 (ROW_NUMBER)</text>
+<text x="450" y="0" class="tag">병합</text>
+<text x="600" y="0" class="tag">캠페인 정보 테이블</text>
+
+<rect x="0" y="112" width="140" height="96" rx="6" class="shape r-proc"/>
+<text x="70" y="132" text-anchor="middle" class="b t-proc">요약 임시 테이블</text>
+<text x="70" y="148" text-anchor="middle" class="small">앱, 매체, 계정과</text>
+<text x="70" y="162" text-anchor="middle" class="small">캠페인, 광고 그룹, 소재,</text>
+<text x="70" y="176" text-anchor="middle" class="small">키워드의 ID와 이름</text>
+<text x="70" y="192" text-anchor="middle" class="small">묶음별 마지막 갱신 시각</text>
+
+<rect x="170" y="12" width="250" height="60" rx="6" class="shape r-proc"/>
+<text x="182" y="31" class="b t-proc">캠페인</text>
+<text x="182" y="47" class="small">PARTITION BY 앱, 매체, 계정, <tspan class="key">캠페인 ID</tspan></text>
+<text x="182" y="62" class="small">ORDER BY 마지막 갱신 시각 DESC → 1행</text>
+
+<rect x="170" y="87" width="250" height="60" rx="6" class="shape r-proc"/>
+<text x="182" y="106" class="b t-proc">광고 그룹</text>
+<text x="182" y="122" class="small">PARTITION BY 앱, 매체, 계정, <tspan class="key">캠페인 ID</tspan>, 광고 그룹 ID</text>
+<text x="182" y="137" class="small">ORDER BY 마지막 갱신 시각 DESC → 1행</text>
+
+<rect x="170" y="162" width="250" height="60" rx="6" class="shape r-proc"/>
+<text x="182" y="181" class="b t-proc">소재</text>
+<text x="182" y="197" class="small">... <tspan class="key">캠페인 ID, 광고 그룹 ID</tspan>, 소재 ID</text>
+<text x="182" y="212" class="small">ORDER BY 마지막 갱신 시각 DESC → 1행</text>
+
+<rect x="170" y="237" width="250" height="60" rx="6" class="shape r-proc"/>
+<text x="182" y="256" class="b t-proc">키워드</text>
+<text x="182" y="272" class="small">... <tspan class="key">캠페인 ID, 광고 그룹 ID</tspan>, 키워드 ID</text>
+<text x="182" y="287" class="small">ORDER BY 마지막 갱신 시각 DESC → 1행</text>
+
+<rect x="450" y="12" width="120" height="285" rx="6" class="shape r-api"/>
+<text x="510" y="128" text-anchor="middle" class="b t-api">MERGE</text>
+<text x="510" y="148" text-anchor="middle" class="small">같은 키가 있으면</text>
+<text x="510" y="162" text-anchor="middle" class="small">이름, 기록 시각 갱신</text>
+<text x="510" y="182" text-anchor="middle" class="small">없으면</text>
+<text x="510" y="196" text-anchor="middle" class="small">새 행 추가</text>
+
+<path d="M600,16 L600,68 A61,4 0 0 0 722,68 L722,16 A61,4 0 0 0 600,16 A61,4 0 0 0 722,16" class="shape r-store"/>
+<text x="661" y="38" text-anchor="middle" class="b t-store">캠페인</text>
+<text x="661" y="53" text-anchor="middle" class="small">캠페인 ID → 이름</text>
+<path d="M600,91 L600,143 A61,4 0 0 0 722,143 L722,91 A61,4 0 0 0 600,91 A61,4 0 0 0 722,91" class="shape r-store"/>
+<text x="661" y="113" text-anchor="middle" class="b t-store">광고 그룹</text>
+<text x="661" y="128" text-anchor="middle" class="small">캠페인 ID 포함</text>
+<path d="M600,166 L600,218 A61,4 0 0 0 722,218 L722,166 A61,4 0 0 0 600,166 A61,4 0 0 0 722,166" class="shape r-store"/>
+<text x="661" y="188" text-anchor="middle" class="b t-store">소재</text>
+<text x="661" y="203" text-anchor="middle" class="small">캠페인, 광고 그룹 ID 포함</text>
+<path d="M600,241 L600,293 A61,4 0 0 0 722,293 L722,241 A61,4 0 0 0 600,241 A61,4 0 0 0 722,241" class="shape r-store"/>
+<text x="661" y="263" text-anchor="middle" class="b t-store">키워드</text>
+<text x="661" y="278" text-anchor="middle" class="small">캠페인, 광고 그룹 ID 포함</text>
+
+<!-- connectors -->
+<path d="M140,160 L155,160 L155,42 L168,42" class="orange" marker-end="url(#ao)"/>
+<path d="M155,117 L168,117" class="orange" marker-end="url(#ao)"/>
+<path d="M155,160 L155,192 L168,192" class="orange" marker-end="url(#ao)"/>
+<path d="M155,192 L155,267 L168,267" class="orange" marker-end="url(#ao)"/>
+<line x1="420" y1="42" x2="448" y2="42" class="orange" marker-end="url(#ao)"/>
+<line x1="420" y1="117" x2="448" y2="117" class="orange" marker-end="url(#ao)"/>
+<line x1="420" y1="192" x2="448" y2="192" class="orange" marker-end="url(#ao)"/>
+<line x1="420" y1="267" x2="448" y2="267" class="orange" marker-end="url(#ao)"/>
+<line x1="570" y1="42" x2="598" y2="42" class="orange" marker-end="url(#ao)"/>
+<line x1="570" y1="117" x2="598" y2="117" class="orange" marker-end="url(#ao)"/>
+<line x1="570" y1="192" x2="598" y2="192" class="orange" marker-end="url(#ao)"/>
+<line x1="570" y1="267" x2="598" y2="267" class="orange" marker-end="url(#ao)"/>
+<path d="M724,117 L742,117 L742,42 L724,42" class="darkd" marker-end="url(#ad)"/>
+<path d="M724,192 L756,192 L756,117 L724,117" class="darkd" marker-end="url(#ad)"/>
+<path d="M724,267 L756,267 L756,192" class="darkd"/>
+
+<text x="0" y="326" class="small">주황 선은 데이터 흐름, 회색 점선은 하위 테이블이 상위 ID로 이어지는 관계입니다. 하위 키에 상위 ID를 넣어, 같은 ID가 다른 캠페인 아래에 있어도 섞이지 않습니다.</text>
+</svg>

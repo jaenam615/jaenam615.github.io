@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -8 744 300" width="1116">
+<style>
+text{font-family:Pretendard,"Apple SD Gothic Neo",sans-serif;font-size:11px;fill:#1f2328}
+.small{font-size:9.5px;fill:#59616c}.tag{font-size:10px;font-weight:700;fill:#8a919c;letter-spacing:.6px}.b{font-weight:700}
+.r-client{fill:#eaf1fd;stroke:#6b8ed8}.r-api{fill:#f3edfd;stroke:#9373d6}.r-proc{fill:#e7f5f5;stroke:#44a0a5}
+.r-queue{fill:#fdf5d9;stroke:#c9a233}.r-store{fill:#e8f5ea;stroke:#55a165}.r-ext{fill:#f2f4f7;stroke:#8a94a3}
+.shape{stroke-width:1.2}
+.shape.st-new{stroke-width:2.4}
+.shape.st-bad{fill:#fdeceb;stroke:#d64545;stroke-width:1.4;stroke-dasharray:4 3}
+.t-client{fill:#2d4f9e}.t-api{fill:#5a3aa3}.t-proc{fill:#1d6c71}.t-queue{fill:#856512}.t-store{fill:#2c6b39}.t-ext{fill:#4a5462}.t-bad{fill:#a52a2a}
+.zone{fill:#f7f8fa;stroke:#d3d8df;stroke-width:1}
+.zone-new{fill:#f3f7ff;stroke:#a9c1ef;stroke-width:1}
+.zone-bad{fill:#fff6f5;stroke:#eaa9a3;stroke-width:1;stroke-dasharray:4 3}
+.badge-new{fill:#2f63d6}.badge-bad{fill:#d64545}.badge-t{font-size:7.5px;font-weight:700;fill:#fff;letter-spacing:.4px}
+.blue{stroke:#2f63d6;stroke-width:1.6;fill:none}.orange{stroke:#e07b00;stroke-width:1.6;fill:none}
+.red{stroke:#d64545;stroke-width:1.4;fill:none;stroke-dasharray:4 3}.dark{stroke:#6b7380;stroke-width:1.4;fill:none}.divider{stroke:#e3e6ea;stroke-width:1}
+</style>
+<defs>
+<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f63d6"/></marker>
+<marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e07b00"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+<marker id="ad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7380"/></marker>
+</defs>
+<rect x="-12" y="-8" width="744" height="300" fill="#fff"/>
+<rect x="0" y="110" width="120" height="52" rx="6" class="shape r-client"/>
+<text x="60" y="131" text-anchor="middle" class="b t-client">요청 시도</text>
+<text x="60" y="146" text-anchor="middle" class="small">두 번째부터 backoff 후</text>
+<rect x="150" y="110" width="130" height="52" rx="6" class="shape r-api"/>
+<text x="215" y="131" text-anchor="middle" class="b t-api">응답, 예외 분류</text>
+<text x="215" y="146" text-anchor="middle" class="small">상태 코드와 예외 종류</text>
+<rect x="330" y="10" width="180" height="44" rx="6" class="shape r-proc"/>
+<text x="420" y="28" text-anchor="middle" class="b t-proc">2xx</text>
+<text x="420" y="43" text-anchor="middle" class="small">응답을 넘겨 파일로 씀</text>
+<polygon points="336,64 510,64 504,108 330,108" class="shape r-queue"/>
+<text x="420" y="82" text-anchor="middle" class="b t-queue">429, 5xx</text>
+<text x="420" y="97" text-anchor="middle" class="small">요청 제한, 매체 일시 장애</text>
+<polygon points="336,118 510,118 504,162 330,162" class="shape r-queue"/>
+<text x="420" y="136" text-anchor="middle" class="b t-queue">네트워크 오류</text>
+<text x="420" y="151" text-anchor="middle" class="small">연결 실패, 타임아웃, 프로토콜 오류</text>
+<rect x="330" y="172" width="180" height="44" rx="6" class="shape st-bad"/>
+<text x="420" y="190" text-anchor="middle" class="b t-bad">그 밖의 4xx</text>
+<text x="420" y="205" text-anchor="middle" class="small">인증 오류처럼 다시 보내도 같은 결과</text>
+<path d="M560,14.4 L560,49.6 A80,3.6 0 0 0 720,49.6 L720,14.4 A80,3.6 0 0 0 560,14.4 A80,3.6 0 0 0 720,14.4" class="shape r-store"/>
+<text x="640" y="30" text-anchor="middle" class="b t-store">성공</text>
+<text x="640" y="44" text-anchor="middle" class="small">파일 저장</text>
+<rect x="560" y="84" width="160" height="62" rx="6" class="shape r-proc"/>
+<text x="640" y="104" text-anchor="middle" class="b t-proc">재시도</text>
+<text x="640" y="119" text-anchor="middle" class="small">남은 횟수가 있으면 다시</text>
+<text x="640" y="133" text-anchor="middle" class="small">다 쓰면 실패</text>
+<rect x="560" y="172" width="160" height="44" rx="6" class="shape st-bad"/>
+<text x="640" y="190" text-anchor="middle" class="b t-bad">즉시 실패</text>
+<text x="640" y="205" text-anchor="middle" class="small">재시도하지 않음</text>
+<text x="360" y="258" text-anchor="middle" class="small">대기 시간은 시도마다 두 배로 늘리되 jitter를 섞고 상한을 둡니다</text>
+<text x="0" y="284" class="small">주황 선은 재시도 경로, 빨간 점선은 바로 실패하는 경로입니다. 어느 경로로 끝나든 재시도 횟수를 지표로 남깁니다.</text>
+<line x1="120" y1="136" x2="148" y2="136" class="orange" marker-end="url(#ao)"/>
+<path d="M280,136 L305,136 L305,32 L328,32" class="orange" marker-end="url(#ao)"/>
+<path d="M305,86 L328,86" class="orange" marker-end="url(#ao)"/>
+<path d="M305,136 L305,140 L328,140" class="orange" marker-end="url(#ao)"/>
+<path d="M305,136 L305,194 L328,194" class="red" marker-end="url(#ar)"/>
+<line x1="510" y1="32" x2="558" y2="32" class="orange" marker-end="url(#ao)"/>
+<path d="M507,86 L534,86 L534,115 L558,115" class="orange" marker-end="url(#ao)"/>
+<path d="M507,140 L534,140 L534,115" class="orange"/>
+<line x1="510" y1="194" x2="558" y2="194" class="red" marker-end="url(#ar)"/>
+<path d="M720,115 L728,115 L728,240 L60,240 L60,164" class="orange" marker-end="url(#ao)"/>
+</svg>
