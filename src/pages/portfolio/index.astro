@@ -29,10 +29,14 @@ const groups = companies.map((company) => {
               <span class="card-title">{p.data.title}</span>
               <span class="meta">{p.data.period}</span>
             </div>
-            {p.data.tags.length > 0 && <div class="tags">{p.data.tags.join(' / ')}</div>}
-            <ul class="plain muted">
-              {p.data.summary.map((s) => <li>{s}</li>)}
-            </ul>
+            {p.data.tags.length > 0 && <div class="tags">{p.data.tags.join(' · ')}</div>}
+            <div class="card-body">
+              <span class="card-arrow" aria-hidden="true">→</span>
+              <ul class="plain muted">
+                {p.data.summary.map((s) => <li>{s}</li>)}
+              </ul>
+            </div>
+            <span class="card-more">자세히 보기 <span aria-hidden="true">→</span></span>
           </a>
         </>
       ))}
@@ -41,12 +45,21 @@ const groups = companies.map((company) => {
 </Base>
 
 <style>
-  .card { display: block; text-decoration: none; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .card { position: relative; display: block; text-decoration: none; padding: 16px 12px; margin: 0 -12px; border-bottom: 1px solid var(--line); border-radius: 8px; transition: background .15s; }
   .card:last-child { border-bottom: 0; }
+  .card:hover { background: var(--bg-soft); }
   .card:hover .card-title { color: var(--accent); }
   .card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 12px; flex-wrap: wrap; }
   .card-title { font-weight: 600; font-size: 16.5px; }
-  .card .tags { margin: 2px 0 6px; }
-  .card ul { font-size: 14.5px; }
+  .card .tags { margin: 2px 0 8px; }
+  .card-body { display: grid; grid-template-columns: 20px 1fr; align-items: start; }
+  .card-arrow { color: var(--accent); font-weight: 600; font-size: 14.5px; }
+  .card ul { font-size: 14.5px; margin: 0; padding-left: 0; list-style: none; }
+  .card ul li:first-child { margin-top: 0; }
+  .card-more { display: inline-flex; gap: 4px; margin: 8px 0 0 20px; font-size: 13px; color: var(--ink-subtle); }
+  .card-more span { transition: transform .15s; }
+  .card:hover .card-more { color: var(--accent); }
+  .card:hover .card-more span { transform: translateX(3px); }
   .group-label { margin: 24px 0 0; letter-spacing: 2px; }
+  @media print { .card-more { display: none; } }
 </style>
