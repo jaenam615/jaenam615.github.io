@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -8 744 300" width="1116">
+<style>
+text{font-family:Pretendard,"Apple SD Gothic Neo",sans-serif;font-size:11px;fill:#1f2328}
+.small{font-size:9.5px;fill:#59616c}.tag{font-size:10px;font-weight:700;fill:#8a919c;letter-spacing:.6px}.b{font-weight:700}
+.r-client{fill:#eaf1fd;stroke:#6b8ed8}.r-api{fill:#f3edfd;stroke:#9373d6}.r-proc{fill:#e7f5f5;stroke:#44a0a5}
+.r-queue{fill:#fdf5d9;stroke:#c9a233}.r-store{fill:#e8f5ea;stroke:#55a165}.r-ext{fill:#f2f4f7;stroke:#8a94a3}
+.shape{stroke-width:1.2}
+.shape.st-new{stroke-width:2.4}
+.shape.st-bad{fill:#fdeceb;stroke:#d64545;stroke-width:1.4;stroke-dasharray:4 3}
+.t-client{fill:#2d4f9e}.t-api{fill:#5a3aa3}.t-proc{fill:#1d6c71}.t-queue{fill:#856512}.t-store{fill:#2c6b39}.t-ext{fill:#4a5462}.t-bad{fill:#a52a2a}
+.zone{fill:#f7f8fa;stroke:#d3d8df;stroke-width:1}
+.zone-new{fill:#f3f7ff;stroke:#a9c1ef;stroke-width:1}
+.zone-bad{fill:#fff6f5;stroke:#eaa9a3;stroke-width:1;stroke-dasharray:4 3}
+.badge-new{fill:#2f63d6}.badge-bad{fill:#d64545}.badge-t{font-size:7.5px;font-weight:700;fill:#fff;letter-spacing:.4px}
+.blue{stroke:#2f63d6;stroke-width:1.6;fill:none}.orange{stroke:#e07b00;stroke-width:1.6;fill:none}
+.red{stroke:#d64545;stroke-width:1.4;fill:none;stroke-dasharray:4 3}.dark{stroke:#6b7380;stroke-width:1.4;fill:none}.divider{stroke:#e3e6ea;stroke-width:1}
+</style>
+<defs>
+<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f63d6"/></marker>
+<marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e07b00"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+<marker id="ad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7380"/></marker>
+</defs>
+<rect x="-12" y="-8" width="744" height="300" fill="#fff"/>
+<text x="0" y="12" text-anchor="start" class="tag">AS-IS · Self-Join</text>
+<path d="M0,44.16 L0,87.84 A50.0,4.16 0 0 0 100,87.84 L100,44.16 A50.0,4.16 0 0 0 0,44.16 A50.0,4.16 0 0 0 100,44.16" class="shape r-store"/>
+<text x="50" y="62" text-anchor="middle" class="b t-store">비용 데이터</text>
+<text x="50" y="76" text-anchor="middle" class="small">행마다 날짜, 통화</text>
+<path d="M130,28.48 L130,75.52 A55.0,4.48 0 0 0 240,75.52 L240,28.48 A55.0,4.48 0 0 0 130,28.48 A55.0,4.48 0 0 0 240,28.48" class="shape r-store"/>
+<text x="185" y="46" text-anchor="middle" class="b t-store">환율 이력 ①</text>
+<text x="185" y="60" text-anchor="middle" class="small">비용 날짜 이전 이력 전부</text>
+<path d="M130,108.48 L130,155.52 A55.0,4.48 0 0 0 240,155.52 L240,108.48 A55.0,4.48 0 0 0 130,108.48 A55.0,4.48 0 0 0 240,108.48" class="shape st-bad"/>
+<text x="185" y="126" text-anchor="middle" class="b t-bad">환율 이력 ②</text>
+<text x="185" y="140" text-anchor="middle" class="small">①보다 최신인 이력</text>
+<rect x="268" y="56" width="82" height="64" rx="6" class="shape r-proc"/>
+<text x="309" y="78" text-anchor="middle" class="b t-proc">②가 없는 ①</text>
+<text x="309" y="93" text-anchor="middle" class="small">= 최신 환율</text>
+<text x="0" y="190" text-anchor="start" class="small">같은 환율 이력을 두 번 조인해 후보끼리 비교합니다</text>
+<text x="0" y="205" text-anchor="start" class="small">이력이 쌓일수록 비교할 쌍이 빠르게 늘어납니다</text>
+<text x="0" y="220" text-anchor="start" class="small">웨어하우스를 키워도 거의 줄지 않았습니다 (병목이 I/O)</text>
+<line x1="365" y1="0" x2="365" y2="230" class="divider"/>
+<text x="380" y="12" text-anchor="start" class="tag">TO-BE · ROW_NUMBER()</text>
+<path d="M380,28.16 L380,71.84 A50.0,4.16 0 0 0 480,71.84 L480,28.16 A50.0,4.16 0 0 0 380,28.16 A50.0,4.16 0 0 0 480,28.16" class="shape r-store"/>
+<text x="430" y="46" text-anchor="middle" class="b t-store">비용 데이터</text>
+<text x="430" y="60" text-anchor="middle" class="small">행마다 날짜, 통화</text>
+<path d="M380,108.48 L380,155.52 A50.0,4.48 0 0 0 480,155.52 L480,108.48 A50.0,4.48 0 0 0 380,108.48 A50.0,4.48 0 0 0 480,108.48" class="shape r-store"/>
+<text x="430" y="126" text-anchor="middle" class="b t-store">환율 이력</text>
+<text x="430" y="140" text-anchor="middle" class="small">한 번만 조인</text>
+<rect x="510" y="48" width="120" height="80" rx="6" class="shape r-proc"/>
+<text x="570" y="68" text-anchor="middle" class="b t-proc">ROW_NUMBER()</text>
+<text x="570" y="83" text-anchor="middle" class="small">기준, 통화, 날짜별로</text>
+<text x="570" y="97" text-anchor="middle" class="small">수집 시각 최신순 정렬</text>
+<text x="570" y="111" text-anchor="middle" class="small">동률은 이력 순서로</text>
+<rect x="652" y="62" width="80" height="52" rx="6" class="shape r-proc"/>
+<text x="692" y="82" text-anchor="middle" class="b t-proc">1번만 남김</text>
+<text x="692" y="97" text-anchor="middle" class="small">= 최신 환율</text>
+<text x="380" y="190" text-anchor="start" class="small">환율 이력을 한 번만 읽고, 날짜별 최신 1건을 윈도 함수로 고릅니다</text>
+<text x="380" y="205" text-anchor="start" class="small">원본 통화와 금액도 함께 남겨, 환산 결과를 되짚을 수 있습니다</text>
+<text x="0" y="262" text-anchor="start" class="b">환율 적용 87분 → 12분</text>
+<text x="0" y="282" text-anchor="start" class="small">주황 선은 데이터 흐름, 빨간 점선은 병목입니다.</text>
+<path d="M100,60 L115,60 L115,52 L128,52" class="orange" marker-end="url(#ao)"/>
+<path d="M115,60 L115,132 L128,132" class="orange" marker-end="url(#ao)"/>
+<path d="M240,52 L254,52 L254,80 L266,80" class="orange" marker-end="url(#ao)"/>
+<path d="M240,132 L254,132 L254,100 L266,100" class="red" marker-end="url(#ar)"/>
+<path d="M480,50 L495,50 L495,80 L508,80" class="orange" marker-end="url(#ao)"/>
+<path d="M480,132 L495,132 L495,100 L508,100" class="orange" marker-end="url(#ao)"/>
+<line x1="630" y1="88" x2="650" y2="88" class="orange" marker-end="url(#ao)"/>
+</svg>

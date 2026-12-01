@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -8 764 300" width="1146">
+<style>
+text{font-family:Pretendard,"Apple SD Gothic Neo",sans-serif;font-size:11px;fill:#1f2328}
+.small{font-size:9.5px;fill:#59616c}.tag{font-size:10px;font-weight:700;fill:#8a919c;letter-spacing:.6px}.b{font-weight:700}
+.r-client{fill:#eaf1fd;stroke:#6b8ed8}.r-store{fill:#e8f5ea;stroke:#55a165}
+.shape{stroke-width:1.2}
+.shape.st-bad{fill:#fdeceb;stroke:#d64545;stroke-width:1.4;stroke-dasharray:4 3}
+.t-client{fill:#2d4f9e}.t-store{fill:#2c6b39}.t-bad{fill:#a52a2a}
+.red{stroke:#d64545;stroke-width:1.4;fill:none;stroke-dasharray:4 3}.dark{stroke:#6b7380;stroke-width:1.4;fill:none}.divider{stroke:#e3e6ea;stroke-width:1}
+.guide{stroke:#8a919c;stroke-width:1;stroke-dasharray:3 3;fill:none}
+</style>
+<defs>
+<marker id="ad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7380"/></marker>
+</defs>
+<rect x="-12" y="-8" width="764" height="300" fill="#fff"/>
+<line x1="380" y1="28" x2="380" y2="106" class="guide"/>
+<line x1="380" y1="140" x2="380" y2="252" class="guide"/>
+
+<!-- AS-IS -->
+<text x="0" y="12" class="tag">AS-IS</text>
+<text x="0" y="51" class="b">DAG 하나</text>
+<text x="0" y="64" class="small">수집부터 상태 갱신까지</text>
+<rect x="110" y="32" width="80" height="34" rx="4" class="shape r-client"/>
+<text x="150" y="53" text-anchor="middle" class="t-client b">N 수집</text>
+<rect x="190" y="32" width="60" height="34" rx="4" class="shape r-client"/>
+<text x="220" y="53" text-anchor="middle" class="t-client b">N 변환</text>
+<rect x="250" y="32" width="100" height="34" rx="4" class="shape r-store"/>
+<text x="300" y="53" text-anchor="middle" class="t-store b">N 적재</text>
+<rect x="350" y="32" width="70" height="34" rx="4" class="shape r-store"/>
+<text x="385" y="53" text-anchor="middle" class="t-store b">N 색인</text>
+<rect x="420" y="32" width="50" height="34" rx="4" class="shape r-store"/>
+<text x="445" y="53" text-anchor="middle" class="t-store b">N 상태</text>
+<rect x="380" y="74" width="90" height="26" rx="4" class="shape st-bad"/>
+<text x="425" y="91" text-anchor="middle" class="t-bad b">N+1 대기</text>
+<rect x="470" y="74" width="80" height="26" rx="4" class="shape r-client"/>
+<text x="510" y="91" text-anchor="middle" class="t-client b">N+1 수집</text>
+<rect x="550" y="74" width="60" height="26" rx="4" class="shape r-client"/>
+<text x="580" y="91" text-anchor="middle" class="t-client b">N+1 변환</text>
+<text x="620" y="91" class="small">…</text>
+<text x="110" y="120" class="small">한 번에 하나의 실행만 돌아, 이전 배치의 적재와 색인이 끝나야 다음 수집이 시작됩니다</text>
+
+<line x1="0" y1="134" x2="740" y2="134" class="divider"/>
+
+<!-- TO-BE -->
+<text x="0" y="152" class="tag">TO-BE</text>
+<text x="0" y="181" class="b">수집 DAG</text>
+<text x="0" y="194" class="small">Extract &amp; Transform</text>
+<rect x="110" y="162" width="80" height="34" rx="4" class="shape r-client"/>
+<text x="150" y="183" text-anchor="middle" class="t-client b">N 수집</text>
+<rect x="190" y="162" width="60" height="34" rx="4" class="shape r-client"/>
+<text x="220" y="183" text-anchor="middle" class="t-client b">N 변환</text>
+<rect x="380" y="162" width="80" height="34" rx="4" class="shape r-client"/>
+<text x="420" y="183" text-anchor="middle" class="t-client b">N+1 수집</text>
+<rect x="460" y="162" width="60" height="34" rx="4" class="shape r-client"/>
+<text x="490" y="183" text-anchor="middle" class="t-client b">N+1 변환</text>
+
+<text x="0" y="231" class="b">적재 DAG</text>
+<text x="0" y="244" class="small">Load &amp; Index</text>
+<rect x="250" y="212" width="100" height="34" rx="4" class="shape r-store"/>
+<text x="300" y="233" text-anchor="middle" class="t-store b">N 적재</text>
+<rect x="350" y="212" width="70" height="34" rx="4" class="shape r-store"/>
+<text x="385" y="233" text-anchor="middle" class="t-store b">N 색인</text>
+<rect x="420" y="212" width="50" height="34" rx="4" class="shape r-store"/>
+<text x="445" y="233" text-anchor="middle" class="t-store b">N 상태</text>
+<rect x="520" y="212" width="100" height="34" rx="4" class="shape r-store"/>
+<text x="570" y="233" text-anchor="middle" class="t-store b">N+1 적재</text>
+<text x="630" y="233" class="small">…</text>
+<text x="110" y="270" class="small">수집 DAG는 끝날 때 실행 시각을 넘겨 적재 DAG를 실행하고, 적재 DAG는 그 시각의 결과만 읽습니다</text>
+
+<!-- guides and connectors -->
+<text x="384" y="24" class="small">N+1 예정 시각</text>
+<line x1="250" y1="196" x2="250" y2="210" class="dark" marker-end="url(#ad)"/>
+<line x1="520" y1="196" x2="520" y2="210" class="dark" marker-end="url(#ad)"/>
+<text x="257" y="207" class="small">실행 시각 전달</text>
+
+<text x="0" y="288" class="small">파란 칸은 Worker 단계, 초록 칸은 Snowflake 단계입니다. 칸 길이는 실제 소요 시간 비율이 아닙니다.</text>
+</svg>

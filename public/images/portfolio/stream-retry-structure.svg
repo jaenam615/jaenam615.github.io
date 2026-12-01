@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -8 744 296" width="1116">
+<style>
+text{font-family:Pretendard,"Apple SD Gothic Neo",sans-serif;font-size:11px;fill:#1f2328}
+.small{font-size:9.5px;fill:#59616c}.tag{font-size:10px;font-weight:700;fill:#8a919c;letter-spacing:.6px}.b{font-weight:700}
+.r-client{fill:#eaf1fd;stroke:#6b8ed8}.r-api{fill:#f3edfd;stroke:#9373d6}.r-proc{fill:#e7f5f5;stroke:#44a0a5}
+.r-queue{fill:#fdf5d9;stroke:#c9a233}.r-store{fill:#e8f5ea;stroke:#55a165}.r-ext{fill:#f2f4f7;stroke:#8a94a3}
+.shape{stroke-width:1.2}
+.shape.st-new{stroke-width:2.4}
+.shape.st-bad{fill:#fdeceb;stroke:#d64545;stroke-width:1.4;stroke-dasharray:4 3}
+.t-client{fill:#2d4f9e}.t-api{fill:#5a3aa3}.t-proc{fill:#1d6c71}.t-queue{fill:#856512}.t-store{fill:#2c6b39}.t-ext{fill:#4a5462}.t-bad{fill:#a52a2a}
+.zone{fill:#f7f8fa;stroke:#d3d8df;stroke-width:1}
+.zone-new{fill:#f3f7ff;stroke:#a9c1ef;stroke-width:1}
+.zone-bad{fill:#fff6f5;stroke:#eaa9a3;stroke-width:1;stroke-dasharray:4 3}
+.badge-new{fill:#2f63d6}.badge-bad{fill:#d64545}.badge-t{font-size:7.5px;font-weight:700;fill:#fff;letter-spacing:.4px}
+.blue{stroke:#2f63d6;stroke-width:1.6;fill:none}.orange{stroke:#e07b00;stroke-width:1.6;fill:none}
+.red{stroke:#d64545;stroke-width:1.4;fill:none;stroke-dasharray:4 3}.dark{stroke:#6b7380;stroke-width:1.4;fill:none}.divider{stroke:#e3e6ea;stroke-width:1}
+</style>
+<defs>
+<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f63d6"/></marker>
+<marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e07b00"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+<marker id="ad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7380"/></marker>
+</defs>
+<rect x="-12" y="-8" width="744" height="296" fill="#fff"/>
+<text x="0" y="12" class="tag">AS-IS</text>
+<rect x="0" y="34" width="110" height="64" rx="6" class="shape r-client"/>
+<text x="55" y="61" text-anchor="middle" class="b t-client">매체 수집 로직</text>
+<text x="55" y="76" text-anchor="middle" class="small">리포트, JSON 응답</text>
+<rect x="135" y="24" width="175" height="38" rx="6" class="shape st-bad"/>
+<text x="222.5" y="39" text-anchor="middle" class="b t-bad">공통 다운로드 함수</text>
+<text x="222.5" y="53" text-anchor="middle" class="small">재시도: 5xx만, 대기 없이</text>
+<rect x="135" y="70" width="175" height="38" rx="6" class="shape st-bad"/>
+<text x="222.5" y="85" text-anchor="middle" class="b t-bad">매체별 다운로더</text>
+<text x="222.5" y="99" text-anchor="middle" class="small">재시도 루프를 매체마다 복사</text>
+<rect x="335" y="24" width="165" height="84" rx="6" class="shape st-bad"/>
+<text x="417.5" y="52" text-anchor="middle" class="b t-bad">스트리밍 요청</text>
+<text x="417.5" y="67" text-anchor="middle" class="small">재시도 없음</text>
+<text x="417.5" y="81" text-anchor="middle" class="small">429, 연결 끊김은 바로 실패</text>
+<rect x="600" y="34" width="120" height="64" rx="6" class="shape r-ext"/>
+<text x="660" y="70" text-anchor="middle" class="b t-ext">매체 API</text>
+<line x1="0" y1="126" x2="720" y2="126" class="divider"/>
+<text x="0" y="146" class="tag">TO-BE</text>
+<rect x="0" y="170" width="110" height="74" rx="6" class="shape r-client"/>
+<text x="55" y="203" text-anchor="middle" class="b t-client">매체 수집 로직</text>
+<text x="55" y="218" text-anchor="middle" class="small">리포트, JSON 응답</text>
+<rect x="135" y="160" width="175" height="38" rx="6" class="shape r-proc"/>
+<text x="222.5" y="175" text-anchor="middle" class="b t-proc">다운로더</text>
+<text x="222.5" y="189" text-anchor="middle" class="small">파일로 쓰기만, 재시도 없음</text>
+<rect x="135" y="206" width="175" height="38" rx="6" class="shape r-proc"/>
+<text x="222.5" y="221" text-anchor="middle" class="b t-proc">JSON 응답</text>
+<text x="222.5" y="235" text-anchor="middle" class="small">일반 요청 경로로 분리</text>
+<rect x="335" y="154" width="200" height="96" rx="6" class="shape r-proc"/>
+<text x="435" y="173" text-anchor="middle" class="b t-proc">요청 래퍼</text>
+<text x="435" y="188" text-anchor="middle" class="small">재시도는 여기 한 곳</text>
+<text x="435" y="202" text-anchor="middle" class="small">429, 5xx, 네트워크 오류만 재시도</text>
+<text x="435" y="216" text-anchor="middle" class="small">지수 backoff, jitter, 상한</text>
+<text x="435" y="230" text-anchor="middle" class="small">재시도 횟수를 지표로 기록</text>
+<text x="435" y="244" text-anchor="middle" class="small">매체별로는 응답 판정만 재정의</text>
+<rect x="600" y="170" width="120" height="64" rx="6" class="shape r-ext"/>
+<text x="660" y="206" text-anchor="middle" class="b t-ext">매체 API</text>
+<text x="0" y="278" class="small">파란 선은 매체 API 호출, 주황 선은 내부 호출, 빨간 점선 테두리는 문제가 되던 부분입니다.</text>
+<path d="M110,66 L122,66 L122,43 L133,43" class="orange" marker-end="url(#ao)"/>
+<path d="M122,66 L122,89 L133,89" class="orange" marker-end="url(#ao)"/>
+<line x1="310" y1="43" x2="333" y2="43" class="orange" marker-end="url(#ao)"/>
+<line x1="310" y1="89" x2="333" y2="89" class="orange" marker-end="url(#ao)"/>
+<line x1="502" y1="66" x2="598" y2="66" class="blue" marker-start="url(#ab)" marker-end="url(#ab)"/>
+<path d="M110,207 L122,207 L122,179 L133,179" class="orange" marker-end="url(#ao)"/>
+<path d="M122,207 L122,225 L133,225" class="orange" marker-end="url(#ao)"/>
+<line x1="310" y1="179" x2="333" y2="179" class="orange" marker-end="url(#ao)"/>
+<line x1="310" y1="225" x2="333" y2="225" class="orange" marker-end="url(#ao)"/>
+<line x1="537" y1="202" x2="598" y2="202" class="blue" marker-start="url(#ab)" marker-end="url(#ab)"/>
+</svg>
