@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -8 744 292" width="1116">
+<style>
+text{font-family:Pretendard,"Apple SD Gothic Neo",sans-serif;font-size:11px;fill:#1f2328}
+.small{font-size:9.5px;fill:#59616c}.tag{font-size:10px;font-weight:700;fill:#8a919c;letter-spacing:.6px}.b{font-weight:700}
+.r-client{fill:#eaf1fd;stroke:#6b8ed8}.r-api{fill:#f3edfd;stroke:#9373d6}.r-proc{fill:#e7f5f5;stroke:#44a0a5}
+.r-queue{fill:#fdf5d9;stroke:#c9a233}.r-store{fill:#e8f5ea;stroke:#55a165}.r-ext{fill:#f2f4f7;stroke:#8a94a3}
+.shape{stroke-width:1.2}
+.shape.st-new{stroke-width:2.4}
+.shape.st-bad{fill:#fdeceb;stroke:#d64545;stroke-width:1.4;stroke-dasharray:4 3}
+.t-client{fill:#2d4f9e}.t-api{fill:#5a3aa3}.t-proc{fill:#1d6c71}.t-queue{fill:#856512}.t-store{fill:#2c6b39}.t-ext{fill:#4a5462}.t-bad{fill:#a52a2a}
+.zone{fill:#f7f8fa;stroke:#d3d8df;stroke-width:1}
+.zone-new{fill:#f3f7ff;stroke:#a9c1ef;stroke-width:1}
+.zone-bad{fill:#fff6f5;stroke:#eaa9a3;stroke-width:1;stroke-dasharray:4 3}
+.badge-new{fill:#2f63d6}.badge-bad{fill:#d64545}.badge-t{font-size:7.5px;font-weight:700;fill:#fff;letter-spacing:.4px}
+.blue{stroke:#2f63d6;stroke-width:1.6;fill:none}.orange{stroke:#e07b00;stroke-width:1.6;fill:none}
+.red{stroke:#d64545;stroke-width:1.4;fill:none;stroke-dasharray:4 3}.dark{stroke:#6b7380;stroke-width:1.4;fill:none}.divider{stroke:#e3e6ea;stroke-width:1}
+</style>
+<defs>
+<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f63d6"/></marker>
+<marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e07b00"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+<marker id="ad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7380"/></marker>
+</defs>
+<rect x="-12" y="-8" width="744" height="292" fill="#fff"/>
+<text x="0" y="12" class="tag">AS-IS</text>
+<text x="110" y="12" class="small">매체 A 메시지는 한 번에 하나씩, 다른 매체가 끝나면 태스크 대부분이 유휴</text>
+<text x="0" y="40" class="b">태스크 1</text>
+<text x="0" y="68" class="b">태스크 2</text>
+<text x="0" y="96" class="b">태스크 3</text>
+<rect x="70" y="26" width="150" height="20" rx="4" class="shape r-proc"/><text x="145" y="40" text-anchor="middle" class="small">다른 매체</text>
+<rect x="70" y="54" width="150" height="20" rx="4" class="shape r-proc"/><text x="145" y="68" text-anchor="middle" class="small">다른 매체</text>
+<rect x="70" y="82" width="150" height="20" rx="4" class="shape r-proc"/><text x="145" y="96" text-anchor="middle" class="small">다른 매체</text>
+<rect x="222" y="26" width="498" height="20" rx="4" class="shape r-queue"/><text x="471" y="40" text-anchor="middle" class="small">매체 A 메시지를 하나씩 순서대로</text>
+<rect x="222" y="54" width="498" height="20" rx="4" class="shape st-bad"/><text x="471" y="68" text-anchor="middle" class="small t-bad">유휴</text>
+<rect x="222" y="82" width="498" height="20" rx="4" class="shape st-bad"/><text x="471" y="96" text-anchor="middle" class="small t-bad">유휴</text>
+<line x1="0" y1="124" x2="720" y2="124" class="divider"/>
+<text x="0" y="144" class="tag">TO-BE</text>
+<text x="110" y="144" class="small">메시지 그룹 ID에 0~N-1 난수를 붙여 매체 A를 N개 그룹으로 동시에</text>
+<text x="0" y="172" class="b">태스크 1</text>
+<text x="0" y="200" class="b">태스크 2</text>
+<text x="0" y="228" class="b">태스크 3</text>
+<rect x="70" y="158" width="150" height="20" rx="4" class="shape r-proc"/><text x="145" y="172" text-anchor="middle" class="small">다른 매체</text>
+<rect x="70" y="186" width="150" height="20" rx="4" class="shape r-proc"/><text x="145" y="200" text-anchor="middle" class="small">다른 매체</text>
+<rect x="70" y="214" width="150" height="20" rx="4" class="shape r-proc"/><text x="145" y="228" text-anchor="middle" class="small">다른 매체</text>
+<rect x="222" y="158" width="170" height="20" rx="4" class="shape r-queue"/><text x="307" y="172" text-anchor="middle" class="small">매체 A 그룹 0</text>
+<rect x="222" y="186" width="170" height="20" rx="4" class="shape r-queue"/><text x="307" y="200" text-anchor="middle" class="small">매체 A 그룹 1</text>
+<rect x="222" y="214" width="170" height="20" rx="4" class="shape r-queue"/><text x="307" y="228" text-anchor="middle" class="small">매체 A 그룹 N-1</text>
+<line x1="392" y1="150" x2="392" y2="242" class="dark" stroke-dasharray="3 3"/>
+<text x="398" y="200" class="small">끝 (최대 34분 → 11분)</text>
+<rect x="540" y="160" width="180" height="70" rx="6" class="shape r-ext"/>
+<text x="630" y="178" text-anchor="middle" class="b t-ext">요청 제한 대응</text>
+<text x="630" y="194" text-anchor="middle" class="small">짧은 대기 상한, jitter</text>
+<text x="630" y="208" text-anchor="middle" class="small">재시도 횟수를 크게</text>
+<text x="630" y="222" text-anchor="middle" class="small">제한이 풀리면 바로 재요청</text>
+<text x="0" y="270" class="small">가로축은 시간입니다. 같은 IP에서 나가므로 그룹 수 N은 매체 A의 요청 제한 안에서 정합니다.</text>
+</svg>
