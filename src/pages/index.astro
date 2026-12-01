@@ -12,6 +12,21 @@ import Base from '../layouts/Base.astro';
     </p>
   </header>
 
+  <section class="intro">
+    <div class="intro-item">
+      <p class="intro-title">고치기 전에 먼저 재고, 고친 뒤에도 다시 잽니다.</p>
+      <p>느리다는 느낌 대신 단계별 소요 시간과 쿼리 실행 계획을 열고, 가끔 멈춘다는 제보는 같은 부하를 다시 걸어 직접 확인합니다. 원인이 보여야 고칠 곳이 좁혀지고, 고친 결과도 같은 기준으로 확인할 수 있습니다.</p>
+    </div>
+    <div class="intro-item">
+      <p class="intro-title">한 번에 바꾸지 않고, 되돌릴 수 있게 나눠서 바꿉니다.</p>
+      <p>새 파이프라인은 별도 테이블에서 먼저 돌려 보고 앱 몇 개부터 넓혀 가고, 운영 중인 스키마는 읽기 경로 추가, 쓰기 중단, 제거로 나눠 무중단으로 바꿉니다. 큰 변경일수록 중간에 멈춰도 안전한 지점을 먼저 만듭니다.</p>
+    </div>
+    <div class="intro-item">
+      <p class="intro-title">사람과 AI가 같은 기준으로 검증받는 환경을 만듭니다.</p>
+      <p>코드를 누가 썼든 실제 사용자 흐름으로 확인하는 검증 체계를 두고, 판단 기준은 문서로 남깁니다. 기준이 코드 밖에 있어야 팀이 빨라져도 품질이 흔들리지 않습니다.</p>
+    </div>
+  </section>
+
   <section class="section">
     <div class="section-head">
       <h2>Work Experience</h2>
@@ -103,7 +118,7 @@ import Base from '../layouts/Base.astro';
         </li>
         <li>
           <a class="link" href="/portfolio/stream-retry/">리포트 다운로드 재시도 구조 정리</a>
-          <span class="exp-meta">흩어진 재시도를 한 곳으로, 이중 재시도 제거</span>
+          <span class="exp-meta">흩어진 재시도를 한 곳으로, 재시도 대상 확대, 매체별 다운로더 제거</span>
         </li>
       </ul>
     </article>
@@ -123,7 +138,12 @@ import Base from '../layouts/Base.astro';
   .exp-list { margin: 0; padding-left: 20px; font-size: 14.5px; line-height: 1.75; }
   .exp-list li { margin-bottom: 4px; }
   .exp-meta { margin-left: 8px; font-size: 13px; color: var(--ink-subtle); }
+  .intro { margin: 28px 0 8px; display: grid; gap: 16px; }
+  .intro-item p { margin: 0; color: var(--ink-muted); font-size: 14.5px; line-height: 1.7; }
+  .intro-item .intro-title { color: var(--ink); font-weight: 600; font-size: 15px; margin-bottom: 2px; }
   @media print {
+    .intro { margin: 14px 0 4px; gap: 8px; }
+    .intro-item p { line-height: 1.45; }
     .exp { margin-bottom: 14px; }
     .exp-quote, .exp-list { line-height: 1.45; }
   }
