@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -8 904 652" width="1356">
+<style>
+text{font-family:Pretendard,"Apple SD Gothic Neo",sans-serif;font-size:11px;fill:#1f2328}
+.small{font-size:9.5px;fill:#59616c}.tag{font-size:10px;font-weight:700;fill:#8a919c;letter-spacing:.6px}.b{font-weight:700}
+.r-client{fill:#eaf1fd;stroke:#6b8ed8}.r-api{fill:#f3edfd;stroke:#9373d6}.r-proc{fill:#e7f5f5;stroke:#44a0a5}
+.r-queue{fill:#fdf5d9;stroke:#c9a233}.r-store{fill:#e8f5ea;stroke:#55a165}.r-ext{fill:#f2f4f7;stroke:#8a94a3}
+.shape{stroke-width:1.2}
+.shape.st-new{stroke-width:2.4}
+.t-client{fill:#2d4f9e}.t-api{fill:#5a3aa3}.t-proc{fill:#1d6c71}.t-queue{fill:#856512}.t-store{fill:#2c6b39}.t-ext{fill:#4a5462}
+.zone-w{fill:#f5f8ff;stroke:#7d9be0;stroke-width:1.3;stroke-dasharray:6 4}
+.zone-s{fill:#f4faf5;stroke:#6fae7e;stroke-width:1.3;stroke-dasharray:6 4}
+.sub{fill:#fff;stroke:#d3d8df;stroke-width:1}
+.t-zw{fill:#2d4f9e}.t-zs{fill:#2c6b39}
+.badge-new{fill:#2f63d6}.badge-t{font-size:7.5px;font-weight:700;fill:#fff;letter-spacing:.4px}
+.blue{stroke:#2f63d6;stroke-width:1.6;fill:none}.orange{stroke:#e07b00;stroke-width:1.6;fill:none}
+.red{stroke:#d64545;stroke-width:1.4;fill:none;stroke-dasharray:4 3}.dark{stroke:#6b7380;stroke-width:1.4;fill:none}
+</style>
+<defs>
+<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f63d6"/></marker>
+<marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e07b00"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+<marker id="ad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7380"/></marker>
+</defs>
+<rect x="-12" y="-8" width="904" height="652" fill="#fff"/>
+
+<!-- Airflow -->
+<rect x="140" y="0" width="730" height="40" rx="6" class="shape r-api"/>
+<text x="155" y="24" class="b t-api">Airflow</text>
+<text x="215" y="17" class="small">extract_transform DAG가 4시간마다 최근 7일 구간을 다시 수집하고, 끝나면 load_index DAG를 실행합니다</text>
+<text x="215" y="31" class="small">단계마다 SQS에 메시지를 넣고 ECS 서비스를 늘린 뒤, 큐가 비면 0으로 줄이고 다음 단계로 넘어갑니다</text>
+<text x="346" y="52" class="small">SQS 메시지</text>
+
+<!-- 외부, 운영 -->
+<rect x="0" y="95" width="120" height="66" rx="6" class="shape r-ext"/>
+<text x="60" y="116" text-anchor="middle" class="b t-ext">광고 매체 API</text>
+<text x="60" y="131" text-anchor="middle" class="small">REST, GAQL, 리포트 다운로드</text>
+<text x="60" y="145" text-anchor="middle" class="small">일부는 Selenium</text>
+
+<path d="M0,202.48 L0,249.52 A60,4.48 0 0 0 120,249.52 L120,202.48 A60,4.48 0 0 0 0,202.48 A60,4.48 0 0 0 120,202.48" class="shape r-store"/>
+<text x="60" y="219" text-anchor="middle" class="b t-store">MySQL</text>
+<text x="60" y="233" text-anchor="middle" class="small">연동 토큰</text>
+<text x="60" y="247" text-anchor="middle" class="small">연동, 토큰 상태</text>
+
+<text x="0" y="330" class="tag">운영</text>
+<rect x="0" y="338" width="120" height="78" rx="6" class="shape r-ext"/>
+<text x="60" y="357" text-anchor="middle" class="b t-ext">알림</text>
+<text x="60" y="371" text-anchor="middle" class="small">SLA 105분 초과,</text>
+<text x="60" y="385" text-anchor="middle" class="small">DAG 실패 시</text>
+<text x="60" y="399" text-anchor="middle" class="small">Slack, PagerDuty</text>
+<rect x="0" y="430" width="120" height="92" rx="6" class="shape r-proc"/>
+<text x="60" y="449" text-anchor="middle" class="b t-proc">스펙 변경 감지</text>
+<text x="60" y="463" text-anchor="middle" class="small">매체 API 문서 diff</text>
+<text x="60" y="477" text-anchor="middle" class="small">GitHub Actions</text>
+<text x="60" y="491" text-anchor="middle" class="small">의미 있는 변경만</text>
+<text x="60" y="505" text-anchor="middle" class="small">Slack으로 알림</text>
+
+<!-- Worker 단계 -->
+<rect x="140" y="58" width="740" height="232" rx="10" class="zone-w"/>
+<text x="870" y="76" text-anchor="end" class="b t-zw">Worker 단계 · Extract &amp; Transform</text>
+<text x="152" y="76" class="small">ECS Fargate 워커가 SQS FIFO 메시지를 job_type별 Controller로 처리</text>
+
+<rect x="150" y="86" width="400" height="194" rx="8" class="sub"/>
+<text x="162" y="103" class="b">Extract</text>
+<rect x="165" y="112" width="180" height="66" rx="6" class="shape r-proc"/>
+<text x="255" y="130" text-anchor="middle" class="b t-proc">Preprocess</text>
+<text x="255" y="144" text-anchor="middle" class="small">토큰 갱신</text>
+<text x="255" y="158" text-anchor="middle" class="small">계정별 사전 조회</text>
+<text x="255" y="172" text-anchor="middle" class="small">결과로 수집 job 생성</text>
+<rect x="365" y="112" width="170" height="66" rx="6" class="shape r-proc"/>
+<text x="450" y="130" text-anchor="middle" class="b t-proc">Main Process</text>
+<text x="450" y="144" text-anchor="middle" class="small">매체 API 리포트 수집</text>
+<text x="450" y="158" text-anchor="middle" class="small">요청 제한, 429 재시도, jitter</text>
+<text x="450" y="172" text-anchor="middle" class="small">원본 응답을 S3에 저장</text>
+<rect x="165" y="198" width="370" height="62" rx="6" class="shape r-ext"/>
+<text x="350" y="216" text-anchor="middle" class="b t-ext">매체별 LogicContainer × 24</text>
+<text x="350" y="230" text-anchor="middle" class="small">Processor, RequestWrapper, Transformer, RowValidator</text>
+<text x="350" y="244" text-anchor="middle" class="small">Google Ads, Meta, TikTok, Apple Search Ads, Naver, Kakao 외</text>
+
+
+<rect x="565" y="86" width="305" height="194" rx="8" class="sub"/>
+<text x="577" y="103" class="b">Transform</text>
+<rect x="580" y="112" width="275" height="66" rx="6" class="shape r-proc"/>
+<text x="717.5" y="130" text-anchor="middle" class="b t-proc">Transform</text>
+<text x="717.5" y="144" text-anchor="middle" class="small">Python으로 공통 스키마 변환</text>
+<text x="717.5" y="158" text-anchor="middle" class="small">시간대 정규화, 행 검증</text>
+<text x="717.5" y="172" text-anchor="middle" class="small">큰 파일은 Chunk로 나눠 Map</text>
+<polygon points="586,200 700,200 694,244 580,244" class="shape r-queue"/>
+<text x="640" y="218" text-anchor="middle" class="b t-queue">DLQ</text>
+<text x="640" y="232" text-anchor="middle" class="small">실패한 Chunk만 재처리</text>
+<path d="M735,202.48 L735,249.52 A60,4.48 0 0 0 855,249.52 L855,202.48 A60,4.48 0 0 0 735,202.48 A60,4.48 0 0 0 855,202.48" class="shape r-store"/>
+<text x="795" y="219" text-anchor="middle" class="b t-store">S3</text>
+<text x="795" y="233" text-anchor="middle" class="small">원본 응답, 변환 CSV</text>
+<text x="795" y="247" text-anchor="middle" class="small">Chunk 파일</text>
+
+
+<!-- Snowflake 단계 -->
+<rect x="140" y="314" width="740" height="226" rx="10" class="zone-s"/>
+<text x="870" y="332" text-anchor="end" class="b t-zs">Snowflake 단계 · Load → Indexing</text>
+<text x="632" y="332" text-anchor="end" class="small">Airflow load_index DAG, Snowflake SQL</text>
+
+<rect x="150" y="342" width="520" height="188" rx="8" class="sub"/>
+<text x="162" y="359" class="b">Load</text>
+<rect x="165" y="366" width="150" height="66" rx="6" class="shape r-proc"/>
+<text x="240" y="384" text-anchor="middle" class="b t-proc">COPY, 집계</text>
+<text x="240" y="398" text-anchor="middle" class="small">매체별 임시 테이블</text>
+<text x="240" y="412" text-anchor="middle" class="small">Chunk 결과 병합 (Reduce)</text>
+<text x="240" y="426" text-anchor="middle" class="small">플랫폼 컬럼 추가</text>
+<rect x="330" y="366" width="150" height="66" rx="6" class="shape r-proc"/>
+<text x="405" y="384" text-anchor="middle" class="b t-proc">환율 적용</text>
+<text x="405" y="398" text-anchor="middle" class="small">ROW_NUMBER()로</text>
+<text x="405" y="412" text-anchor="middle" class="small">날짜별 최신 환율 선택</text>
+<text x="405" y="426" text-anchor="middle" class="small">원본 통화도 함께 보관</text>
+<rect x="495" y="366" width="160" height="66" rx="6" class="shape r-proc"/>
+<text x="575" y="384" text-anchor="middle" class="b t-proc">검증, 이상치 감지</text>
+<text x="575" y="398" text-anchor="middle" class="small">insert 전후 assert</text>
+<text x="575" y="412" text-anchor="middle" class="small">환율, 중복 행 검증</text>
+<text x="575" y="426" text-anchor="middle" class="small">지표 급변 시 Slack 알림</text>
+<rect x="165" y="450" width="490" height="60" rx="6" class="shape r-proc"/>
+<text x="410" y="468" text-anchor="middle" class="b t-proc">delete &amp; insert</text>
+<text x="410" y="482" text-anchor="middle" class="small">다시 수집한 7일 구간만 지우고 새로 넣습니다</text>
+<text x="410" y="496" text-anchor="middle" class="small">토큰 오류로 수집하지 못한 연동의 기존 행은 그대로 남는지 확인합니다</text>
+
+
+<rect x="685" y="342" width="185" height="188" rx="8" class="sub"/>
+<text x="697" y="359" class="b">Indexing</text>
+<rect x="700" y="366" width="155" height="66" rx="6" class="shape r-proc"/>
+<text x="777.5" y="386" text-anchor="middle" class="b t-proc">Druid 색인</text>
+<text x="777.5" y="401" text-anchor="middle" class="small">S3로 언로드 후 색인</text>
+<text x="777.5" y="416" text-anchor="middle" class="small">Snowflake와 건수 대조</text>
+<rect x="700" y="450" width="155" height="60" rx="6" class="shape r-proc"/>
+<text x="777.5" y="468" text-anchor="middle" class="b t-proc">Dimension value</text>
+<text x="777.5" y="482" text-anchor="middle" class="small">필터용 값을 DynamoDB에</text>
+<text x="777.5" y="496" text-anchor="middle" class="small">SQS로 색인 요청</text>
+
+<!-- 결과 -->
+<path d="M700,562 L700,604 A77.5,4 0 0 0 855,604 L855,562 A77.5,4 0 0 0 700,562 A77.5,4 0 0 0 855,562" class="shape r-store"/>
+<text x="777.5" y="580" text-anchor="middle" class="b t-store">Druid</text>
+<text x="777.5" y="594" text-anchor="middle" class="small">Airbridge 리포트, 대시보드</text>
+
+<rect x="400" y="558" width="270" height="56" rx="6" class="shape r-proc"/>
+<text x="535" y="577" text-anchor="middle" class="b t-proc">status_update</text>
+<text x="535" y="591" text-anchor="middle" class="small">연동 상태를 MySQL에 반영</text>
+<text x="535" y="605" text-anchor="middle" class="small">publisher 연동 트리거, 오래된 연동 수 확인</text>
+
+<text x="0" y="636" class="small">주황 선은 배치 데이터 흐름, 파란 선은 매체 API 호출, 회색 선은 제어와 상태 갱신입니다.</text>
+
+<!-- connectors -->
+<line x1="340" y1="40" x2="340" y2="56" class="dark" marker-end="url(#ad)"/>
+<path d="M870,30 L888,30 L888,330 L882,330" class="dark" marker-end="url(#ad)"/>
+<line x1="122" y1="128" x2="148" y2="128" class="blue" marker-start="url(#ab)" marker-end="url(#ab)"/>
+<line x1="345" y1="145" x2="363" y2="145" class="orange" marker-end="url(#ao)"/>
+<line x1="255" y1="178" x2="255" y2="196" class="dark" marker-end="url(#ad)"/>
+<line x1="450" y1="178" x2="450" y2="196" class="dark" marker-end="url(#ad)"/>
+<line x1="165" y1="222" x2="122" y2="222" class="dark" marker-end="url(#ad)"/>
+<line x1="535" y1="145" x2="578" y2="145" class="orange" marker-end="url(#ao)"/>
+<line x1="640" y1="178" x2="640" y2="198" class="red" marker-end="url(#ar)"/>
+<line x1="795" y1="178" x2="795" y2="196" class="orange" marker-end="url(#ao)"/>
+<path d="M795,254 L795,302 L240,302 L240,364" class="orange" marker-end="url(#ao)"/>
+<line x1="315" y1="399" x2="328" y2="399" class="orange" marker-end="url(#ao)"/>
+<line x1="480" y1="399" x2="493" y2="399" class="orange" marker-end="url(#ao)"/>
+<line x1="575" y1="432" x2="575" y2="448" class="orange" marker-end="url(#ao)"/>
+<path d="M655,480 L678,480 L678,399 L698,399" class="orange" marker-end="url(#ao)"/>
+<line x1="678" y1="480" x2="698" y2="480" class="orange" marker-end="url(#ao)"/>
+<path d="M855,399 L872,399 L872,583 L857,583" class="orange" marker-end="url(#ao)"/>
+<path d="M720,510 L720,546 L535,546 L535,556" class="dark" marker-end="url(#ad)"/>
+<path d="M400,586 L130,586 L130,240 L122,240" class="dark" marker-end="url(#ad)"/>
+<rect x="548" y="131" width="18" height="11" fill="#fff"/><text x="557" y="139" text-anchor="middle" class="small">원본</text>
+</svg>
