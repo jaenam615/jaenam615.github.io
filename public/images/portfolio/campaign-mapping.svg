@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -8 744 272" width="1116">
+<style>
+text{font-family:Pretendard,"Apple SD Gothic Neo",sans-serif;font-size:11px;fill:#1f2328}
+.small{font-size:9.5px;fill:#59616c}.tag{font-size:10px;font-weight:700;fill:#8a919c;letter-spacing:.6px}.b{font-weight:700}
+.r-api{fill:#f3edfd;stroke:#9373d6}.r-proc{fill:#e7f5f5;stroke:#44a0a5}
+.r-store{fill:#e8f5ea;stroke:#55a165}.r-ext{fill:#f2f4f7;stroke:#8a94a3}
+.shape{stroke-width:1.2}
+.t-api{fill:#5a3aa3}.t-proc{fill:#1d6c71}.t-store{fill:#2c6b39}.t-ext{fill:#4a5462}
+.orange{stroke:#e07b00;stroke-width:1.6;fill:none}.red{stroke:#d64545;stroke-width:1.4;fill:none;stroke-dasharray:4 3}.dark{stroke:#6b7380;stroke-width:1.4;fill:none}
+</style>
+<defs>
+<marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e07b00"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+<marker id="ad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7380"/></marker>
+</defs>
+<rect x="-12" y="-8" width="744" height="272" fill="#fff"/>
+
+<rect x="0" y="60" width="110" height="56" rx="6" class="shape r-api"/>
+<text x="55" y="83" text-anchor="middle" class="b t-api">Cost Integration</text>
+<text x="55" y="98" text-anchor="middle" class="small">적재가 끝나면 실행</text>
+
+<path d="M130,64.48 L130,111.52 A55,4.48 0 0 0 240,111.52 L240,64.48 A55,4.48 0 0 0 130,64.48 A55,4.48 0 0 0 240,64.48" class="shape r-store"/>
+<text x="185" y="84" text-anchor="middle" class="b t-store">비용 데이터</text>
+<text x="185" y="99" text-anchor="middle" class="small">ID와 이름이 함께 있음</text>
+
+<rect x="260" y="56" width="130" height="64" rx="6" class="shape r-proc"/>
+<text x="325" y="75" text-anchor="middle" class="b t-proc">요약 임시 테이블</text>
+<text x="325" y="90" text-anchor="middle" class="small">최근 데이터를 단위별로 묶음</text>
+<text x="325" y="104" text-anchor="middle" class="small">마지막 갱신 시각 보관</text>
+
+<rect x="420" y="8" width="130" height="34" rx="6" class="shape r-proc"/>
+<text x="485" y="29" text-anchor="middle" class="b t-proc">캠페인 MERGE</text>
+<rect x="420" y="50" width="130" height="34" rx="6" class="shape r-proc"/>
+<text x="485" y="71" text-anchor="middle" class="b t-proc">광고 그룹 MERGE</text>
+<rect x="420" y="92" width="130" height="34" rx="6" class="shape r-proc"/>
+<text x="485" y="113" text-anchor="middle" class="b t-proc">소재 MERGE</text>
+<rect x="420" y="134" width="130" height="34" rx="6" class="shape r-proc"/>
+<text x="485" y="155" text-anchor="middle" class="b t-proc">키워드 MERGE</text>
+<text x="485" y="184" text-anchor="middle" class="small">키마다 최신 이름 1개, 상위 ID 포함</text>
+
+<path d="M580,64.48 L580,111.52 A70,4.48 0 0 0 720,111.52 L720,64.48 A70,4.48 0 0 0 580,64.48 A70,4.48 0 0 0 720,64.48" class="shape r-store"/>
+<text x="650" y="84" text-anchor="middle" class="b t-store">캠페인 정보 테이블</text>
+<text x="650" y="99" text-anchor="middle" class="small">리포트의 ID, 이름 매핑</text>
+
+<rect x="580" y="196" width="140" height="44" rx="6" class="shape r-proc"/>
+<text x="650" y="214" text-anchor="middle" class="b t-proc">검증</text>
+<text x="650" y="229" text-anchor="middle" class="small">중복, 누락 확인</text>
+<rect x="420" y="196" width="130" height="44" rx="6" class="shape r-ext"/>
+<text x="485" y="214" text-anchor="middle" class="b t-ext">알림</text>
+<text x="485" y="229" text-anchor="middle" class="small">결과를 저장하고 Slack으로</text>
+
+<rect x="0" y="160" width="240" height="80" rx="6" class="shape r-ext"/>
+<text x="120" y="180" text-anchor="middle" class="b t-ext">도입</text>
+<text x="120" y="196" text-anchor="middle" class="small">개발 실행은 QA 식별자 테이블에 따로 기록</text>
+<text x="120" y="211" text-anchor="middle" class="small">운영은 앱 2개 → 5개 → 전체로 확대</text>
+<text x="120" y="226" text-anchor="middle" class="small">매체 추가는 설정 한 줄</text>
+
+<line x1="110" y1="88" x2="128" y2="88" class="dark" marker-end="url(#ad)"/>
+<line x1="240" y1="88" x2="258" y2="88" class="orange" marker-end="url(#ao)"/>
+<path d="M390,88 L405,88 L405,25 L418,25" class="orange" marker-end="url(#ao)"/>
+<path d="M405,67 L418,67" class="orange" marker-end="url(#ao)"/>
+<path d="M405,88 L405,109 L418,109" class="orange" marker-end="url(#ao)"/>
+<path d="M405,109 L405,151 L418,151" class="orange" marker-end="url(#ao)"/>
+<path d="M550,25 L565,25 L565,88 L578,88" class="orange" marker-end="url(#ao)"/>
+<line x1="550" y1="67" x2="565" y2="67" class="orange"/>
+<line x1="550" y1="109" x2="565" y2="109" class="orange"/>
+<path d="M550,151 L565,151 L565,88" class="orange"/>
+<line x1="650" y1="116" x2="650" y2="194" class="dark" marker-end="url(#ad)"/>
+<line x1="580" y1="218" x2="552" y2="218" class="red" marker-end="url(#ar)"/>
+
+<text x="0" y="260" class="small">주황 선은 데이터 흐름, 회색 선은 실행 순서, 빨간 점선은 검증 실패 시 경로입니다.</text>
+</svg>
