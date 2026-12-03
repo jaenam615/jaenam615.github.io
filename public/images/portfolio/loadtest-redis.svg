@@ -39,7 +39,7 @@ text{font-family:Pretendard,"Apple SD Gothic Neo",sans-serif;font-size:11px;fill
 <line x1="410" y1="78" x2="438" y2="78" class="red" marker-end="url(#ar)"/>
 <rect x="440.0" y="58.0" width="120.0" height="40.0" rx="6" class="shape r-proc"/>
 <text x="500" y="75" text-anchor="middle" class="b t-proc">상태 갱신 실패</text>
-<text x="500" y="89" text-anchor="middle" class="small">onFailure 진입</text>
+<text x="500" y="89" text-anchor="middle" class="small">실패 처리 진입</text>
 <line x1="560" y1="78" x2="588" y2="78" class="red" marker-end="url(#ar)"/>
 <rect x="590.0" y="52.0" width="110.0" height="52.0" rx="6" class="shape r-proc st-bad"/>
 <text x="645" y="68" text-anchor="middle" class="b t-bad">또 Redis에 쓰기</text>
@@ -63,10 +63,10 @@ text{font-family:Pretendard,"Apple SD Gothic Neo",sans-serif;font-size:11px;fill
 <text x="355" y="248" text-anchor="middle" class="small">로그 남기고 종료</text>
 <polygon points="447.2,206.0 560.0,206.0 552.8,254.0 440.0,254.0" class="shape r-queue st-new"/>
 <text x="500" y="220" text-anchor="middle" class="b t-queue">outbox 상한</text>
-<text x="500" y="234" text-anchor="middle" class="small">LTRIM으로</text>
+<text x="500" y="234" text-anchor="middle" class="small">상한 넘으면</text>
 <text x="500" y="248" text-anchor="middle" class="small">오래된 것부터 버림</text>
 <rect x="580.0" y="206.0" width="120.0" height="48.0" rx="6" class="shape r-proc st-new"/>
-<text x="640" y="220" text-anchor="middle" class="b t-proc">Reaper</text>
+<text x="640" y="220" text-anchor="middle" class="b t-proc">정리 작업</text>
 <text x="640" y="234" text-anchor="middle" class="small">ZSET 색인</text>
 <text x="640" y="248" text-anchor="middle" class="small">2시간 넘으면 ERRORED</text>
 <text x="0" y="282" class="small">부하 테스트 스크립트는 접수 응답만 재지 않고, 모든 작업을 끝까지 폴링해 끝나지 않은 작업을 셉니다</text>

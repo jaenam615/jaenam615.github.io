@@ -65,7 +65,7 @@ Airflow Gantt Chart를 보니 **환율 적용과 Transform이 대부분의 시�
 |---|---|---|---|
 | Transform 전용 ECS 클러스터 분리 후 수직 확장 | Transform 시간 절반, 네트워크 위주인 수집은 저사양 유지 | 큰 파일 하나를 워커 하나가 처리하는 구조는 그대로 | **선택** (1단계) |
 | Snowflake Warehouse 수직 확장 | 환율 적용 쿼리 가속 | 약 2%만 개선, 병목이 연산이 아니라 쿼리 패턴 | 제외 |
-| 환율 쿼리의 Self-Join을 `ROW_NUMBER()`로 | 반복 스캔 제거 | 쿼리 구조 변경이라 결과 대조 필요 | **선택** |
+| 환율 쿼리의 Self-Join을 윈도 함수로 | 반복 스캔 제거 | 쿼리 구조 변경이라 결과 대조 필요 | **선택** |
 | Raw data를 Chunk로 나눠 병렬 Transform | 큰 파일 병목 제거, 수평 확장 가능 | Chunk 사이를 다시 합치는 단계가 생김 | **선택** |
 
 - 클러스터 분리는 Transform에만 높은 사양을 주고 수집은 그대로 두는 비용 판단이었습니다. 다만 큰 파일 하나가 늦으면 전체가 늦는 구조는 남아, Chunk 분할로 이어졌습니다.
@@ -73,11 +73,11 @@ Airflow Gantt Chart를 보니 **환율 적용과 Transform이 대부분의 시�
 
 #### 환율 적용: Self-Join에서 윈도 함수로
 
-![환율 적용 Self-Join / ROW_NUMBER()](/images/portfolio/etl-mapreduce-currency.svg)
+![환율 적용 Self-Join / 윈도 함수](/images/portfolio/etl-mapreduce-currency.svg)
 
 - 비용 데이터마다 그 날짜 기준 최신 환율을 붙여야 합니다. 기존 쿼리는 환율 이력을 **두 번 조인**해, 더 최신 이력이 없는 행만 남기는 방식으로 최신 환율을 골랐습니다.
 - 환율 이력은 모든 통화를 시간 단위로 쌓는 테이블이라, 후보끼리 비교하는 쌍이 배치마다 늘었습니다. Warehouse를 키우는 것만으로는 거의 줄지 않았는데, 병목이 연산이 아니라 **I/O 패턴**에 있었기 때문입니다.
-- 환율 이력을 한 번만 조인하고, `ROW_NUMBER()`로 기준, 통화, 날짜별 최신 1건만 남기게 바꿨습니다. 환산 금액과 함께 원본 통화와 금액도 남겨 결과를 되짚을 수 있게 했습니다.
+- 환율 이력을 한 번만 조인하고, 윈도 함수로 기준, 통화, 날짜별 최신 1건만 남기게 바꿨습니다. 환산 금액과 함께 원본 통화와 금액도 남겨 결과를 되짚을 수 있게 했습니다.
 
 ![작업 전 Snowflake Query Profile](/images/portfolio/shots/queryprofile-before.webp)
 
