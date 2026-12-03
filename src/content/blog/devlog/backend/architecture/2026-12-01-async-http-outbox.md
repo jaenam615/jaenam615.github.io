@@ -74,7 +74,7 @@ Redis Stream은 ack, consumer group, pending 메시지 관리를 지원해 가�
 
 ### Spring 이벤트는 프로세스 경계를 넘지 못합니다
 
-`ApplicationEventPublisher`와 `@EventListener`는 같은 JVM 안에서만 동작합니다. parse-router에서 Templar Archives로 가는 서비스 간 통신에는 쓸 수 없습니다.
+Spring 애플리케이션 이벤트는 같은 JVM 안에서만 동작합니다. parse-router에서 Templar Archives로 가는 서비스 간 통신에는 쓸 수 없습니다.
 
 ## Async HTTP와 Outbox를 선택했습니다
 
@@ -89,7 +89,7 @@ outbox 저장
    ↓
 바로 다음 일로
 
-outbox-consumer
+소비 스레드
    ↓ HTTP
 Templar Archives
 ```
@@ -98,16 +98,16 @@ Templar Archives
 
 Redis Stream을 제외한 이유와 다르게, 여기서는 parse-router가 이미 쓰는 자기 Redis에 LIST 하나를 둡니다. 쓰는 쪽과 읽는 쪽이 모두 parse-router 안에 있으므로 소유권 문제가 생기지 않습니다.
 
-- 발행: 처리 스레드는 이벤트 JSON을 `LPUSH`하고 바로 돌아옵니다.
-- 소비: 전용 `outbox-consumer` 스레드가 `BRPOP`으로 하나씩 꺼내 HTTP로 보냅니다. `BRPOP`은 이벤트가 없으면 블로킹으로 기다리므로, 주기적으로 조회하는 polling 비용이 거의 없습니다.
+- 발행: 처리 스레드는 이벤트를 리스트에 넣고 바로 돌아옵니다.
+- 소비: 전용 소비 스레드가 블로킹 꺼내기로 하나씩 꺼내 HTTP로 보냅니다. 이벤트가 없으면 들어올 때까지 기다리므로, 주기적으로 조회하는 polling 비용이 거의 없습니다.
 - 종료: 애플리케이션이 내려갈 때 소비 스레드에 인터럽트를 걸고, 진행 중인 전송이 끝나기를 잠시 기다립니다.
 
 ### 전달 보장은 at-most-once로 두었습니다
 
 이름은 outbox지만, DB 트랜잭션과 이벤트 저장을 원자적으로 묶는 transactional outbox는 아닙니다. 이벤트를 꺼낸 뒤 전송 전에 Pod가 죽으면 그 이벤트는 사라집니다.
 
-- outbox에 넣는 것 자체가 실패하면 예외를 처리 스레드로 올리지 않고, 로그와 `outbox.published.failed` 카운터만 남깁니다. 이벤트 하나 때문에 파싱 결과를 실패로 돌리지 않습니다.
-- 전송은 지수 백오프로 재시도하고, 끝내 실패하면 `outbox.delivery.failed` 카운터와 로그를 남깁니다. DLQ는 두지 않았습니다.
+- outbox에 넣는 것 자체가 실패하면 예외를 처리 스레드로 올리지 않고, 로그와 발행 실패 카운터만 남깁니다. 이벤트 하나 때문에 파싱 결과를 실패로 돌리지 않습니다.
+- 전송은 지수 백오프로 재시도하고, 끝내 실패하면 전달 실패 카운터와 로그를 남깁니다. DLQ는 두지 않았습니다.
 
 여기서 다루는 이벤트는 사용량 조회와 운영 지표의 원천입니다. 과금 정산은 이 경로가 아니라 계정 서버와 직접 주고받는 Credit 예약과 확정 흐름이 맡습니다. 그래서 드물게 이벤트가 빠지는 것보다, 이벤트 때문에 파싱이 늦어지거나 실패하는 쪽이 더 큰 문제라고 판단했습니다.
 
@@ -115,7 +115,7 @@ Redis Stream을 제외한 이유와 다르게, 여기서는 parse-router가 이�
 
 수집 서버가 오래 죽어 있으면 outbox가 계속 쌓입니다. parse-router의 Redis는 작업 상태도 함께 들고 있어서, outbox가 Redis를 채우면 파싱 작업이 영향을 받습니다.
 
-그래서 outbox에 상한을 두고, 넘으면 `LTRIM`으로 가장 오래된 이벤트부터 버립니다. TTL은 키 단위라 리스트 전체가 한 번에 사라지므로 쓰지 않았습니다. 실제로 부하 테스트에서 Redis가 가득 차 작업이 멈춘 적이 있어, 이 상한은 그때 함께 넣었습니다. 자세한 내용은 [부하 테스트로 찾은 Redis 포화와 작업 유실](/portfolio/loadtest-redis/)에 정리했습니다.
+그래서 outbox에 상한을 두고, 넘으면 가장 오래된 이벤트부터 잘라 냅니다. TTL은 키 단위라 리스트 전체가 한 번에 사라지므로 쓰지 않았습니다. 실제로 부하 테스트에서 Redis가 가득 차 작업이 멈춘 적이 있어, 이 상한은 그때 함께 넣었습니다. 자세한 내용은 [부하 테스트로 찾은 Redis 포화와 작업 유실](/portfolio/loadtest-redis/)에 정리했습니다.
 
 ## 다음 단계는 Message Broker입니다
 
@@ -125,11 +125,11 @@ Redis Stream을 제외한 이유와 다르게, 여기서는 parse-router가 이�
 - 같은 이벤트를 여러 곳에 보내는 fanout이 필요한 경우
 - replay, DLQ, 이벤트 영속성이 필요한 경우
 
-발행하는 쪽은 `OutboxEventPublisher` 인터페이스 뒤에 있으므로, 그때는 구현만 Broker producer로 바꾸면 됩니다.
+발행하는 쪽은 발행 인터페이스 뒤에 있으므로, 그때는 구현만 Broker producer로 바꾸면 됩니다.
 
 ## 참고
 
 - [Pattern: Transactional outbox](https://microservices.io/patterns/data/transactional-outbox.html): 이 글의 outbox와 무엇이 다른지 비교할 기준.
-- [Redis BRPOP](https://redis.io/docs/latest/commands/brpop/): 블로킹 소비의 동작.
+- [Redis 블로킹 꺼내기](https://redis.io/docs/latest/commands/brpop/): 블로킹 소비의 동작.
 - [Redis Streams](https://redis.io/docs/latest/develop/data-types/streams/): consumer group과 pending 메시지 관리.
-- [Spring Retry](https://github.com/spring-projects/spring-retry): `@Retryable`과 `@Recover`.
+- [Spring Retry](https://github.com/spring-projects/spring-retry): 재시도와 최종 실패 처리.

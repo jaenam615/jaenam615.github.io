@@ -118,7 +118,7 @@ Cost Integration은 Google Ads, Meta, TikTok, Apple Search Ads, Naver, Kakao 같
 
 ### 환율 적용 쿼리 최적화
 
-- 최신 환율을 고르던 Self-Join을 `ROW_NUMBER()`로 바꿔, 계속 커지는 환율 테이블을 반복 스캔하지 않게 했습니다. 환율 적용이 87분에서 12분으로 줄었습니다.
+- 최신 환율을 고르던 Self-Join을 윈도 함수로 바꿔, 계속 커지는 환율 테이블을 반복 스캔하지 않게 했습니다. 환율 적용이 87분에서 12분으로 줄었습니다.
 - 자세한 분석과 측정은 [광고 비용 ETL 파이프라인 병목 해소](/portfolio/etl-mapreduce/)에 정리했습니다.
 
 ## 운영

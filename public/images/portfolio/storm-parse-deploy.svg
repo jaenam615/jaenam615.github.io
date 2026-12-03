@@ -31,7 +31,7 @@ text{font-family:Pretendard,"Apple SD Gothic Neo",sans-serif;font-size:11px;fill
 <line x1="200" y1="32" x2="238" y2="32" class="dark" marker-end="url(#ad)"/>
 <rect x="240.0" y="0.0" width="620.0" height="64.0" rx="6" class="shape r-api"/>
 <text x="550" y="22" text-anchor="middle" class="b t-api">공통 코드</text>
-<text x="550" y="36" text-anchor="middle" class="small">API spec, Facade, 파싱 파이프라인, 포맷별 처리를 한 코드베이스로 유지</text>
+<text x="550" y="36" text-anchor="middle" class="small">API spec, 진입점, 파싱 파이프라인, 포맷별 처리를 한 코드베이스로 유지</text>
 <text x="550" y="50" text-anchor="middle" class="small">profile과 site 값으로 인증, 모델, 저장소, 프롬프트를 조립</text>
 <line x1="400" y1="64" x2="400" y2="96" class="dark" marker-end="url(#ad)"/>
 <line x1="700" y1="64" x2="700" y2="96" class="dark" marker-end="url(#ad)"/>
@@ -71,9 +71,9 @@ text{font-family:Pretendard,"Apple SD Gothic Neo",sans-serif;font-size:11px;fill
 <rect x="655.0" y="187.0" width="190.0" height="52.0" rx="6" class="shape r-proc"/>
 <text x="750" y="203" text-anchor="middle" class="b t-proc">Prompt</text>
 <text x="750" y="217" text-anchor="middle" class="small">사이트별 prompt</text>
-<text x="750" y="231" text-anchor="middle" class="small">OnpremPromptResolver</text>
+<text x="750" y="231" text-anchor="middle" class="small">site 값으로 선택</text>
 <rect x="455.0" y="255.0" width="390.0" height="52.0" rx="6" class="shape r-proc st-new"/>
-<text x="650" y="278" text-anchor="middle" class="b t-proc">OnpremSite enum, requireComplete()</text>
+<text x="650" y="278" text-anchor="middle" class="b t-proc">사이트 목록, 부팅 시 설정 검증</text>
 <text x="650" y="292" text-anchor="middle" class="small">잘못된 site 값이나 빠진 설정은 설치 현장에서 부팅 실패</text>
 <rect x="455.0" y="320.0" width="390.0" height="52.0" rx="6" class="shape r-proc st-new"/>
 <text x="650" y="336" text-anchor="middle" class="b t-proc">반입</text>

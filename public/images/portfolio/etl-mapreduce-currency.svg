@@ -39,7 +39,7 @@ text{font-family:Pretendard,"Apple SD Gothic Neo",sans-serif;font-size:11px;fill
 <text x="0" y="205" text-anchor="start" class="small">이력이 쌓일수록 비교할 쌍이 빠르게 늘어납니다</text>
 <text x="0" y="220" text-anchor="start" class="small">웨어하우스를 키워도 거의 줄지 않았습니다 (병목이 I/O)</text>
 <line x1="365" y1="0" x2="365" y2="230" class="divider"/>
-<text x="380" y="12" text-anchor="start" class="tag">TO-BE · ROW_NUMBER()</text>
+<text x="380" y="12" text-anchor="start" class="tag">TO-BE · 윈도 함수</text>
 <path d="M380,28.16 L380,71.84 A50.0,4.16 0 0 0 480,71.84 L480,28.16 A50.0,4.16 0 0 0 380,28.16 A50.0,4.16 0 0 0 480,28.16" class="shape r-store"/>
 <text x="430" y="46" text-anchor="middle" class="b t-store">비용 데이터</text>
 <text x="430" y="60" text-anchor="middle" class="small">행마다 날짜, 통화</text>
@@ -47,7 +47,7 @@ text{font-family:Pretendard,"Apple SD Gothic Neo",sans-serif;font-size:11px;fill
 <text x="430" y="126" text-anchor="middle" class="b t-store">환율 이력</text>
 <text x="430" y="140" text-anchor="middle" class="small">한 번만 조인</text>
 <rect x="510" y="48" width="120" height="80" rx="6" class="shape r-proc"/>
-<text x="570" y="68" text-anchor="middle" class="b t-proc">ROW_NUMBER()</text>
+<text x="570" y="68" text-anchor="middle" class="b t-proc">윈도 함수</text>
 <text x="570" y="83" text-anchor="middle" class="small">기준, 통화, 날짜별로</text>
 <text x="570" y="97" text-anchor="middle" class="small">수집 시각 최신순 정렬</text>
 <text x="570" y="111" text-anchor="middle" class="small">동률은 이력 순서로</text>

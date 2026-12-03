@@ -102,7 +102,7 @@ text{font-family:Pretendard,"Apple SD Gothic Neo",sans-serif;font-size:11px;fill
 <text x="240" y="426" text-anchor="middle" class="small">플랫폼 컬럼 추가</text>
 <rect x="330" y="366" width="150" height="66" rx="6" class="shape r-proc"/>
 <text x="405" y="384" text-anchor="middle" class="b t-proc">환율 적용</text>
-<text x="405" y="398" text-anchor="middle" class="small">ROW_NUMBER()로</text>
+<text x="405" y="398" text-anchor="middle" class="small">윈도 함수로</text>
 <text x="405" y="412" text-anchor="middle" class="small">날짜별 최신 환율 선택</text>
 <text x="405" y="426" text-anchor="middle" class="small">원본 통화도 함께 보관</text>
 <rect x="495" y="366" width="160" height="66" rx="6" class="shape r-proc"/>
