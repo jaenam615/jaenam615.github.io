@@ -26,7 +26,7 @@ Storm Parse는 PDF, HWP, Office, Excel 문서를 검색과 추론에 쓸 수 있
 
 ![Storm Parse 전체 구조](/images/portfolio/storm-parse-arch.svg)
 
-- 접수는 바로 응답하고, prepare, preHandler, infer, afterInfer 단계를 Virtual Thread 실행기에서 이어 갑니다. Credit은 preHandler에서 예약하고, 결과에 따라 afterInfer에서 확정하거나 취소합니다.
+- 접수는 바로 응답하고, 준비, 추론 전 처리, 추론, 추론 후 처리 단계를 Virtual Thread 실행기에서 이어 갑니다. Credit은 추론 전에 예약하고, 결과에 따라 추론 후에 확정하거나 취소합니다.
 - 추론은 페이지 단위로 하고, 실패한 페이지만 다른 모델로 다시 보냅니다. 문서 하나가 한 페이지 때문에 통째로 실패하지 않습니다.
 - Redis에는 작업 상태와 결과 위치만 두고, 결과 본문은 Object Storage에 둡니다. 문서 크기와 상관없이 작업당 Redis 사용량이 일정합니다.
 - 별도 Python 서비스였던 레이아웃 처리를 같은 프로세스로 옮겨, 배포 단위와 서비스 간 통신을 줄였습니다.

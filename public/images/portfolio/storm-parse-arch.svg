@@ -33,25 +33,25 @@ text{font-family:Pretendard,"Apple SD Gothic Neo",sans-serif;font-size:11px;fill
 <text x="160" y="15" class="b">parse-router</text>
 <text x="250" y="15" class="small">접수는 바로 응답하고, 처리는 Virtual Thread 실행기에서 이어집니다</text>
 <rect x="165.0" y="30.0" width="130.0" height="72.0" rx="6" class="shape r-proc"/>
-<text x="230" y="49" text-anchor="middle" class="b t-proc">prepare</text>
+<text x="230" y="49" text-anchor="middle" class="b t-proc">준비</text>
 <text x="230" y="63" text-anchor="middle" class="small">업로드 검증, 암호화 거부</text>
 <text x="230" y="77" text-anchor="middle" class="small">LibreOffice 변환</text>
 <text x="230" y="91" text-anchor="middle" class="small">페이지 렌더링</text>
 <line x1="295" y1="66" x2="318" y2="66" class="orange" marker-end="url(#ao)"/>
 <rect x="320.0" y="30.0" width="120.0" height="72.0" rx="6" class="shape r-proc"/>
-<text x="380" y="49" text-anchor="middle" class="b t-proc">preHandler</text>
+<text x="380" y="49" text-anchor="middle" class="b t-proc">추론 전 처리</text>
 <text x="380" y="63" text-anchor="middle" class="small">예상 페이지 산출</text>
 <text x="380" y="77" text-anchor="middle" class="small">Credit reserve</text>
 <text x="380" y="91" text-anchor="middle" class="small">잔액 부족 시 거부</text>
 <line x1="440" y1="66" x2="463" y2="66" class="orange" marker-end="url(#ao)"/>
 <rect x="465.0" y="30.0" width="190.0" height="72.0" rx="6" class="shape r-proc st-new"/>
-<text x="560" y="49" text-anchor="middle" class="b t-proc">infer</text>
+<text x="560" y="49" text-anchor="middle" class="b t-proc">추론</text>
 <text x="560" y="63" text-anchor="middle" class="small">페이지 단위 LLM 추론</text>
 <text x="560" y="77" text-anchor="middle" class="small">실패한 페이지만 다른 모델로</text>
 <text x="560" y="91" text-anchor="middle" class="small">반복 출력 감지</text>
 <line x1="655" y1="66" x2="678" y2="66" class="orange" marker-end="url(#ao)"/>
 <rect x="680.0" y="30.0" width="165.0" height="72.0" rx="6" class="shape r-proc"/>
-<text x="762.5" y="49" text-anchor="middle" class="b t-proc">afterInfer</text>
+<text x="762.5" y="49" text-anchor="middle" class="b t-proc">추론 후 처리</text>
 <text x="762.5" y="63" text-anchor="middle" class="small">레이아웃 병합</text>
 <text x="762.5" y="77" text-anchor="middle" class="small">결과 저장, 상태 갱신</text>
 <text x="762.5" y="91" text-anchor="middle" class="small">Credit confirm / cancel</text>
@@ -66,12 +66,12 @@ text{font-family:Pretendard,"Apple SD Gothic Neo",sans-serif;font-size:11px;fill
 <text x="762.5" y="171" text-anchor="middle" class="small">Python 서비스 제거</text>
 <line x1="762" y1="102" x2="762" y2="126" class="orange" marker-end="url(#ao)"/>
 <rect x="165.0" y="128.0" width="275.0" height="50.0" rx="6" class="shape r-proc st-new"/>
-<text x="302.5" y="143" text-anchor="middle" class="b t-proc">StaleParseJobReaper</text>
+<text x="302.5" y="143" text-anchor="middle" class="b t-proc">멈춘 작업 정리</text>
 <text x="302.5" y="157" text-anchor="middle" class="small">멈춘 작업을 ZSET으로 찾아 실패 처리</text>
 <text x="302.5" y="171" text-anchor="middle" class="small">여러 Pod 중 한 곳만 처리</text>
 <rect x="165.0" y="192.0" width="680.0" height="44.0" rx="6" class="shape r-api"/>
-<text x="505" y="211" text-anchor="middle" class="b t-api">FacadeResolver</text>
-<text x="505" y="225" text-anchor="middle" class="small">같은 API spec에서 profile에 따라 SaaS Facade와 Onprem Facade를 고릅니다</text>
+<text x="505" y="211" text-anchor="middle" class="b t-api">진입점 선택</text>
+<text x="505" y="225" text-anchor="middle" class="small">같은 API spec에서 배포 형태에 따라 SaaS 처리와 Onprem 처리를 고릅니다</text>
 <text x="160" y="285" class="b">연동</text>
 <rect x="165.0" y="300.0" width="160.0" height="60.0" rx="6" class="shape r-ext"/>
 <text x="245" y="320" text-anchor="middle" class="b t-ext">Model Provider</text>

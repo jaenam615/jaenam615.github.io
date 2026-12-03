@@ -29,7 +29,7 @@ text{font-family:Pretendard,"Apple SD Gothic Neo",sans-serif;font-size:11px;fill
 <line x1="150" y1="47" x2="188" y2="47" class="orange" marker-end="url(#ao)"/>
 <text x="169" y="42" text-anchor="middle" class="small">청킹</text>
 <path d="M190.0,27.68 L190.0,66.32 A85.0,3.68 0 0 0 360.0,66.32 L360.0,27.68 A85.0,3.68 0 0 0 190.0,27.68 A85.0,3.68 0 0 0 360.0,27.68" class="shape r-store st-bad"/>
-<text x="275" y="46.2" text-anchor="middle" class="b t-bad">PostgreSQL chunks.text</text>
+<text x="275" y="46.2" text-anchor="middle" class="b t-bad">PostgreSQL 청크 본문</text>
 <text x="275" y="60.2" text-anchor="middle" class="small">같은 본문을 한 번 더</text>
 <line x1="360" y1="47" x2="398" y2="47" class="orange" marker-end="url(#ao)"/>
 <text x="379" y="42" text-anchor="middle" class="small">임베딩</text>
@@ -47,7 +47,7 @@ text{font-family:Pretendard,"Apple SD Gothic Neo",sans-serif;font-size:11px;fill
 <line x1="270" y1="152" x2="293" y2="152" class="dark" marker-end="url(#ad)"/>
 <rect x="295.0" y="120.0" width="270.0" height="64.0" rx="6" class="shape r-proc st-new"/>
 <text x="430" y="142" text-anchor="middle" class="b t-proc">release B</text>
-<text x="430" y="156" text-anchor="middle" class="small">chunks.text 저장 중단</text>
+<text x="430" y="156" text-anchor="middle" class="small">청크 본문 저장 중단</text>
 <text x="430" y="170" text-anchor="middle" class="small">실데이터로 재구성 결과 일치 확인 후</text>
 <line x1="565" y1="152" x2="588" y2="152" class="dark" marker-end="url(#ad)"/>
 <rect x="590.0" y="120.0" width="270.0" height="64.0" rx="6" class="shape r-proc"/>
