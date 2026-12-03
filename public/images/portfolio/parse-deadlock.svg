@@ -27,7 +27,7 @@ text{font-family:Pretendard,"Apple SD Gothic Neo",sans-serif;font-size:11px;fill
       <rect x="0.0" y="30.0" width="70.0" height="40.0" rx="6" class="shape r-client"/>
       <text x="35" y="54" text-anchor="middle" class="b t-client">클라이언트</text>
       <line x1="70" y1="50" x2="158" y2="50" class="blue" marker-end="url(#ab)"/>
-      <text x="114" y="44" text-anchor="middle" class="small">요청 → 200 + jobId</text>
+      <text x="114" y="44" text-anchor="middle" class="small">요청 → 200 + 작업 ID</text>
       <rect x="160.0" y="30.0" width="120.0" height="40.0" rx="6" class="shape r-api"/>
       <text x="220" y="48" text-anchor="middle" class="b t-api">parse-router API</text>
       <text x="220" y="62" text-anchor="middle" class="small">접수 후 바로 응답</text>
@@ -38,15 +38,15 @@ text{font-family:Pretendard,"Apple SD Gothic Neo",sans-serif;font-size:11px;fill
 
       <line x1="280" y1="50" x2="328" y2="50" class="orange" marker-end="url(#ao)"/>
       <text x="304" y="44" text-anchor="middle" class="small">launch</text>
-      <text x="342" y="38" class="b">Dispatchers.IO 스레드 풀 (최대 64)</text>
+      <text x="342" y="38" class="b">IO 스레드 풀 (최대 64)</text>
       <rect x="342.0" y="48.0" width="165.0" height="34.0" rx="6" class="shape r-proc st-bad"/>
-      <text x="424" y="62" text-anchor="middle" class="b t-bad">Excel 작업 / runBlocking</text>
+      <text x="424" y="62" text-anchor="middle" class="b t-bad">Excel 작업 / 블로킹 대기</text>
       <text x="424" y="75" text-anchor="middle" class="small">스레드를 잡은 채 대기</text>
       <rect x="342.0" y="90.0" width="165.0" height="34.0" rx="6" class="shape r-proc st-bad"/>
-      <text x="424" y="104" text-anchor="middle" class="b t-bad">Excel 작업 / runBlocking</text>
+      <text x="424" y="104" text-anchor="middle" class="b t-bad">Excel 작업 / 블로킹 대기</text>
       <text x="424" y="117" text-anchor="middle" class="small">… 64개 전부</text>
       <rect x="535.0" y="62.0" width="155.0" height="40.0" rx="6" class="shape r-proc"/>
-      <text x="612" y="79" text-anchor="middle" class="b t-proc">안쪽 withContext(IO)</text>
+      <text x="612" y="79" text-anchor="middle" class="b t-proc">안쪽 IO 작업</text>
       <text x="612" y="93" text-anchor="middle" class="small">같은 풀의 빈 스레드를 대기</text>
       <line x1="507" y1="65" x2="533" y2="76" class="red" marker-end="url(#ar)"/>
       <line x1="507" y1="107" x2="533" y2="90" class="red" marker-end="url(#ar)"/>
@@ -59,7 +59,7 @@ text{font-family:Pretendard,"Apple SD Gothic Neo",sans-serif;font-size:11px;fill
       <rect x="0.0" y="196.0" width="70.0" height="40.0" rx="6" class="shape r-client"/>
       <text x="35" y="220" text-anchor="middle" class="b t-client">클라이언트</text>
       <line x1="70" y1="216" x2="158" y2="216" class="blue" marker-end="url(#ab)"/>
-      <text x="114" y="210" text-anchor="middle" class="small">요청 → 200 + jobId</text>
+      <text x="114" y="210" text-anchor="middle" class="small">요청 → 200 + 작업 ID</text>
       <rect x="160.0" y="196.0" width="120.0" height="40.0" rx="6" class="shape r-api"/>
       <text x="220" y="214" text-anchor="middle" class="b t-api">parse-router API</text>
       <text x="220" y="228" text-anchor="middle" class="small">접수 후 바로 응답</text>
@@ -74,7 +74,7 @@ text{font-family:Pretendard,"Apple SD Gothic Neo",sans-serif;font-size:11px;fill
       <text x="422" y="210" text-anchor="middle" class="b t-proc">Virtual Thread 실행기</text>
       <text x="422" y="226" text-anchor="middle" class="small">PDF, Excel 동일 실행 모델</text>
       <rect x="330.0" y="256.0" width="185.0" height="40.0" rx="6" class="shape r-proc st-new"/>
-      <text x="422" y="273" text-anchor="middle" class="b t-proc">Reaper / 미완료 작업 감시</text>
+      <text x="422" y="273" text-anchor="middle" class="b t-proc">미완료 작업 감시</text>
       <text x="422" y="287" text-anchor="middle" class="small">5분마다, 120분 넘으면 ERRORED</text>
       <line x1="330" y1="276" x2="282" y2="276" class="orange" marker-end="url(#ao)"/>
 
