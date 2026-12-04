@@ -1,112 +1,58 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -8 894 508" width="1341">
-<style>
-text{font-family:Pretendard,"Apple SD Gothic Neo",sans-serif;font-size:11px;fill:#1f2328}
-.small{font-size:9.5px;fill:#59616c}.tag{font-size:10px;font-weight:700;fill:#8a919c;letter-spacing:.6px}.b{font-weight:700}
-.r-client{fill:#eaf1fd;stroke:#6b8ed8}.r-api{fill:#f3edfd;stroke:#9373d6}.r-proc{fill:#e7f5f5;stroke:#44a0a5}
-.r-queue{fill:#fdf5d9;stroke:#c9a233}.r-store{fill:#e8f5ea;stroke:#55a165}.r-ext{fill:#f2f4f7;stroke:#8a94a3}
-.shape{stroke-width:1.2}
-.shape.st-new{stroke-width:2.4}
-.shape.st-bad{fill:#fdeceb;stroke:#d64545;stroke-width:1.4;stroke-dasharray:4 3}
-.t-client{fill:#2d4f9e}.t-api{fill:#5a3aa3}.t-proc{fill:#1d6c71}.t-queue{fill:#856512}.t-store{fill:#2c6b39}.t-ext{fill:#4a5462}.t-bad{fill:#a52a2a}
-.zone{fill:#f7f8fa;stroke:#d3d8df;stroke-width:1}
-.zone-new{fill:#f3f7ff;stroke:#a9c1ef;stroke-width:1}
-.zone-bad{fill:#fff6f5;stroke:#eaa9a3;stroke-width:1;stroke-dasharray:4 3}
-.badge-new{fill:#2f63d6}.badge-bad{fill:#d64545}.badge-t{font-size:7.5px;font-weight:700;fill:#fff;letter-spacing:.4px}
-.blue{stroke:#2f63d6;stroke-width:1.6;fill:none}.orange{stroke:#e07b00;stroke-width:1.6;fill:none}
-.red{stroke:#d64545;stroke-width:1.4;fill:none;stroke-dasharray:4 3}.dark{stroke:#6b7380;stroke-width:1.4;fill:none}.divider{stroke:#e3e6ea;stroke-width:1}
-</style>
-<defs>
-<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f63d6"/></marker>
-<marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e07b00"/></marker>
-<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
-<marker id="ad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7380"/></marker>
-</defs>
-<rect x="-12" y="-8" width="894" height="508" fill="#fff"/>
-<rect x="150" y="0" width="710" height="250" rx="10" class="zone"/>
-<rect x="150" y="270" width="710" height="200" rx="10" class="zone"/>
-<rect x="0.0" y="40.0" width="110.0" height="52.0" rx="6" class="shape r-client"/>
-<text x="55" y="56" text-anchor="middle" class="b t-client">Client</text>
-<text x="55" y="70" text-anchor="middle" class="small">파일 또는 URL</text>
-<text x="55" y="84" text-anchor="middle" class="small">API Key, HMAC</text>
-<line x1="110" y1="66" x2="148" y2="66" class="blue" marker-end="url(#ab)"/>
-<text x="129" y="61" text-anchor="middle" class="small">접수</text>
-<text x="160" y="15" class="b">parse-router</text>
-<text x="250" y="15" class="small">접수는 바로 응답하고, 처리는 Virtual Thread 실행기에서 이어집니다</text>
-<rect x="165.0" y="30.0" width="130.0" height="72.0" rx="6" class="shape r-proc"/>
-<text x="230" y="49" text-anchor="middle" class="b t-proc">준비</text>
-<text x="230" y="63" text-anchor="middle" class="small">업로드 검증, 암호화 거부</text>
-<text x="230" y="77" text-anchor="middle" class="small">LibreOffice 변환</text>
-<text x="230" y="91" text-anchor="middle" class="small">페이지 렌더링</text>
-<line x1="295" y1="66" x2="318" y2="66" class="orange" marker-end="url(#ao)"/>
-<rect x="320.0" y="30.0" width="120.0" height="72.0" rx="6" class="shape r-proc"/>
-<text x="380" y="49" text-anchor="middle" class="b t-proc">추론 전 처리</text>
-<text x="380" y="63" text-anchor="middle" class="small">예상 페이지 산출</text>
-<text x="380" y="77" text-anchor="middle" class="small">Credit reserve</text>
-<text x="380" y="91" text-anchor="middle" class="small">잔액 부족 시 거부</text>
-<line x1="440" y1="66" x2="463" y2="66" class="orange" marker-end="url(#ao)"/>
-<rect x="465.0" y="30.0" width="190.0" height="72.0" rx="6" class="shape r-proc st-new"/>
-<text x="560" y="49" text-anchor="middle" class="b t-proc">추론</text>
-<text x="560" y="63" text-anchor="middle" class="small">페이지 단위 LLM 추론</text>
-<text x="560" y="77" text-anchor="middle" class="small">실패한 페이지만 다른 모델로</text>
-<text x="560" y="91" text-anchor="middle" class="small">반복 출력 감지</text>
-<line x1="655" y1="66" x2="678" y2="66" class="orange" marker-end="url(#ao)"/>
-<rect x="680.0" y="30.0" width="165.0" height="72.0" rx="6" class="shape r-proc"/>
-<text x="762.5" y="49" text-anchor="middle" class="b t-proc">추론 후 처리</text>
-<text x="762.5" y="63" text-anchor="middle" class="small">레이아웃 병합</text>
-<text x="762.5" y="77" text-anchor="middle" class="small">결과 저장, 상태 갱신</text>
-<text x="762.5" y="91" text-anchor="middle" class="small">Credit confirm / cancel</text>
-<rect x="465.0" y="128.0" width="190.0" height="50.0" rx="6" class="shape r-proc st-new"/>
-<text x="560" y="143" text-anchor="middle" class="b t-proc">Excel 라우터</text>
-<text x="560" y="157" text-anchor="middle" class="small">DB형 시트는 결정론 변환</text>
-<text x="560" y="171" text-anchor="middle" class="small">나머지는 LLM</text>
-<line x1="560" y1="102" x2="560" y2="126" class="orange" marker-end="url(#ao)"/>
-<rect x="680.0" y="128.0" width="165.0" height="50.0" rx="6" class="shape r-proc st-new"/>
-<text x="762.5" y="143" text-anchor="middle" class="b t-proc">레이아웃 처리</text>
-<text x="762.5" y="157" text-anchor="middle" class="small">같은 프로세스 함수 호출</text>
-<text x="762.5" y="171" text-anchor="middle" class="small">Python 서비스 제거</text>
-<line x1="762" y1="102" x2="762" y2="126" class="orange" marker-end="url(#ao)"/>
-<rect x="165.0" y="128.0" width="275.0" height="50.0" rx="6" class="shape r-proc st-new"/>
-<text x="302.5" y="143" text-anchor="middle" class="b t-proc">멈춘 작업 정리</text>
-<text x="302.5" y="157" text-anchor="middle" class="small">멈춘 작업을 ZSET으로 찾아 실패 처리</text>
-<text x="302.5" y="171" text-anchor="middle" class="small">여러 Pod 중 한 곳만 처리</text>
-<rect x="165.0" y="192.0" width="680.0" height="44.0" rx="6" class="shape r-api"/>
-<text x="505" y="211" text-anchor="middle" class="b t-api">진입점 선택</text>
-<text x="505" y="225" text-anchor="middle" class="small">같은 API spec에서 배포 형태에 따라 SaaS 처리와 Onprem 처리를 고릅니다</text>
-<text x="160" y="285" class="b">연동</text>
-<rect x="165.0" y="300.0" width="160.0" height="60.0" rx="6" class="shape r-ext"/>
-<text x="245" y="320" text-anchor="middle" class="b t-ext">Model Provider</text>
-<text x="245" y="334" text-anchor="middle" class="small">SaaS: OpenGateway, Gemini</text>
-<text x="245" y="348" text-anchor="middle" class="small">Onprem: 사이트 vLLM</text>
-<path d="M500,102 L500,260 L245,260 L245,298" class="blue" marker-end="url(#ab)"/>
-<path d="M345.0,304.8 L345.0,355.2 A75.0,4.8 0 0 0 495.0,355.2 L495.0,304.8 A75.0,4.8 0 0 0 345.0,304.8 A75.0,4.8 0 0 0 495.0,304.8" class="shape r-store st-new"/>
-<text x="420" y="322.9" text-anchor="middle" class="b t-store">Redis</text>
-<text x="420" y="336.9" text-anchor="middle" class="small">작업 상태와 결과 위치만</text>
-<text x="420" y="350.9" text-anchor="middle" class="small">작업당 크기 일정</text>
-<path d="M515.0,304.8 L515.0,355.2 A75.0,4.8 0 0 0 665.0,355.2 L665.0,304.8 A75.0,4.8 0 0 0 515.0,304.8 A75.0,4.8 0 0 0 665.0,304.8" class="shape r-store"/>
-<text x="590" y="322.9" text-anchor="middle" class="b t-store">Object Storage</text>
-<text x="590" y="336.9" text-anchor="middle" class="small">원본, 결과 본문</text>
-<text x="590" y="350.9" text-anchor="middle" class="small">Excel parquet</text>
-<line x1="762" y1="178" x2="762" y2="286" class="orange" marker-end="url(#ao)"/>
-<path d="M762,286 L590,286 L590,298" class="orange" marker-end="url(#ao)"/>
-<path d="M762,286 L420,286 L420,298" class="orange" marker-end="url(#ao)"/>
-<rect x="685.0" y="300.0" width="160.0" height="60.0" rx="6" class="shape r-api"/>
-<text x="765" y="320" text-anchor="middle" class="b t-api">manager</text>
-<text x="765" y="334" text-anchor="middle" class="small">Account, API Key</text>
-<text x="765" y="348" text-anchor="middle" class="small">Credit reserve / confirm</text>
-<line x1="380" y1="102" x2="380" y2="118" class="dark" marker-end="url(#ad)"/>
-<path d="M380,118 L380,122 L870,122 L870,330 L847,330" class="dark" marker-end="url(#ad)"/>
-<polygon points="173.0,390.0 495.0,390.0 487.0,450.0 165.0,450.0" class="shape r-queue"/>
-<text x="330" y="410" text-anchor="middle" class="b t-queue">Outbox → Templar Archives</text>
-<text x="330" y="424" text-anchor="middle" class="small">파싱, 토큰 사용량, 메트릭 이벤트</text>
-<text x="330" y="438" text-anchor="middle" class="small">Usage 조회와 운영 지표의 원천</text>
-<rect x="515.0" y="390.0" width="330.0" height="60.0" rx="6" class="shape r-proc"/>
-<text x="680" y="410" text-anchor="middle" class="b t-proc">Callback, 관측</text>
-<text x="680" y="424" text-anchor="middle" class="small">완료 시 고객 URL로 callback</text>
-<text x="680" y="438" text-anchor="middle" class="small">진행 중 작업 수, 단계별 소요 시간 지표</text>
-<text x="0" y="490" class="small">파란 선은 요청 경로, 주황 선은 백그라운드 처리입니다. NEW 표시는 입사 후 추가하거나 바꾼 부분입니다.</text>
-<rect x="625" y="24" width="26" height="12" rx="6" class="badge-new"/><text x="638" y="33" text-anchor="middle" class="badge-t">NEW</text>
-<rect x="625" y="122" width="26" height="12" rx="6" class="badge-new"/><text x="638" y="131" text-anchor="middle" class="badge-t">NEW</text>
-<rect x="815" y="122" width="26" height="12" rx="6" class="badge-new"/><text x="828" y="131" text-anchor="middle" class="badge-t">NEW</text>
-<rect x="410" y="122" width="26" height="12" rx="6" class="badge-new"/><text x="423" y="131" text-anchor="middle" class="badge-t">NEW</text>
-<rect x="465" y="294" width="26" height="12" rx="6" class="badge-new"/><text x="478" y="303" text-anchor="middle" class="badge-t">NEW</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 900 450" width="900"><style>text{font-family:Pretendard,"Apple SD Gothic Neo",sans-serif;fill:#1f2328}.t{font-size:14px;font-weight:700}.s{font-size:12.5px;fill:#59616c}.l{font-size:12px;font-weight:600}.tag{font-size:12px;font-weight:700;fill:#8a919c;letter-spacing:.3px}</style><defs><marker id="m-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f63d6"/></marker><marker id="m-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e07b00"/></marker><marker id="m-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7380"/></marker></defs><rect x="-10" y="-10" width="900" height="450" fill="#fff"/><rect x="0" y="82" width="110" height="56" rx="8" fill="#eaf1fd" stroke="#6b8ed8" stroke-width="1.4"/>
+<text x="55.0" y="107.0" text-anchor="middle" class="t" fill="#2d4f9e">클라이언트</text>
+<text x="55.0" y="125.0" text-anchor="middle" class="s">파일 · URL</text>
+<rect x="140" y="40" width="540" height="280" rx="12" fill="#f7f8fa" stroke="#d3d8df"/>
+<text x="154" y="62" class="tag">parse-router</text>
+<rect x="160" y="80" width="110" height="60" rx="8" fill="#e7f5f5" stroke="#44a0a5" stroke-width="1.4"/>
+<text x="215.0" y="107.0" text-anchor="middle" class="t" fill="#1d6c71">접수</text>
+<text x="215.0" y="125.0" text-anchor="middle" class="s">바로 jobId 응답</text>
+<rect x="290" y="80" width="110" height="60" rx="8" fill="#e7f5f5" stroke="#44a0a5" stroke-width="1.4"/>
+<text x="345.0" y="107.0" text-anchor="middle" class="t" fill="#1d6c71">준비</text>
+<text x="345.0" y="125.0" text-anchor="middle" class="s">검증 · 렌더링</text>
+<rect x="420" y="80" width="110" height="60" rx="8" fill="#e7f5f5" stroke="#44a0a5" stroke-width="1.4"/>
+<text x="475.0" y="107.0" text-anchor="middle" class="t" fill="#1d6c71">추론</text>
+<text x="475.0" y="125.0" text-anchor="middle" class="s">페이지 단위</text>
+<rect x="550" y="80" width="110" height="60" rx="8" fill="#e7f5f5" stroke="#44a0a5" stroke-width="1.4"/>
+<text x="605.0" y="107.0" text-anchor="middle" class="t" fill="#1d6c71">후처리</text>
+<text x="605.0" y="125.0" text-anchor="middle" class="s">결과 저장</text>
+<path d="M110,110 L158,110" fill="none" stroke="#2f63d6" stroke-width="1.8" marker-end="url(#m-blue)"/>
+<path d="M270,110 L288,110" fill="none" stroke="#e07b00" stroke-width="1.8" marker-end="url(#m-orange)"/>
+<path d="M400,110 L418,110" fill="none" stroke="#e07b00" stroke-width="1.8" marker-end="url(#m-orange)"/>
+<path d="M530,110 L548,110" fill="none" stroke="#e07b00" stroke-width="1.8" marker-end="url(#m-orange)"/>
+<rect x="160" y="214" width="220" height="60" rx="8" fill="#e7f5f5" stroke="#44a0a5" stroke-width="1.4"/>
+<text x="270.0" y="241.0" text-anchor="middle" class="t" fill="#1d6c71">멈춘 작업 정리</text>
+<text x="270.0" y="259.0" text-anchor="middle" class="s">5분마다 · 2시간 넘으면 실패</text>
+<rect x="420" y="214" width="240" height="60" rx="8" fill="#e7f5f5" stroke="#44a0a5" stroke-width="1.4"/>
+<text x="540.0" y="241.0" text-anchor="middle" class="t" fill="#1d6c71">Excel 라우팅</text>
+<text x="540.0" y="259.0" text-anchor="middle" class="s">DB형 시트는 LLM 없이 변환</text>
+<rect x="720" y="40" width="160" height="76" rx="8" fill="#f3edfd" stroke="#9373d6" stroke-width="1.4"/>
+<text x="800.0" y="75.0" text-anchor="middle" class="t" fill="#5a3aa3">manager</text>
+<text x="800.0" y="93.0" text-anchor="middle" class="s">API Key · 크레딧</text>
+<path d="M250,80 L250,20 L800,20 L800,38" fill="none" stroke="#2f63d6" stroke-width="1.8" marker-end="url(#m-blue)"/>
+<text x="265" y="14" text-anchor="start" class="l" fill="#2f63d6">인증 · 크레딧 예약</text>
+<path d="M660,100 L718,100" fill="none" stroke="#e07b00" stroke-width="1.8" marker-end="url(#m-orange)"/>
+<text x="689" y="94" text-anchor="middle" class="l" fill="#e07b00">확정·취소</text>
+<rect x="720" y="160" width="160" height="52" rx="8" fill="#f2f4f7" stroke="#8a94a3" stroke-width="1.4"/>
+<text x="800.0" y="183.0" text-anchor="middle" class="t" fill="#3d4450">OpenGateway</text>
+<text x="800.0" y="201.0" text-anchor="middle" class="s">SaaS · Gemini 포함</text>
+<rect x="720" y="236" width="160" height="52" rx="8" fill="#f2f4f7" stroke="#8a94a3" stroke-width="1.4"/>
+<text x="800.0" y="259.0" text-anchor="middle" class="t" fill="#3d4450">vLLM</text>
+<text x="800.0" y="277.0" text-anchor="middle" class="s">온프렘 고객사</text>
+<path d="M475,140 L475,186 L718,186" fill="none" stroke="#e07b00" stroke-width="1.8" marker-end="url(#m-orange)"/>
+<text x="490" y="180" text-anchor="start" class="l" fill="#e07b00">실패한 페이지만 다른 모델로</text>
+<path d="M700,186 L700,262 L718,262" fill="none" stroke="#e07b00" stroke-width="1.8" marker-end="url(#m-orange)"/>
+<rect x="720" y="330" width="160" height="52" rx="8" fill="#f2f4f7" stroke="#8a94a3" stroke-width="1.4"/>
+<text x="800.0" y="353.0" text-anchor="middle" class="t" fill="#3d4450">Dragoon</text>
+<text x="800.0" y="371.0" text-anchor="middle" class="s">문서 텍스트 추출</text>
+<path d="M398,140 L398,305 L705,305 L705,356 L718,356" fill="none" stroke="#e07b00" stroke-width="1.8" marker-end="url(#m-orange)"/>
+<text x="560" y="299" text-anchor="start" class="l" fill="#e07b00">추론에 쓸 텍스트</text>
+<rect x="160" y="360" width="220" height="52" rx="8" fill="#e8f5ea" stroke="#55a165" stroke-width="1.4"/>
+<text x="270.0" y="383.0" text-anchor="middle" class="t" fill="#2c6b39">Redis</text>
+<text x="270.0" y="401.0" text-anchor="middle" class="s">상태 · 결과 위치만</text>
+<rect x="420" y="360" width="260" height="52" rx="8" fill="#e8f5ea" stroke="#55a165" stroke-width="1.4"/>
+<text x="550.0" y="383.0" text-anchor="middle" class="t" fill="#2c6b39">Object Storage</text>
+<text x="550.0" y="401.0" text-anchor="middle" class="s">원본 · 결과 본문 · parquet</text>
+<path d="M270,320 L270,358" fill="none" stroke="#e07b00" stroke-width="1.8" marker-end="url(#m-orange)"/>
+<path d="M550,320 L550,358" fill="none" stroke="#e07b00" stroke-width="1.8" marker-end="url(#m-orange)"/>
+<line x1="0" y1="432" x2="28" y2="432" stroke="#2f63d6" stroke-width="1.8"/><text x="36" y="436" class="s">요청 흐름</text>
+<line x1="115" y1="432" x2="143" y2="432" stroke="#e07b00" stroke-width="1.8"/><text x="151" y="436" class="s">백그라운드 처리</text></svg>

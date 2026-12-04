@@ -46,7 +46,6 @@ Storm Parse는 PDF, HWP, Office, Excel 문서를 검색과 추론에 쓸 수 있
 
 ## 관련 글
 
-- [Excel 파싱 데드락 해결](/portfolio/parse-deadlock/)
-- [부하 테스트로 찾은 Redis 포화와 작업 유실](/portfolio/loadtest-redis/)
+- [문서 파싱 작업 상태 관리](/portfolio/parse-job-state/)
 - [온프렘 설정 신뢰성 재설계](/portfolio/onprem-failfast/)
 - [Python 레이아웃 서비스 Kotlin 이관](/portfolio/doclayout-kotlin/)

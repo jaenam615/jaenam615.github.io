@@ -20,8 +20,6 @@ Storm Parse를 맡으면서 그 결과를 가장 많이 쓰는 곳인 Knowledge 
 
 ![Knowledge Base 전체 구조](/images/portfolio/kb-arch.svg)
 
-파란 선은 요청 경로, 주황 선은 백그라운드 처리입니다. NEW 표시는 직접 만들거나 바꾼 부분입니다.
-
 - controlplane이 API와 River 스케줄러를 맡고, worker가 잡을 수평 확장해 처리합니다. 큐에 들어간 잡은 요금제 가중치로 테넌트 사이에 공정하게 나눠 실행됩니다.
 - PostgreSQL은 RLS로 조직마다 격리하고, 조직 값이 없으면 아무 행도 돌려주지 않습니다.
 - 문서는 parse, screening, layout, indexing 순서로 처리되고, 단계 구성은 워크스페이스마다 다르게 둘 수 있습니다.

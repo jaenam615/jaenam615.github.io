@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 900 420" width="900"><style>text{font-family:Pretendard,"Apple SD Gothic Neo",sans-serif;fill:#1f2328}.t{font-size:14px;font-weight:700}.s{font-size:12.5px;fill:#59616c}.l{font-size:12px;font-weight:600}.tag{font-size:12px;font-weight:700;fill:#8a919c;letter-spacing:.3px}</style><defs><marker id="m-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f63d6"/></marker><marker id="m-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e07b00"/></marker><marker id="m-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7380"/></marker></defs><rect x="-10" y="-10" width="900" height="420" fill="#fff"/><text x="0" y="26" class="tag">접수 — 요청 안에서 끝남</text>
+<rect x="0" y="40" width="80" height="48" rx="8" fill="#eaf1fd" stroke="#6b8ed8" stroke-width="1.4"/>
+<text x="40.0" y="69.0" text-anchor="middle" class="t" fill="#2d4f9e">요청</text>
+<rect x="110" y="40" width="110" height="48" rx="8" fill="#e7f5f5" stroke="#44a0a5" stroke-width="1.4"/>
+<text x="165.0" y="69.0" text-anchor="middle" class="t" fill="#1d6c71">원본 저장</text>
+<rect x="250" y="40" width="110" height="48" rx="8" fill="#f3edfd" stroke="#9373d6" stroke-width="1.4"/>
+<text x="305.0" y="69.0" text-anchor="middle" class="t" fill="#5a3aa3">크레딧 예약</text>
+<rect x="390" y="40" width="120" height="48" rx="8" fill="#e7f5f5" stroke="#44a0a5" stroke-width="1.4"/>
+<text x="450.0" y="61.0" text-anchor="middle" class="t" fill="#1d6c71">작업 등록</text>
+<text x="450.0" y="79.0" text-anchor="middle" class="s">접수됨</text>
+<rect x="540" y="40" width="110" height="48" rx="8" fill="#eaf1fd" stroke="#6b8ed8" stroke-width="1.4"/>
+<text x="595.0" y="61.0" text-anchor="middle" class="t" fill="#2d4f9e">바로 응답</text>
+<text x="595.0" y="79.0" text-anchor="middle" class="s">jobId</text>
+<path d="M80,64 L108,64" fill="none" stroke="#2f63d6" stroke-width="1.8" marker-end="url(#m-blue)"/>
+<path d="M220,64 L248,64" fill="none" stroke="#2f63d6" stroke-width="1.8" marker-end="url(#m-blue)"/>
+<path d="M360,64 L388,64" fill="none" stroke="#2f63d6" stroke-width="1.8" marker-end="url(#m-blue)"/>
+<path d="M510,64 L538,64" fill="none" stroke="#2f63d6" stroke-width="1.8" marker-end="url(#m-blue)"/>
+<rect x="690" y="40" width="180" height="48" rx="8" fill="#e8f5ea" stroke="#55a165" stroke-width="1.4"/>
+<text x="780.0" y="61.0" text-anchor="middle" class="t" fill="#2c6b39">Redis</text>
+<text x="780.0" y="79.0" text-anchor="middle" class="s">상태 · 결과 위치만</text>
+<text x="375" y="183" text-anchor="end" class="tag">처리 — 백그라운드</text>
+<rect x="390" y="150" width="180" height="56" rx="8" fill="#e7f5f5" stroke="#44a0a5" stroke-width="1.4"/>
+<text x="480.0" y="175.0" text-anchor="middle" class="t" fill="#1d6c71">준비 → 추론 → 후처리</text>
+<text x="480.0" y="193.0" text-anchor="middle" class="s">페이지 단위 추론</text>
+<path d="M450,88 L450,148" fill="none" stroke="#e07b00" stroke-width="1.8" marker-end="url(#m-orange)"/>
+<rect x="630" y="136" width="150" height="52" rx="8" fill="#e8f5ea" stroke="#55a165" stroke-width="1.4"/>
+<text x="705.0" y="159.0" text-anchor="middle" class="t" fill="#2c6b39">완료</text>
+<text x="705.0" y="177.0" text-anchor="middle" class="s">크레딧 확정</text>
+<rect x="630" y="212" width="150" height="52" rx="8" fill="#fdeceb" stroke="#d64545" stroke-width="1.4"/>
+<text x="705.0" y="235.0" text-anchor="middle" class="t" fill="#a52a2a">실패</text>
+<text x="705.0" y="253.0" text-anchor="middle" class="s">크레딧 취소</text>
+<path d="M570,170 L600,170 L600,162 L628,162" fill="none" stroke="#e07b00" stroke-width="1.8" marker-end="url(#m-orange)"/>
+<path d="M570,188 L600,188 L600,238 L628,238" fill="none" stroke="#e07b00" stroke-width="1.8" marker-end="url(#m-orange)"/>
+<text x="0" y="290" class="tag">감시 — 5분마다</text>
+<path d="M410,88 L410,118 L90,118 L90,298" fill="none" stroke="#6b7380" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#m-gray)"/>
+<text x="100" y="112" text-anchor="start" class="l" fill="#6b7380">등록할 때 색인에 추가</text>
+<rect x="0" y="300" width="180" height="56" rx="8" fill="#e7f5f5" stroke="#44a0a5" stroke-width="1.4"/>
+<text x="90.0" y="325.0" text-anchor="middle" class="t" fill="#1d6c71">미완료 색인</text>
+<text x="90.0" y="343.0" text-anchor="middle" class="s">접수 시각 순</text>
+<rect x="220" y="300" width="250" height="56" rx="8" fill="#f2f4f7" stroke="#6b7380" stroke-width="1.4"/>
+<text x="345.0" y="325.0" text-anchor="middle" class="t" fill="#3d4450">2시간 넘은 작업 꺼내기</text>
+<text x="345.0" y="343.0" text-anchor="middle" class="s">꺼낸 Pod 하나만 처리</text>
+<path d="M180,328 L218,328" fill="none" stroke="#6b7380" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#m-gray)"/>
+<path d="M470,328 L705,328 L705,266" fill="none" stroke="#6b7380" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#m-gray)"/>
+<text x="490" y="320" text-anchor="start" class="l" fill="#6b7380">대신 실패로 마감</text>
+<rect x="730" y="300" width="140" height="56" rx="8" fill="#e8f5ea" stroke="#55a165" stroke-width="1.4"/>
+<text x="800.0" y="325.0" text-anchor="middle" class="t" fill="#2c6b39">Object Storage</text>
+<text x="800.0" y="343.0" text-anchor="middle" class="s">원본 · 결과 본문</text>
+<line x1="0" y1="396" x2="28" y2="396" stroke="#2f63d6" stroke-width="1.8"/><text x="36" y="400" class="s">요청 흐름</text>
+<line x1="120" y1="396" x2="148" y2="396" stroke="#e07b00" stroke-width="1.8"/><text x="156" y="400" class="s">백그라운드 처리</text>
+<line x1="270" y1="396" x2="298" y2="396" stroke="#6b7380" stroke-width="1.8" stroke-dasharray="5 4"/><text x="306" y="400" class="s">감시</text></svg>
