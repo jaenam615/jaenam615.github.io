@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 830" width="1320" height="830"><style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 945" width="1320" height="945"><style>
 text{font-family:Pretendard,"Apple SD Gothic Neo",sans-serif;font-size:11px;fill:#1f2328}
 .b{font-weight:700;font-size:12px}.s{font-size:10px;fill:#59616c}.lane{font-size:13px;font-weight:800}
 .lbl{font-size:10px;font-weight:700}.num{font-size:11px;font-weight:700;fill:#fff}
@@ -13,9 +13,12 @@ text{font-family:Pretendard,"Apple SD Gothic Neo",sans-serif;font-size:11px;fill
 <rect x="20" y="325" width="1280" height="250" rx="12" fill="#f7f8fa" stroke="#d3d8df"/>
 <text x="38" y="353" class="lane">지식 베이스</text>
 <text x="38" y="371" class="s">문서 색인·저장</text>
-<rect x="20" y="590" width="1280" height="215" rx="12" fill="#f7f8fa" stroke="#d3d8df"/>
-<text x="38" y="618" class="lane">에이전트 RAG</text>
-<text x="38" y="636" class="s">질문 → 검색 → 답변</text>
+<rect x="20" y="590" width="1280" height="100" rx="12" fill="#f7f8fa" stroke="#d3d8df"/>
+<text x="38" y="618" class="lane">RAG 검색</text>
+<text x="38" y="636" class="s">벡터 검색 → 결과 정리</text>
+<rect x="20" y="705" width="1280" height="215" rx="12" fill="#f7f8fa" stroke="#d3d8df"/>
+<text x="38" y="733" class="lane">에이전트 RAG</text>
+<text x="38" y="751" class="s">질문 → 검색 → 답변</text>
 <rect x="150" y="92" width="170" height="60" rx="7" fill="#f3edfd" stroke="#9373d6" stroke-width="1.2"/>
 <text x="162" y="113" class="b" fill="#5a3aa3">파싱 요청 접수</text>
 <text x="162" y="130" class="s">파일 받아 작업 시작</text>
@@ -78,24 +81,24 @@ text{font-family:Pretendard,"Apple SD Gothic Neo",sans-serif;font-size:11px;fill
 <path d="M1080,461 L1080,519 A100.0,6 0 0 0 1280,519 L1280,461 A100.0,6 0 0 0 1080,461 A100.0,6 0 0 0 1280,461" fill="#e8f5ea" stroke="#55a165" stroke-width="1.2"/>
 <text x="1092" y="481" class="b" fill="#2c6b39">벡터 DB</text>
 <text x="1092" y="498" class="s">표 행 + 본문 조각</text>
-<rect x="150" y="615" width="170" height="60" rx="7" fill="#f3edfd" stroke="#9373d6" stroke-width="1.2"/>
-<text x="162" y="636" class="b" fill="#5a3aa3">질문 해석</text>
-<text x="162" y="653" class="s">관련 파일 찾기</text>
-<rect x="360" y="612" width="240" height="84" rx="7" fill="#e7f5f5" stroke="#44a0a5" stroke-width="2.4"/>
-<text x="372" y="633" class="b" fill="#1d6c71">표 찾기</text>
-<text x="372" y="650" class="s">출처 정보를 읽어</text>
-<text x="372" y="665" class="s">&quot;X 시트의 n번째 표&quot;로 표시</text>
-<text x="372" y="680" class="s">파일 식별자 맞추기</text>
-<rect x="568" y="605" width="28" height="14" rx="7" fill="#2f63d6"/><text x="582" y="615.5" text-anchor="middle" class="badge" style="fill:#ffffff">NEW</text>
-<rect x="640" y="615" width="190" height="60" rx="7" fill="#f2f4f7" stroke="#8a94a3" stroke-width="1.2"/>
-<text x="652" y="636" class="b" fill="#4a5462">SQL 실행기</text>
-<text x="652" y="653" class="s">표 파일에 SQL 질의</text>
-<rect x="360" y="718" width="240" height="60" rx="7" fill="#e7f5f5" stroke="#44a0a5" stroke-width="1.2"/>
-<text x="372" y="739" class="b" fill="#1d6c71">조각 검색</text>
-<text x="372" y="756" class="s">표 행·본문 조각 검색</text>
-<rect x="900" y="655" width="180" height="60" rx="7" fill="#e7f5f5" stroke="#44a0a5" stroke-width="1.2"/>
-<text x="912" y="676" class="b" fill="#1d6c71">답변 합성</text>
-<text x="912" y="693" class="s">SQL 결과 + 검색 근거</text>
+<rect x="150" y="730" width="170" height="60" rx="7" fill="#f3edfd" stroke="#9373d6" stroke-width="1.2"/>
+<text x="162" y="751" class="b" fill="#5a3aa3">질문 해석</text>
+<text x="162" y="768" class="s">관련 파일 찾기</text>
+<rect x="360" y="727" width="240" height="84" rx="7" fill="#e7f5f5" stroke="#44a0a5" stroke-width="2.4"/>
+<text x="372" y="748" class="b" fill="#1d6c71">표 찾기</text>
+<text x="372" y="765" class="s">출처 정보를 읽어</text>
+<text x="372" y="780" class="s">&quot;X 시트의 n번째 표&quot;로 표시</text>
+<text x="372" y="795" class="s">파일 식별자 맞추기</text>
+<rect x="568" y="720" width="28" height="14" rx="7" fill="#2f63d6"/><text x="582" y="730.5" text-anchor="middle" class="badge" style="fill:#ffffff">NEW</text>
+<rect x="640" y="730" width="190" height="60" rx="7" fill="#f2f4f7" stroke="#8a94a3" stroke-width="1.2"/>
+<text x="652" y="751" class="b" fill="#4a5462">SQL 실행기</text>
+<text x="652" y="768" class="s">표 파일에 SQL 질의</text>
+<rect x="360" y="833" width="240" height="60" rx="7" fill="#e7f5f5" stroke="#44a0a5" stroke-width="1.2"/>
+<text x="372" y="854" class="b" fill="#1d6c71">조각 검색</text>
+<text x="372" y="871" class="s">표 행·본문 조각 검색</text>
+<rect x="900" y="770" width="180" height="60" rx="7" fill="#e7f5f5" stroke="#44a0a5" stroke-width="1.2"/>
+<text x="912" y="791" class="b" fill="#1d6c71">답변 합성</text>
+<text x="912" y="808" class="s">SQL 결과 + 검색 근거</text>
 <path d="M245,350 L245,152" fill="none" stroke="#2f63d6" stroke-width="1.6" marker-end="url(#ab)"/>
 <circle cx="245" cy="330" r="10" fill="#1f2328"/><text x="245" y="334" text-anchor="middle" class="num" style="fill:#ffffff">1</text>
 <path d="M440,92 L440,78 L1180,78 L1180,92" fill="none" stroke="#2f63d6" stroke-width="1.6" marker-end="url(#ab)"/>
@@ -121,20 +124,20 @@ text{font-family:Pretendard,"Apple SD Gothic Neo",sans-serif;font-size:11px;fill
 <path d="M475,420 L475,460" fill="none" stroke="#e07b00" stroke-width="1.6" marker-end="url(#ao)"/>
 <path d="M580,535 L580,560 L1180,560 L1180,525" fill="none" stroke="#e07b00" stroke-width="1.6" marker-end="url(#ao)"/>
 <path d="M810,490 L1080,490" fill="none" stroke="#e07b00" stroke-width="1.6" marker-end="url(#ao)"/>
-<path d="M320,645 L360,645" fill="none" stroke="#2f63d6" stroke-width="1.6" marker-end="url(#ab)"/>
-<path d="M600,645 L640,645" fill="none" stroke="#2f63d6" stroke-width="1.6" marker-end="url(#ab)"/>
-<circle cx="620" cy="628" r="10" fill="#1f2328"/><text x="620" y="632" text-anchor="middle" class="num" style="fill:#ffffff">8</text>
-<path d="M830,640 L1298,640 L1298,385 L1280,385" fill="none" stroke="#2f63d6" stroke-width="1.6" marker-end="url(#ab)"/>
-<text x="1240" y="634" class="lbl" fill="#2f63d6">SQL</text>
-<path d="M235,675 L235,748 L360,748" fill="none" stroke="#2f63d6" stroke-width="1.6" marker-end="url(#ab)"/>
-<path d="M600,748 L1060,748 L1060,515 L1080,515" fill="none" stroke="#2f63d6" stroke-width="1.6" marker-end="url(#ab)"/>
-<circle cx="700" cy="748" r="10" fill="#1f2328"/><text x="700" y="752" text-anchor="middle" class="num" style="fill:#ffffff">9</text>
-<path d="M830,660 L900,672" fill="none" stroke="#2f63d6" stroke-width="1.6" marker-end="url(#ab)"/>
-<path d="M600,735 L900,700" fill="none" stroke="#2f63d6" stroke-width="1.6" marker-end="url(#ab)"/><rect x="1100" y="700" width="180" height="70" rx="7" fill="#e7f5f5" stroke="#44a0a5" stroke-width="2.4"/>
-<rect x="1246" y="693" width="28" height="14" rx="7" fill="#2f63d6"/><text x="1260" y="703.5" text-anchor="middle" class="badge" style="fill:#ffffff">NEW</text>
-<text x="1112" y="721" class="b" fill="#1d6c71">RAG 검색 서비스</text>
-<text x="1112" y="738" class="s">검색 후 이웃 조각 합치기</text>
-<text x="1112" y="753" class="s">표 행은 합치기에서 제외</text>
-<path d="M1190,525 L1190,700" fill="none" stroke="#2f63d6" stroke-width="1.6" marker-end="url(#ab)"/>
-<path d="M1100,735 L1090,735 L1090,705 L1080,705" fill="none" stroke="#2f63d6" stroke-width="1.6" marker-end="url(#ab)"/>
+<path d="M320,760 L360,760" fill="none" stroke="#2f63d6" stroke-width="1.6" marker-end="url(#ab)"/>
+<path d="M600,760 L640,760" fill="none" stroke="#2f63d6" stroke-width="1.6" marker-end="url(#ab)"/>
+<circle cx="620" cy="743" r="10" fill="#1f2328"/><text x="620" y="747" text-anchor="middle" class="num" style="fill:#ffffff">8</text>
+<path d="M830,755 L1298,755 L1298,385 L1280,385" fill="none" stroke="#2f63d6" stroke-width="1.6" marker-end="url(#ab)"/>
+<text x="1240" y="749" class="lbl" fill="#2f63d6">SQL</text>
+<path d="M235,790 L235,863 L360,863" fill="none" stroke="#2f63d6" stroke-width="1.6" marker-end="url(#ab)"/>
+<path d="M600,863 L1060,863 L1060,515 L1080,515" fill="none" stroke="#2f63d6" stroke-width="1.6" marker-end="url(#ab)"/>
+<circle cx="700" cy="863" r="10" fill="#1f2328"/><text x="700" y="867" text-anchor="middle" class="num" style="fill:#ffffff">9</text>
+<path d="M830,775 L900,787" fill="none" stroke="#2f63d6" stroke-width="1.6" marker-end="url(#ab)"/>
+<path d="M600,850 L900,815" fill="none" stroke="#2f63d6" stroke-width="1.6" marker-end="url(#ab)"/><rect x="1100" y="612" width="180" height="70" rx="7" fill="#e7f5f5" stroke="#44a0a5" stroke-width="2.4"/>
+<rect x="1246" y="605" width="28" height="14" rx="7" fill="#2f63d6"/><text x="1260" y="615.5" text-anchor="middle" class="badge" style="fill:#ffffff">NEW</text>
+<text x="1112" y="633" class="b" fill="#1d6c71">조각 합치기</text>
+<text x="1112" y="650" class="s">검색된 이웃 조각을 합침</text>
+<text x="1112" y="665" class="s">표 행은 합치기에서 제외</text>
+<path d="M1190,525 L1190,612" fill="none" stroke="#2f63d6" stroke-width="1.6" marker-end="url(#ab)"/>
+<path d="M1190,682 L1190,800 L1080,800" fill="none" stroke="#2f63d6" stroke-width="1.6" marker-end="url(#ab)"/>
 </svg>
