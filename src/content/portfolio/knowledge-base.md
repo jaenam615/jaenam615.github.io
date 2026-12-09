@@ -73,6 +73,8 @@ Storm Parse를 맡으면서 그 결과를 가장 많이 쓰는 곳인 Knowledge 
 
 ### AS-IS / TO-BE
 
+![수집 소스 구조 AS-IS / TO-BE](/images/portfolio/kb-connector-registry.svg)
+
 | 구분 | AS-IS | TO-BE |
 |---|---|---|
 | 구현 고르기 | 기능마다 `switch` (6곳) + 감사 필드 맵 | 레지스트리 조회 한 번 |
