@@ -127,7 +127,13 @@ ul.plain li { margin: 4px 0; }
 }
 
 /* 인쇄: 사이드바 숨기고 본문만 */
+.print-only { display: none; }
 @media print {
+  .print-only { display: block; }
+  .print-link { margin: 0 0 14px; font-size: 9pt; color: var(--ink-muted); }
+  .print-link a { color: var(--accent); }
+  .prose h2, .prose h3 { break-after: avoid; }
+  .prose img { break-inside: avoid; }
   @page { size: A4; margin: 12mm 14mm; }
   .sidebar, .no-print { display: none !important; }
   main { padding: 0; }
