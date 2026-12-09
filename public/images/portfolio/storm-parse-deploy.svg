@@ -54,7 +54,6 @@ text{font-family:Pretendard,"Apple SD Gothic Neo",sans-serif;font-size:11px;fill
 <text x="310" y="231" text-anchor="middle" class="small">요청 옵션으로 주입</text>
 <text x="15" y="268" class="small">같은 이미지를 zone별 설정으로 배포</text>
 <text x="15" y="284" class="small">사용량은 Templar Archives 이벤트로 집계</text>
-<text x="15" y="300" class="small">월 최대 52만 페이지 처리</text>
 <text x="450" y="113" class="b">Onprem  고객사 8곳</text>
 <rect x="455.0" y="125.0" width="190.0" height="52.0" rx="6" class="shape r-api"/>
 <text x="550" y="141" text-anchor="middle" class="b t-api">Auth</text>

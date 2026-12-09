@@ -11,6 +11,7 @@ const { entry } = Astro.props;
 const { Content } = await render(entry);
 ---
 <Base title={entry.data.title} description={entry.data.summary.join(' ')}>
+  <p class="print-only print-link">웹에서 보기: <a href={`https://jaenam615.github.io/portfolio/${entry.id}/`}>{`jaenam615.github.io/portfolio/${entry.id}`}</a></p>
   <p class="meta" style="margin: 0 0 6px;">{entry.data.company} / {entry.data.period}</p>
   <h1 class="page-title">{entry.data.title}</h1>
   {entry.data.tags.length > 0 && <div class="tags">{entry.data.tags.join(' · ')}</div>}
